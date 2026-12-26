@@ -2,13 +2,16 @@
 <html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
 
 <meta charset="utf-8">
-<meta name="generator" content="quarto-1.6.42">
+<meta name="generator" content="quarto-1.9.37">
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
 <title>1&nbsp; Introduction – Introduction to Stochastic Processes</title>
 <style>
+/* Default styles provided by pandoc.
+** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
+*/
 code{white-space: pre-wrap;}
 span.smallcaps{font-variant: small-caps;}
 div.columns{display: flex; gap: min(4vw, 1.5em);}
@@ -21,8 +24,9 @@ ul.task-list li input[type="checkbox"] {
   vertical-align: middle;
 }
 /* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
 pre > code.sourceCode { white-space: pre; position: relative; }
-pre > code.sourceCode > span { line-height: 1.25; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
 pre > code.sourceCode > span:empty { height: 1.2em; }
 .sourceCode { overflow: visible; }
 code.sourceCode > span { color: inherit; text-decoration: inherit; }
@@ -33,7 +37,7 @@ div.sourceCode { overflow: auto; }
 }
 @media print {
 pre > code.sourceCode { white-space: pre-wrap; }
-pre > code.sourceCode > span { display: inline-block; text-indent: -5em; padding-left: 5em; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
 }
 pre.numberSource code
   { counter-reset: source-line 0; }
@@ -66,15 +70,16 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <meta name="quarto:offset" content="./">
 <link href="./chapter2.html" rel="next">
 <link href="./index.html" rel="prev">
-<script src="site_libs/quarto-html/quarto.js"></script>
+<script src="site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
 <script src="site_libs/quarto-html/popper.min.js"></script>
 <script src="site_libs/quarto-html/tippy.umd.min.js"></script>
 <script src="site_libs/quarto-html/anchor.min.js"></script>
 <link href="site_libs/quarto-html/tippy.css" rel="stylesheet">
-<link href="site_libs/quarto-html/quarto-syntax-highlighting-2f5df379a58b258e96c21c0638c20c03.css" rel="stylesheet" id="quarto-text-highlighting-styles">
+<link href="site_libs/quarto-html/quarto-syntax-highlighting-7f8f88aac4f3542376d5c11b86a4c14d.css" rel="stylesheet" id="quarto-text-highlighting-styles">
 <script src="site_libs/bootstrap/bootstrap.min.js"></script>
 <link href="site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
-<link href="site_libs/bootstrap/bootstrap-8da5b4427184b79ecddefad3d342027e.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
+<link href="site_libs/bootstrap/bootstrap-5ccb035bea26c1e21f80f44cf7c27909.min.css" rel="stylesheet" append-hash="true" id="quarto-bootstrap" data-mode="light">
 <script id="quarto-search-options" type="application/json">{
   "location": "sidebar",
   "copy-button": false,
@@ -104,7 +109,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 }</script>
 
   <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
-  <script src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
 
 <script type="text/javascript">
 const typesetMath = (el) => {
@@ -117,7 +122,7 @@ const typesetMath = (el) => {
     var macros = [];
     for (var i = 0; i < mathElements.length; i++) {
       var texText = mathElements[i].firstChild;
-      if (mathElements[i].tagName == "SPAN") {
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
         window.katex.render(texText.data, mathElements[i], {
           displayMode: mathElements[i].classList.contains('display'),
           throwOnError: false,
@@ -135,7 +140,7 @@ window.Quarto = {
 
 </head>
 
-<body class="nav-sidebar floating">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -227,28 +232,27 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#what-is-a-stochastic-process" id="toc-what-is-a-stochastic-process" class="nav-link active" data-scroll-target="#what-is-a-stochastic-process"><span class="header-section-number">1.1</span> What is a Stochastic Process?</a></li>
-  <li><a href="#definition-of-a-stochastic-process" id="toc-definition-of-a-stochastic-process" class="nav-link" data-scroll-target="#definition-of-a-stochastic-process"><span class="header-section-number">1.2</span> Definition of a stochastic process</a></li>
-  <li><a href="#parameter-space" id="toc-parameter-space" class="nav-link" data-scroll-target="#parameter-space"><span class="header-section-number">1.3</span> Parameter space</a>
+  <li><a href="#why-study-stochastic-processes" id="toc-why-study-stochastic-processes" class="nav-link active" data-scroll-target="#why-study-stochastic-processes"><span class="header-section-number">1.1</span> Why Study Stochastic Processes?</a></li>
+  <li><a href="#what-can-we-learn-from-stochastic-processes" id="toc-what-can-we-learn-from-stochastic-processes" class="nav-link" data-scroll-target="#what-can-we-learn-from-stochastic-processes"><span class="header-section-number">1.2</span> What can we learn from stochastic processes?</a></li>
+  <li><a href="#what-is-a-stochastic-process" id="toc-what-is-a-stochastic-process" class="nav-link" data-scroll-target="#what-is-a-stochastic-process"><span class="header-section-number">1.3</span> What is a Stochastic Process?</a></li>
+  <li><a href="#definition-of-a-stochastic-process" id="toc-definition-of-a-stochastic-process" class="nav-link" data-scroll-target="#definition-of-a-stochastic-process"><span class="header-section-number">1.4</span> Definition of a stochastic process</a></li>
+  <li><a href="#parameter-space" id="toc-parameter-space" class="nav-link" data-scroll-target="#parameter-space"><span class="header-section-number">1.5</span> Parameter space</a>
   <ul class="collapse">
-  <li><a href="#discrete-parameter-process" id="toc-discrete-parameter-process" class="nav-link" data-scroll-target="#discrete-parameter-process"><span class="header-section-number">1.3.1</span> Discrete-parameter process</a></li>
-  <li><a href="#continuous-parameter-space" id="toc-continuous-parameter-space" class="nav-link" data-scroll-target="#continuous-parameter-space"><span class="header-section-number">1.3.2</span> Continuous-parameter space</a></li>
+  <li><a href="#discrete-parameter-process" id="toc-discrete-parameter-process" class="nav-link" data-scroll-target="#discrete-parameter-process"><span class="header-section-number">1.5.1</span> Discrete-parameter process</a></li>
+  <li><a href="#continuous-parameter-space" id="toc-continuous-parameter-space" class="nav-link" data-scroll-target="#continuous-parameter-space"><span class="header-section-number">1.5.2</span> Continuous-parameter space</a></li>
   </ul></li>
-  <li><a href="#state-space" id="toc-state-space" class="nav-link" data-scroll-target="#state-space"><span class="header-section-number">1.4</span> State space</a></li>
-  <li><a href="#random-variable-in-probability-theory-vs-stochastic-theory" id="toc-random-variable-in-probability-theory-vs-stochastic-theory" class="nav-link" data-scroll-target="#random-variable-in-probability-theory-vs-stochastic-theory"><span class="header-section-number">1.5</span> Random Variable in Probability Theory vs Stochastic Theory</a>
+  <li><a href="#state-space" id="toc-state-space" class="nav-link" data-scroll-target="#state-space"><span class="header-section-number">1.6</span> State space</a></li>
+  <li><a href="#random-variable-in-probability-theory-vs-stochastic-theory" id="toc-random-variable-in-probability-theory-vs-stochastic-theory" class="nav-link" data-scroll-target="#random-variable-in-probability-theory-vs-stochastic-theory"><span class="header-section-number">1.7</span> Random Variable in Probability Theory vs Stochastic Theory</a>
   <ul class="collapse">
-  <li><a href="#probability-theory" id="toc-probability-theory" class="nav-link" data-scroll-target="#probability-theory"><span class="header-section-number">1.5.1</span> Probability theory</a></li>
-  <li><a href="#stochastic-theory" id="toc-stochastic-theory" class="nav-link" data-scroll-target="#stochastic-theory"><span class="header-section-number">1.5.2</span> Stochastic theory</a></li>
+  <li><a href="#probability-theory" id="toc-probability-theory" class="nav-link" data-scroll-target="#probability-theory"><span class="header-section-number">1.7.1</span> Probability theory</a></li>
+  <li><a href="#stochastic-theory" id="toc-stochastic-theory" class="nav-link" data-scroll-target="#stochastic-theory"><span class="header-section-number">1.7.2</span> Stochastic theory</a></li>
   </ul></li>
-  <li><a href="#sample-path-trajectory-of-a-stochastic-process" id="toc-sample-path-trajectory-of-a-stochastic-process" class="nav-link" data-scroll-target="#sample-path-trajectory-of-a-stochastic-process"><span class="header-section-number">1.6</span> Sample path (trajectory) of a stochastic process</a></li>
-  <li><a href="#types-of-stochastic-processes" id="toc-types-of-stochastic-processes" class="nav-link" data-scroll-target="#types-of-stochastic-processes"><span class="header-section-number">1.7</span> Types of Stochastic Processes</a></li>
-  <li><a href="#stochastic-proceses-vs-time-series" id="toc-stochastic-proceses-vs-time-series" class="nav-link" data-scroll-target="#stochastic-proceses-vs-time-series"><span class="header-section-number">1.8</span> Stochastic proceses vs Time series</a></li>
-  <li><a href="#stochastic-process-vs-a-deterministic-process" id="toc-stochastic-process-vs-a-deterministic-process" class="nav-link" data-scroll-target="#stochastic-process-vs-a-deterministic-process"><span class="header-section-number">1.9</span> Stochastic process vs a deterministic process</a></li>
-  <li><a href="#stationary-condition-of-a-stochastic-process" id="toc-stationary-condition-of-a-stochastic-process" class="nav-link" data-scroll-target="#stationary-condition-of-a-stochastic-process"><span class="header-section-number">1.10</span> Stationary condition of a stochastic process</a></li>
-  <li><a href="#independent-increments-condition-of-a-stochastic-process" id="toc-independent-increments-condition-of-a-stochastic-process" class="nav-link" data-scroll-target="#independent-increments-condition-of-a-stochastic-process"><span class="header-section-number">1.11</span> Independent increments condition of a stochastic process</a></li>
-  <li><a href="#stationary-increments-condition-of-a-stochastic-process" id="toc-stationary-increments-condition-of-a-stochastic-process" class="nav-link" data-scroll-target="#stationary-increments-condition-of-a-stochastic-process"><span class="header-section-number">1.12</span> Stationary increments condition of a stochastic process</a></li>
-  <li><a href="#stochastic-processes-vs-probaility-calculation-in-a-single-random-variable" id="toc-stochastic-processes-vs-probaility-calculation-in-a-single-random-variable" class="nav-link" data-scroll-target="#stochastic-processes-vs-probaility-calculation-in-a-single-random-variable"><span class="header-section-number">1.13</span> Stochastic processes vs probaility calculation in a single random variable</a></li>
-  <li><a href="#applications-of-stochastic-processes" id="toc-applications-of-stochastic-processes" class="nav-link" data-scroll-target="#applications-of-stochastic-processes"><span class="header-section-number">1.14</span> Applications of stochastic processes</a></li>
+  <li><a href="#sample-path-trajectory-of-a-stochastic-process" id="toc-sample-path-trajectory-of-a-stochastic-process" class="nav-link" data-scroll-target="#sample-path-trajectory-of-a-stochastic-process"><span class="header-section-number">1.8</span> Sample path (trajectory) of a stochastic process</a></li>
+  <li><a href="#types-of-stochastic-processes" id="toc-types-of-stochastic-processes" class="nav-link" data-scroll-target="#types-of-stochastic-processes"><span class="header-section-number">1.9</span> Types of Stochastic Processes</a></li>
+  <li><a href="#stochastic-proceses-vs-time-series" id="toc-stochastic-proceses-vs-time-series" class="nav-link" data-scroll-target="#stochastic-proceses-vs-time-series"><span class="header-section-number">1.10</span> Stochastic proceses vs Time series</a></li>
+  <li><a href="#stochastic-process-vs-a-deterministic-process" id="toc-stochastic-process-vs-a-deterministic-process" class="nav-link" data-scroll-target="#stochastic-process-vs-a-deterministic-process"><span class="header-section-number">1.11</span> Stochastic process vs a deterministic process</a></li>
+  <li><a href="#applications-of-stochastic-processes" id="toc-applications-of-stochastic-processes" class="nav-link" data-scroll-target="#applications-of-stochastic-processes"><span class="header-section-number">1.12</span> Applications of stochastic processes</a></li>
+  <li><a href="#a-brief-history-of-stochastic-processes" id="toc-a-brief-history-of-stochastic-processes" class="nav-link" data-scroll-target="#a-brief-history-of-stochastic-processes"><span class="header-section-number">1.13</span> A Brief History of Stochastic Processes</a></li>
   </ul>
 </nav>
     </div>
@@ -274,8 +278,28 @@ window.Quarto = {
 </header>
 
 
-<section id="what-is-a-stochastic-process" class="level2" data-number="1.1">
-<h2 data-number="1.1" class="anchored" data-anchor-id="what-is-a-stochastic-process"><span class="header-section-number">1.1</span> What is a Stochastic Process?</h2>
+<section id="why-study-stochastic-processes" class="level2" data-number="1.1">
+<h2 data-number="1.1" class="anchored" data-anchor-id="why-study-stochastic-processes"><span class="header-section-number">1.1</span> Why Study Stochastic Processes?</h2>
+<p>Many phenomena in the real world evolve over time in ways that cannot be predicted with certainty. Examples include daily temperature, rainfall, disease transmission, stock prices, customer arrivals, animal movement and population growth.</p>
+<p>Traditional statistical methods often focus on understanding the distribution of observations or relationships between variables. However, when the interest lies in how a random phenomenon evolves over time, we need a framework that describes both randomness and temporal dependence.</p>
+<p>This is where stochastic processes become important.</p>
+<p>A stochastic process is a collection of random variables indexed by time or another parameter. It provides a mathematical framework for describing systems whose behaviour changes over time under uncertainty.</p>
+</section>
+<section id="what-can-we-learn-from-stochastic-processes" class="level2" data-number="1.2">
+<h2 data-number="1.2" class="anchored" data-anchor-id="what-can-we-learn-from-stochastic-processes"><span class="header-section-number">1.2</span> What can we learn from stochastic processes?</h2>
+<p>Studying stochastic processes allows us to:</p>
+<ul>
+<li><p>Model uncertainty: Represent phenomena that evolve randomly over time.</p></li>
+<li><p>Understand temporal dependence: Investigate how the present state relates to previous states.</p></li>
+<li><p>Describe system dynamics: Understand how a system changes over time.</p></li>
+<li><p>Predict future behaviour: Develop probabilistic forecasts and quantify uncertainty.</p></li>
+<li><p>Evaluate risks: Estimate the probability of rare events, failures and extreme outcomes.</p></li>
+<li><p>Support decision-making: Use mathematical models to make informed decisions under uncertainty.</p></li>
+</ul>
+<p><strong>An important distinction is that stochastic processes do not necessarily aim to predict the exact future outcome.</strong> Instead, they help us understand the possible future outcomes and their associated probabilities.</p>
+</section>
+<section id="what-is-a-stochastic-process" class="level2" data-number="1.3">
+<h2 data-number="1.3" class="anchored" data-anchor-id="what-is-a-stochastic-process"><span class="header-section-number">1.3</span> What is a Stochastic Process?</h2>
 <p>First, let’s see what does “stochastic” mean? The meaning of “stochastic” is <strong>random</strong>. The term “process” refers to a mathematical or statistical model that describes the evolution of a random variable over time. In the study of a stochastic process, we examine a collection of random variables indexed by a certain parameter, typically time, representing the evolution of a system over a series of discrete or continuous instances.</p>
 <p>For example, suppose we monitor the weather condition every hour in a day sunny, rainy, and cloudy. Then you are essentially observing a stochastic process. This process describes how the weather condition evolves over time.</p>
 <p>Can we describe this situation using a single random variable? No, we cannot. We need a sequence of random variables index by time as follows:</p>
@@ -297,42 +321,42 @@ window.Quarto = {
 </ol>
 <p>These are just a few examples of the probabilistic questions that can be addressed using stochastic processes. The specific questions you can answer will depend on the nature of the process and the data available for analysis.</p>
 </section>
-<section id="definition-of-a-stochastic-process" class="level2" data-number="1.2">
-<h2 data-number="1.2" class="anchored" data-anchor-id="definition-of-a-stochastic-process"><span class="header-section-number">1.2</span> Definition of a stochastic process</h2>
+<section id="definition-of-a-stochastic-process" class="level2" data-number="1.4">
+<h2 data-number="1.4" class="anchored" data-anchor-id="definition-of-a-stochastic-process"><span class="header-section-number">1.4</span> Definition of a stochastic process</h2>
 <p><strong>Definition 1</strong></p>
 <p>A stochastic process is a collection of random variables <span class="math inline">\(\{X_t, t\in T\}\)</span> or <span class="math inline">\({X(t), t \in T}\)</span> where <span class="math inline">\(T\)</span> is an index set.That is for each <span class="math inline">\(t \in T\)</span>, the random variable <span class="math inline">\(X_t\)</span> (or <span class="math inline">\(X(t)\)</span>) is a random variable.</p>
 </section>
-<section id="parameter-space" class="level2" data-number="1.3">
-<h2 data-number="1.3" class="anchored" data-anchor-id="parameter-space"><span class="header-section-number">1.3</span> Parameter space</h2>
+<section id="parameter-space" class="level2" data-number="1.5">
+<h2 data-number="1.5" class="anchored" data-anchor-id="parameter-space"><span class="header-section-number">1.5</span> Parameter space</h2>
 <p>In definition 1, the index set <span class="math inline">\(T\)</span> is called the parameter space. It is usually interpreted as a time variable, telling us when the process is measured. The parameter space can be discrete or continuous.</p>
-<section id="discrete-parameter-process" class="level3" data-number="1.3.1">
-<h3 data-number="1.3.1" class="anchored" data-anchor-id="discrete-parameter-process"><span class="header-section-number">1.3.1</span> Discrete-parameter process</h3>
+<section id="discrete-parameter-process" class="level3" data-number="1.5.1">
+<h3 data-number="1.5.1" class="anchored" data-anchor-id="discrete-parameter-process"><span class="header-section-number">1.5.1</span> Discrete-parameter process</h3>
 <p>When <span class="math inline">\(T\)</span> is a countable set, the process is said to be a discrete-parameter process. A discrete-parameter stochastic process is defined as follows:</p>
 <p><span class="math display">\[\{X_t: t \in T\}\]</span> <strong>Example:</strong> Number of Customers arriving each hour to a particular super market (Discrete Parameter Space)</p>
 <p>In this scenario, you are interested in the number of customers arriving during each discrete time interval, typically on an hourly basis.</p>
 </section>
-<section id="continuous-parameter-space" class="level3" data-number="1.3.2">
-<h3 data-number="1.3.2" class="anchored" data-anchor-id="continuous-parameter-space"><span class="header-section-number">1.3.2</span> Continuous-parameter space</h3>
+<section id="continuous-parameter-space" class="level3" data-number="1.5.2">
+<h3 data-number="1.5.2" class="anchored" data-anchor-id="continuous-parameter-space"><span class="header-section-number">1.5.2</span> Continuous-parameter space</h3>
 <p>When <span class="math inline">\(T\)</span> is an interval of the real line, the process is said to be a continuous-parameter process. A continuous-parameter stochastic process is defined as follows:</p>
 <p><span class="math display">\[\{X(t): t \in T\}\]</span></p>
 <p><strong>Example 1:</strong> Number of Customers Arriving from 8 AM to 10 PM (Continuous Parameter Space):</p>
 <p>In this scenario, you are interested in the total number of customers arriving over a continuous time period, specifically from 8 AM to 10 PM.</p>
 </section>
 </section>
-<section id="state-space" class="level2" data-number="1.4">
-<h2 data-number="1.4" class="anchored" data-anchor-id="state-space"><span class="header-section-number">1.4</span> State space</h2>
+<section id="state-space" class="level2" data-number="1.6">
+<h2 data-number="1.6" class="anchored" data-anchor-id="state-space"><span class="header-section-number">1.6</span> State space</h2>
 <p>The set of possible values of an individual random variable <span class="math inline">\(X_t\)</span> or <span class="math inline">\(X(t)\)</span> of a stochastic process is called the state space. The state space can be discrete or continuous.</p>
 </section>
-<section id="random-variable-in-probability-theory-vs-stochastic-theory" class="level2" data-number="1.5">
-<h2 data-number="1.5" class="anchored" data-anchor-id="random-variable-in-probability-theory-vs-stochastic-theory"><span class="header-section-number">1.5</span> Random Variable in Probability Theory vs Stochastic Theory</h2>
-<section id="probability-theory" class="level3" data-number="1.5.1">
-<h3 data-number="1.5.1" class="anchored" data-anchor-id="probability-theory"><span class="header-section-number">1.5.1</span> Probability theory</h3>
+<section id="random-variable-in-probability-theory-vs-stochastic-theory" class="level2" data-number="1.7">
+<h2 data-number="1.7" class="anchored" data-anchor-id="random-variable-in-probability-theory-vs-stochastic-theory"><span class="header-section-number">1.7</span> Random Variable in Probability Theory vs Stochastic Theory</h2>
+<section id="probability-theory" class="level3" data-number="1.7.1">
+<h3 data-number="1.7.1" class="anchored" data-anchor-id="probability-theory"><span class="header-section-number">1.7.1</span> Probability theory</h3>
 <!--All very important.-->
 <p>Let <span class="math inline">\((\Omega, \mathscr{F}, \mathbb{P})\)</span> be a probability space. A measurable mapping <span class="math inline">\(X: \Omega \rightarrow \mathbb{R}\)</span> is called a random variable. The <span class="math inline">\(X(\omega)\)</span> for <span class="math inline">\(\omega \in \Omega\)</span> iscalled a realization of <span class="math inline">\(X\)</span>.</p>
 <p><strong>Example:</strong></p>
 </section>
-<section id="stochastic-theory" class="level3" data-number="1.5.2">
-<h3 data-number="1.5.2" class="anchored" data-anchor-id="stochastic-theory"><span class="header-section-number">1.5.2</span> Stochastic theory</h3>
+<section id="stochastic-theory" class="level3" data-number="1.7.2">
+<h3 data-number="1.7.2" class="anchored" data-anchor-id="stochastic-theory"><span class="header-section-number">1.7.2</span> Stochastic theory</h3>
 <p>Suppose that <span class="math inline">\((\Omega, \mathscr{F}, \mathbb{P})\)</span> is a probability space, the function <span class="math inline">\(X: T \times \Omega \rightarrow \mathbb{R}\)</span> .</p>
 <ul>
 <li>We will always assume that the cardinality of <span class="math inline">\(T\)</span> is infinite, either countable or uncountable.</li>
@@ -341,13 +365,13 @@ window.Quarto = {
 <p>If <span class="math inline">\(I = [0,\infty)\)</span>, then <span class="math inline">\(X\)</span> is said to be a continuous time stochastic processes.</p>
 </section>
 </section>
-<section id="sample-path-trajectory-of-a-stochastic-process" class="level2" data-number="1.6">
-<h2 data-number="1.6" class="anchored" data-anchor-id="sample-path-trajectory-of-a-stochastic-process"><span class="header-section-number">1.6</span> Sample path (trajectory) of a stochastic process</h2>
+<section id="sample-path-trajectory-of-a-stochastic-process" class="level2" data-number="1.8">
+<h2 data-number="1.8" class="anchored" data-anchor-id="sample-path-trajectory-of-a-stochastic-process"><span class="header-section-number">1.8</span> Sample path (trajectory) of a stochastic process</h2>
 <p>The function <span class="math inline">\(t \rightarrow X_t(\omega)\)</span> (<span class="math inline">\(t \rightarrow X(t)(\omega)\)</span>) is called a sample path of the stochastic process. For each</p>
 <p><strong>Example:</strong></p>
 </section>
-<section id="types-of-stochastic-processes" class="level2" data-number="1.7">
-<h2 data-number="1.7" class="anchored" data-anchor-id="types-of-stochastic-processes"><span class="header-section-number">1.7</span> Types of Stochastic Processes</h2>
+<section id="types-of-stochastic-processes" class="level2" data-number="1.9">
+<h2 data-number="1.9" class="anchored" data-anchor-id="types-of-stochastic-processes"><span class="header-section-number">1.9</span> Types of Stochastic Processes</h2>
 <p>Depending on the parameter space and state space we can define four type of stochastic processes.</p>
 <p><strong>1. Discrete-Parameter Discrete-State Space Stochastic Processes:</strong></p>
 <ul>
@@ -374,9 +398,9 @@ window.Quarto = {
 <li><p>Examples:</p></li>
 </ul>
 </section>
-<section id="stochastic-proceses-vs-time-series" class="level2" data-number="1.8">
-<h2 data-number="1.8" class="anchored" data-anchor-id="stochastic-proceses-vs-time-series"><span class="header-section-number">1.8</span> Stochastic proceses vs Time series</h2>
-<p>Figure <a href="#fig-plot1" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-plot1</span></a> shows a weekly dengue cases in Sri Lanka from 2006 - Week 52 to 2023 - Week 8. The data are available in the denguedatahub package in R <span class="citation" data-cites="dengudatahub">(<a href="#ref-dengudatahub" role="doc-biblioref"><strong>dengudatahub?</strong></a>)</span>. The first few rows of the dataset is shown below.</p>
+<section id="stochastic-proceses-vs-time-series" class="level2" data-number="1.10">
+<h2 data-number="1.10" class="anchored" data-anchor-id="stochastic-proceses-vs-time-series"><span class="header-section-number">1.10</span> Stochastic proceses vs Time series</h2>
+<p>Figure <a href="#fig-plot1" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> shows a weekly dengue cases in Sri Lanka from 2006 - Week 52 to 2023 - Week 8. The data are available in the denguedatahub package in R <span class="citation" data-cites="dengudatahub">(<a href="references.html#ref-dengudatahub" role="doc-biblioref"><strong>dengudatahub?</strong></a>)</span>. The first few rows of the dataset is shown below.</p>
 <div class="cell">
 <div class="cell-output-display">
 <table class="caption-top table table-sm table-striped small">
@@ -450,7 +474,7 @@ window.Quarto = {
 <p>.</p>
 <p>.</p>
 <p>.</p>
-<p>Do you consider <a href="#fig-plot1" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-plot1</span></a> as a visual representation of the above <strong>Stochastic Process</strong>?</p>
+<p>Do you consider <a href="#fig-plot1" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> as a visual representation of the above <strong>Stochastic Process</strong>?</p>
 <div class="cell">
 <div class="cell-output-display">
 <div id="fig-plot1" class="quarto-float quarto-figure quarto-figure-center anchored">
@@ -465,10 +489,10 @@ Figure&nbsp;1.1: Weekly dengue cases in Sri Lanka from 2007 to 2023 August
 </div>
 </div>
 </div>
-<p>The answer is “No”. <a href="#fig-plot1" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-plot1</span></a> is not a visual representation of the stochastic process. It is a realization of the above stochastic process. According to the data set in the fifty second week of 2006, there were 76 cases were reported. This is the observed value of the random variable <span class="math inline">\(X_0\)</span>. Similarly, the observed value of the random variable <span class="math inline">\(X_1\)</span> is 40. Hence, <a href="#fig-plot1" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-plot1</span></a> represents the set of observed values of the the stochastic process. This is called a time series. “In other words, time series is a realization of a stochastic process. When we say a time series is a realization, we mean that it represents a specific outcome or path or trajectory of a stochastic process. A realization is essentially a particular observed sequence of values that the process can take. Therefore, when we say a time series is a realization of a stochastic process, we are highlighting that the observed sequence of data points in a time series is <strong>one possible outcome</strong> of a random process that unfolds over time. The stochastic nature implies that, even though the underlying process has certain statistical properties, the specific values observed at any given point in time are not predetermined and can exhibit variability.</p>
+<p>The answer is “No”. <a href="#fig-plot1" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> is not a visual representation of the stochastic process. It is a realization of the above stochastic process. According to the data set in the fifty second week of 2006, there were 76 cases were reported. This is the observed value of the random variable <span class="math inline">\(X_0\)</span>. Similarly, the observed value of the random variable <span class="math inline">\(X_1\)</span> is 40. Hence, <a href="#fig-plot1" class="quarto-xref">Figure&nbsp;<span>1.1</span></a> represents the set of observed values of the the stochastic process. This is called a time series. “In other words, time series is a realization of a stochastic process. When we say a time series is a realization, we mean that it represents a specific outcome or path or trajectory of a stochastic process. A realization is essentially a particular observed sequence of values that the process can take. Therefore, when we say a time series is a realization of a stochastic process, we are highlighting that the observed sequence of data points in a time series is <strong>one possible outcome</strong> of a random process that unfolds over time. The stochastic nature implies that, even though the underlying process has certain statistical properties, the specific values observed at any given point in time are not predetermined and can exhibit variability.</p>
 </section>
-<section id="stochastic-process-vs-a-deterministic-process" class="level2" data-number="1.9">
-<h2 data-number="1.9" class="anchored" data-anchor-id="stochastic-process-vs-a-deterministic-process"><span class="header-section-number">1.9</span> Stochastic process vs a deterministic process</h2>
+<section id="stochastic-process-vs-a-deterministic-process" class="level2" data-number="1.11">
+<h2 data-number="1.11" class="anchored" data-anchor-id="stochastic-process-vs-a-deterministic-process"><span class="header-section-number">1.11</span> Stochastic process vs a deterministic process</h2>
 <p>Consider the following data generating process and its visual representation. Let’s define the set of random variables as follows:</p>
 <p><span class="math inline">\(X_0\)</span> - value at time <span class="math inline">\(t=1\)</span></p>
 <p><span class="math inline">\(X_1\)</span> - value at time <span class="math inline">\(t=2\)</span></p>
@@ -476,14 +500,14 @@ Figure&nbsp;1.1: Weekly dengue cases in Sri Lanka from 2007 to 2023 August
 <p>.</p>
 <p>.</p>
 <p>.</p>
-<p>Do you consider <a href="#fig-plot2" class="quarto-xref">Figure&nbsp;<span class="quarto-unresolved-ref">fig-plot2</span></a> as a realization of a stochastic process?</p>
+<p>Do you consider <a href="#fig-plot2" class="quarto-xref">Figure&nbsp;<span>1.2</span></a> as a realization of a stochastic process?</p>
 <div class="cell">
-<div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">100</span></span>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>t <span class="ot">&lt;-</span> <span class="dv">1</span><span class="sc">:</span><span class="dv">100</span></span>
 <span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a>xt <span class="ot">&lt;-</span> <span class="fu">sin</span>(<span class="dv">2</span><span class="sc">*</span>pi<span class="sc">*</span>t)</span>
 <span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a>df <span class="ot">&lt;-</span> <span class="fu">data.frame</span>(<span class="at">xt=</span>xt, <span class="at">t=</span>t)</span>
 <span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">ggplot</span>(<span class="at">data=</span>df, <span class="fu">aes</span>(<span class="at">x=</span>t, <span class="at">y=</span>xt)) <span class="sc">+</span> </span>
 <span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_point</span>() <span class="sc">+</span> </span>
-<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>()</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a>  <span class="fu">geom_line</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output-display">
 <div id="fig-plot2" class="quarto-float quarto-figure quarto-figure-center anchored">
 <figure class="quarto-float quarto-float-fig figure">
@@ -499,256 +523,301 @@ Figure&nbsp;1.2: Visual representation of data
 </div>
 <p>The answer is “No”. The reason is when you observe the above R-code you can see the values are generated based on the function <span class="math inline">\(\sin(2 \pi t)\)</span>. Hence, there is no randomness associated with he random variables. This type of process is called a deterministic process.</p>
 </section>
-<section id="stationary-condition-of-a-stochastic-process" class="level2" data-number="1.10">
-<h2 data-number="1.10" class="anchored" data-anchor-id="stationary-condition-of-a-stochastic-process"><span class="header-section-number">1.10</span> Stationary condition of a stochastic process</h2>
+<section id="applications-of-stochastic-processes" class="level2" data-number="1.12">
+<h2 data-number="1.12" class="anchored" data-anchor-id="applications-of-stochastic-processes"><span class="header-section-number">1.12</span> Applications of stochastic processes</h2>
+<p>Student Assignment: Applications of Stochastic Processes</p>
+<p>Title: Exploring Stochastic Processes in Real-World Applications</p>
+<p>Objective:</p>
+<p>To identify how stochastic processes are used to model real-world phenomena, understand the role of randomness and time, and explain the practical importance of stochastic modelling.</p>
+<p>Assignment instructions:</p>
+<p>Select one real-world application where stochastic processes are used. Investigate the application and prepare a short report explaining how stochastic processes help understand or model the phenomenon.</p>
+<p>Suggested application areas:</p>
+<ul>
+<li><p>Public health Modelling: the spread of dengue or COVID-19</p></li>
+<li><p>Weather and climate: Daily rainfall or temperature patterns</p></li>
+<li><p>Finance: Stock price movements</p></li>
+<li><p>Ecology: Animal movement and migration</p></li>
+<li><p>Population studies: Population growth and birth–death processes</p></li>
+<li><p>Business: Customer arrivals and waiting times</p></li>
+<li><p>Engineering: Reliability and system failures</p></li>
+<li><p>Computer science: Internet traffic and network congestion</p></li>
+<li><p>Transportation: Vehicle arrivals and traffic flow</p></li>
+<li><p>Insurance: Modelling insurance claims</p></li>
+</ul>
+<p>Questions to address</p>
+<ol type="1">
+<li><p>Introduction: Describe the real-world phenomenon you selected.</p></li>
+<li><p>Randomness: Why is this phenomenon considered random?</p></li>
+<li><p>Time: How does the phenomenon evolve over time?</p></li>
+<li><p>Stochastic process: What stochastic process or model is suitable for describing the phenomenon? For example, Markov chain, Poisson process, random walk or Brownian motion.</p></li>
+<li><p>Application: How is the stochastic process used in practice?</p></li>
+<li><p>Decision-making: What insights can be obtained using this model?</p></li>
+<li><p>Limitations: What are the limitations of using a stochastic process to represent this phenomenon?</p></li>
+</ol>
 </section>
-<section id="independent-increments-condition-of-a-stochastic-process" class="level2" data-number="1.11">
-<h2 data-number="1.11" class="anchored" data-anchor-id="independent-increments-condition-of-a-stochastic-process"><span class="header-section-number">1.11</span> Independent increments condition of a stochastic process</h2>
-</section>
-<section id="stationary-increments-condition-of-a-stochastic-process" class="level2" data-number="1.12">
-<h2 data-number="1.12" class="anchored" data-anchor-id="stationary-increments-condition-of-a-stochastic-process"><span class="header-section-number">1.12</span> Stationary increments condition of a stochastic process</h2>
-</section>
-<section id="stochastic-processes-vs-probaility-calculation-in-a-single-random-variable" class="level2" data-number="1.13">
-<h2 data-number="1.13" class="anchored" data-anchor-id="stochastic-processes-vs-probaility-calculation-in-a-single-random-variable"><span class="header-section-number">1.13</span> Stochastic processes vs probaility calculation in a single random variable</h2>
-</section>
-<section id="applications-of-stochastic-processes" class="level2" data-number="1.14">
-<h2 data-number="1.14" class="anchored" data-anchor-id="applications-of-stochastic-processes"><span class="header-section-number">1.14</span> Applications of stochastic processes</h2>
+<section id="a-brief-history-of-stochastic-processes" class="level2" data-number="1.13">
+<h2 data-number="1.13" class="anchored" data-anchor-id="a-brief-history-of-stochastic-processes"><span class="header-section-number">1.13</span> A Brief History of Stochastic Processes</h2>
+<p>The development of stochastic processes is closely connected to the history of probability theory, mathematics, physics, biology and economics.</p>
+<p>Here is a chronological account of some important milestones.</p>
+<p><strong>1654 – Foundations of probability theory</strong></p>
+<p>Blaise Pascal and Pierre de Fermat developed foundational ideas in probability through their correspondence on gambling problems. These developments helped establish the mathematical foundations needed for studying random phenomena.</p>
+<p><strong>1713 – The law of large numbers</strong></p>
+<p>Jacob Bernoulli published Ars Conjectandi, which presented an early formal version of the law of large numbers. This established an important connection between probability and long-run behaviour.</p>
+<p><strong>1900 – Random processes in finance</strong></p>
+<p>Louis Bachelier introduced a mathematical model of stock price movements in his doctoral thesis Théorie de la spéculation. His work anticipated important ideas in the theory of Brownian motion and mathematical finance.</p>
+<p><strong>1906 – Markov chains</strong></p>
+<p>Andrey Markov developed the mathematical theory of dependent random sequences. His work introduced what are now known as Markov chains, where the future state depends on the current state rather than the entire past history.</p>
+<p><strong>1920s – Mathematical foundations of Brownian motion</strong></p>
+<p>Norbert Wiener developed a rigorous mathematical construction of Brownian motion, leading to the Wiener process, a fundamental continuous-time stochastic process.</p>
+<p><strong>1933 – Axiomatic foundations of probability</strong></p>
+<p>Andrey Kolmogorov published Grundbegriffe der Wahrscheinlichkeitsrechnung (Foundations of the Theory of Probability). His axiomatic formulation provided a rigorous mathematical foundation for modern probability theory and stochastic processes.</p>
+<p><strong>1940s–1950s – Modern stochastic process theory</strong></p>
+<p>Joseph L. Doob made major contributions to the rigorous mathematical theory of stochastic processes, including martingales, conditional expectation and the foundations of modern probability.</p>
+<p>**1940s onwards – Stochastic calculus88</p>
+<p>Kiyosi Itô developed stochastic calculus, particularly the Itô integral and Itô’s formula. These tools became fundamental in mathematical finance, physics and stochastic differential equations.</p>
 
 
 </section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">
-window.document.addEventListener("DOMContentLoaded", function (event) {
-  const toggleBodyColorMode = (bsSheetEl) => {
-    const mode = bsSheetEl.getAttribute("data-mode");
-    const bodyEl = window.document.querySelector("body");
-    if (mode === "dark") {
-      bodyEl.classList.add("quarto-dark");
-      bodyEl.classList.remove("quarto-light");
-    } else {
-      bodyEl.classList.add("quarto-light");
-      bodyEl.classList.remove("quarto-dark");
-    }
-  }
-  const toggleBodyColorPrimary = () => {
-    const bsSheetEl = window.document.querySelector("link#quarto-bootstrap");
-    if (bsSheetEl) {
-      toggleBodyColorMode(bsSheetEl);
-    }
-  }
-  toggleBodyColorPrimary();  
-  const icon = "";
-  const anchorJS = new window.AnchorJS();
-  anchorJS.options = {
-    placement: 'right',
-    icon: icon
-  };
-  anchorJS.add('.anchored');
-  const isCodeAnnotation = (el) => {
-    for (const clz of el.classList) {
-      if (clz.startsWith('code-annotation-')) {                     
-        return true;
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
       }
+      return false;
     }
-    return false;
-  }
-  const onCopySuccess = function(e) {
-    // button target
-    const button = e.trigger;
-    // don't keep focus
-    button.blur();
-    // flash "checked"
-    button.classList.add('code-copy-button-checked');
-    var currentTitle = button.getAttribute("title");
-    button.setAttribute("title", "Copied!");
-    let tooltip;
-    if (window.bootstrap) {
-      button.setAttribute("data-bs-toggle", "tooltip");
-      button.setAttribute("data-bs-placement", "left");
-      button.setAttribute("data-bs-title", "Copied!");
-      tooltip = new bootstrap.Tooltip(button, 
-        { trigger: "manual", 
-          customClass: "code-copy-button-tooltip",
-          offset: [0, -8]});
-      tooltip.show();    
-    }
-    setTimeout(function() {
-      if (tooltip) {
-        tooltip.hide();
-        button.removeAttribute("data-bs-title");
-        button.removeAttribute("data-bs-toggle");
-        button.removeAttribute("data-bs-placement");
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
       }
-      button.setAttribute("title", currentTitle);
-      button.classList.remove('code-copy-button-checked');
-    }, 1000);
-    // clear code selection
-    e.clearSelection();
-  }
-  const getTextToCopy = function(trigger) {
-      const codeEl = trigger.previousElementSibling.cloneNode(true);
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+      const outerScaffold = trigger.parentElement.cloneNode(true);
+      const codeEl = outerScaffold.querySelector('code');
       for (const childEl of codeEl.children) {
         if (isCodeAnnotation(childEl)) {
           childEl.remove();
         }
       }
       return codeEl.innerText;
-  }
-  const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
-    text: getTextToCopy
-  });
-  clipboard.on('success', onCopySuccess);
-  if (window.document.getElementById('quarto-embedded-source-code-modal')) {
-    const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
-      text: getTextToCopy,
-      container: window.document.getElementById('quarto-embedded-source-code-modal')
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
     });
-    clipboardModal.on('success', onCopySuccess);
-  }
-    var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
-    var mailtoRegex = new RegExp(/^mailto:/);
-      var filterRegex = new RegExp('/' + window.location.host + '/');
-    var isInternal = (href) => {
-        return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
     }
-    // Inspect non-navigation links and adorn them if external
- 	var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
-    for (var i=0; i<links.length; i++) {
-      const link = links[i];
-      if (!isInternal(link.href)) {
-        // undo the damage that might have been done by quarto-nav.js in the case of
-        // links that we want to consider external
-        if (link.dataset.originalHref !== undefined) {
-          link.href = link.dataset.originalHref;
-        }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp('/' + window.location.host + '/');
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
       }
-    }
-  function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
-    const config = {
-      allowHTML: true,
-      maxWidth: 500,
-      delay: 100,
-      arrow: false,
-      appendTo: function(el) {
-          return el.parentElement;
-      },
-      interactive: true,
-      interactiveBorder: 10,
-      theme: 'quarto',
-      placement: 'bottom-start',
-    };
-    if (contentFn) {
-      config.content = contentFn;
-    }
-    if (onTriggerFn) {
-      config.onTrigger = onTriggerFn;
-    }
-    if (onUntriggerFn) {
-      config.onUntrigger = onUntriggerFn;
-    }
-    window.tippy(el, config); 
-  }
-  const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
-  for (var i=0; i<noterefs.length; i++) {
-    const ref = noterefs[i];
-    tippyHover(ref, function() {
-      // use id or data attribute instead here
-      let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
-      try { href = new URL(href).hash; } catch {}
-      const id = href.replace(/^#\/?/, "");
-      const note = window.document.getElementById(id);
-      if (note) {
-        return note.innerHTML;
-      } else {
-        return "";
-      }
-    });
-  }
-  const xrefs = window.document.querySelectorAll('a.quarto-xref');
-  const processXRef = (id, note) => {
-    // Strip column container classes
-    const stripColumnClz = (el) => {
-      el.classList.remove("page-full", "page-columns");
-      if (el.children) {
-        for (const child of el.children) {
-          stripColumnClz(child);
-        }
-      }
-    }
-    stripColumnClz(note)
-    if (id === null || id.startsWith('sec-')) {
-      // Special case sections, only their first couple elements
-      const container = document.createElement("div");
-      if (note.children && note.children.length > 2) {
-        container.appendChild(note.children[0].cloneNode(true));
-        for (let i = 1; i < note.children.length; i++) {
-          const child = note.children[i];
-          if (child.tagName === "P" && child.innerText === "") {
-            continue;
-          } else {
-            container.appendChild(child.cloneNode(true));
-            break;
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
           }
         }
-        if (window.Quarto?.typesetMath) {
-          window.Quarto.typesetMath(container);
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
         }
-        return container.innerHTML
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
       } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
         if (window.Quarto?.typesetMath) {
           window.Quarto.typesetMath(note);
         }
-        return note.innerHTML;
-      }
-    } else {
-      // Remove any anchor links if they are present
-      const anchorLink = note.querySelector('a.anchorjs-link');
-      if (anchorLink) {
-        anchorLink.remove();
-      }
-      if (window.Quarto?.typesetMath) {
-        window.Quarto.typesetMath(note);
-      }
-      if (note.classList.contains("callout")) {
-        return note.outerHTML;
-      } else {
-        return note.innerHTML;
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
       }
     }
-  }
-  for (var i=0; i<xrefs.length; i++) {
-    const xref = xrefs[i];
-    tippyHover(xref, undefined, function(instance) {
-      instance.disable();
-      let url = xref.getAttribute('href');
-      let hash = undefined; 
-      if (url.startsWith('#')) {
-        hash = url;
-      } else {
-        try { hash = new URL(url).hash; } catch {}
-      }
-      if (hash) {
-        const id = hash.replace(/^#\/?/, "");
-        const note = window.document.getElementById(id);
-        if (note !== null) {
-          try {
-            const html = processXRef(id, note.cloneNode(true));
-            instance.setContent(html);
-          } finally {
-            instance.enable();
-            instance.show();
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
           }
         } else {
-          // See if we can fetch this
-          fetch(url.split('#')[0])
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
           .then(res => res.text())
           .then(html => {
             const parser = new DOMParser();
             const htmlDoc = parser.parseFromString(html, "text/html");
-            const note = htmlDoc.getElementById(id);
+            const note = htmlDoc.querySelector('main.content');
             if (note !== null) {
-              const html = processXRef(id, note);
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
               instance.setContent(html);
             } 
           }).finally(() => {
@@ -756,185 +825,161 @@ window.document.addEventListener("DOMContentLoaded", function (event) {
             instance.show();
           });
         }
-      } else {
-        // See if we can fetch a full url (with no hash to target)
-        // This is a special case and we should probably do some content thinning / targeting
-        fetch(url)
-        .then(res => res.text())
-        .then(html => {
-          const parser = new DOMParser();
-          const htmlDoc = parser.parseFromString(html, "text/html");
-          const note = htmlDoc.querySelector('main.content');
-          if (note !== null) {
-            // This should only happen for chapter cross references
-            // (since there is no id in the URL)
-            // remove the first header
-            if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
-              note.children[0].remove();
-            }
-            const html = processXRef(null, note);
-            instance.setContent(html);
-          } 
-        }).finally(() => {
-          instance.enable();
-          instance.show();
-        });
-      }
-    }, function(instance) {
-    });
-  }
-      let selectedAnnoteEl;
-      const selectorForAnnotation = ( cell, annotation) => {
-        let cellAttr = 'data-code-cell="' + cell + '"';
-        let lineAttr = 'data-code-annotation="' +  annotation + '"';
-        const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
-        return selector;
-      }
-      const selectCodeLines = (annoteEl) => {
-        const doc = window.document;
-        const targetCell = annoteEl.getAttribute("data-target-cell");
-        const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
-        const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
-        const lines = annoteSpan.getAttribute("data-code-lines").split(",");
-        const lineIds = lines.map((line) => {
-          return targetCell + "-" + line;
-        })
-        let top = null;
-        let height = null;
-        let parent = null;
-        if (lineIds.length > 0) {
-            //compute the position of the single el (top and bottom and make a div)
-            const el = window.document.getElementById(lineIds[0]);
-            top = el.offsetTop;
-            height = el.offsetHeight;
-            parent = el.parentElement.parentElement;
-          if (lineIds.length > 1) {
-            const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
-            const bottom = lastEl.offsetTop + lastEl.offsetHeight;
-            height = bottom - top;
-          }
-          if (top !== null && height !== null && parent !== null) {
-            // cook up a div (if necessary) and position it 
-            let div = window.document.getElementById("code-annotation-line-highlight");
-            if (div === null) {
-              div = window.document.createElement("div");
-              div.setAttribute("id", "code-annotation-line-highlight");
-              div.style.position = 'absolute';
-              parent.appendChild(div);
-            }
-            div.style.top = top - 2 + "px";
-            div.style.height = height + 4 + "px";
-            div.style.left = 0;
-            let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
-            if (gutterDiv === null) {
-              gutterDiv = window.document.createElement("div");
-              gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
-              gutterDiv.style.position = 'absolute';
-              const codeCell = window.document.getElementById(targetCell);
-              const gutter = codeCell.querySelector('.code-annotation-gutter');
-              gutter.appendChild(gutterDiv);
-            }
-            gutterDiv.style.top = top - 2 + "px";
-            gutterDiv.style.height = height + 4 + "px";
-          }
-          selectedAnnoteEl = annoteEl;
-        }
-      };
-      const unselectCodeLines = () => {
-        const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
-        elementsIds.forEach((elId) => {
-          const div = window.document.getElementById(elId);
-          if (div) {
-            div.remove();
-          }
-        });
-        selectedAnnoteEl = undefined;
-      };
-        // Handle positioning of the toggle
-    window.addEventListener(
-      "resize",
-      throttle(() => {
-        elRect = undefined;
-        if (selectedAnnoteEl) {
-          selectCodeLines(selectedAnnoteEl);
-        }
-      }, 10)
-    );
-    function throttle(fn, ms) {
-    let throttle = false;
-    let timer;
-      return (...args) => {
-        if(!throttle) { // first call gets through
-            fn.apply(this, args);
-            throttle = true;
-        } else { // all the others get throttled
-            if(timer) clearTimeout(timer); // cancel #2
-            timer = setTimeout(() => {
-              fn.apply(this, args);
-              timer = throttle = false;
-            }, ms);
-        }
-      };
-    }
-      // Attach click handler to the DT
-      const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
-      for (const annoteDlNode of annoteDls) {
-        annoteDlNode.addEventListener('click', (event) => {
-          const clickedEl = event.target;
-          if (clickedEl !== selectedAnnoteEl) {
-            unselectCodeLines();
-            const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
-            if (activeEl) {
-              activeEl.classList.remove('code-annotation-active');
-            }
-            selectCodeLines(clickedEl);
-            clickedEl.classList.add('code-annotation-active');
-          } else {
-            // Unselect the line
-            unselectCodeLines();
-            clickedEl.classList.remove('code-annotation-active');
-          }
-        });
-      }
-  const findCites = (el) => {
-    const parentEl = el.parentElement;
-    if (parentEl) {
-      const cites = parentEl.dataset.cites;
-      if (cites) {
-        return {
-          el,
-          cites: cites.split(' ')
-        };
-      } else {
-        return findCites(el.parentElement)
-      }
-    } else {
-      return undefined;
-    }
-  };
-  var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
-  for (var i=0; i<bibliorefs.length; i++) {
-    const ref = bibliorefs[i];
-    const citeInfo = findCites(ref);
-    if (citeInfo) {
-      tippyHover(citeInfo.el, function() {
-        var popup = window.document.createElement('div');
-        citeInfo.cites.forEach(function(cite) {
-          var citeDiv = window.document.createElement('div');
-          citeDiv.classList.add('hanging-indent');
-          citeDiv.classList.add('csl-entry');
-          var biblioDiv = window.document.getElementById('ref-' + cite);
-          if (biblioDiv) {
-            citeDiv.innerHTML = biblioDiv.innerHTML;
-          }
-          popup.appendChild(citeDiv);
-        });
-        return popup.innerHTML;
+      }, function(instance) {
       });
     }
-  }
-});
-</script>
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./index.html" class="pagination-link" aria-label="Preface">

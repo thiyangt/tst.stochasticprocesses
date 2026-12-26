@@ -1,5 +1,33 @@
 # Introduction
 
+## Why Study Stochastic Processes?
+
+Many phenomena in the real world evolve over time in ways that cannot be predicted with certainty. Examples include daily temperature, rainfall, disease transmission, stock prices, customer arrivals, animal movement and population growth.
+
+Traditional statistical methods often focus on understanding the distribution of observations or relationships between variables. However, when the interest lies in how a random phenomenon evolves over time, we need a framework that describes both randomness and temporal dependence.
+
+This is where stochastic processes become important.
+
+A stochastic process is a collection of random variables indexed by time or another parameter. It provides a mathematical framework for describing systems whose behaviour changes over time under uncertainty.
+
+## What can we learn from stochastic processes?
+
+Studying stochastic processes allows us to:
+
+- Model uncertainty: Represent phenomena that evolve randomly over time.
+
+- Understand temporal dependence: Investigate how the present state relates to previous states.
+
+- Describe system dynamics: Understand how a system changes over time.
+
+- Predict future behaviour: Develop probabilistic forecasts and quantify uncertainty.
+
+- Evaluate risks: Estimate the probability of rare events, failures and extreme outcomes.
+
+- Support decision-making: Use mathematical models to make informed decisions under uncertainty.
+
+**An important distinction is that stochastic processes do not necessarily aim to predict the exact future outcome.** Instead, they help us understand the possible future outcomes and their associated probabilities.
+
 ## What is a Stochastic Process?
 
 First, let's see what does "stochastic" mean?  The meaning of "stochastic" is **random**.  The term "process" refers to a mathematical or statistical model that describes the evolution of a random variable over time. In the study of a stochastic process, we examine a collection of random variables indexed by a certain parameter, typically time, representing the evolution of a system over a series of discrete or continuous instances.
@@ -42,6 +70,7 @@ In many real life situations, observations are made over a period of time. Stoch
 4. **Frequency of Events:** You can examine the frequency of specific events occurring within a given time frame.
 
 These are just a few examples of the probabilistic questions that can be addressed using stochastic processes. The specific questions you can answer will depend on the nature of the process and the data available for analysis.
+
 
 ## Definition of a stochastic process
 
@@ -226,20 +255,93 @@ ggplot(data=df, aes(x=t, y=xt)) +
 
 The answer is "No". The reason is when you observe the above R-code you can see the values are generated based on the function $\sin(2 \pi t)$. Hence, there is no randomness associated with he random variables. This type of process is called a deterministic process. 
 
-  
-## Stationary condition of a stochastic process
- 
- 
-
-## Independent increments condition of a stochastic process
-
-## Stationary increments condition of a stochastic process
-
-
- 
-
-
-## Stochastic processes vs probaility calculation in a single random variable
 
 ## Applications of stochastic processes
 
+Student Assignment: Applications of Stochastic Processes
+
+Title: Exploring Stochastic Processes in Real-World Applications
+
+Objective: 
+
+To identify how stochastic processes are used to model real-world phenomena, understand the role of randomness and time, and explain the practical importance of stochastic modelling.
+
+Assignment instructions:
+
+Select one real-world application where stochastic processes are used. Investigate the application and prepare a short report explaining how stochastic processes help understand or model the phenomenon.
+
+Suggested application areas:
+
+- Public health	Modelling:  the spread of dengue or COVID-19
+
+- Weather and climate:	Daily rainfall or temperature patterns
+
+- Finance: 	Stock price movements
+
+- Ecology: 	Animal movement and migration
+
+- Population studies: 	Population growth and birth–death processes
+
+- Business:	Customer arrivals and waiting times
+
+- Engineering:	Reliability and system failures
+
+- Computer science:	Internet traffic and network congestion
+
+- Transportation:	Vehicle arrivals and traffic flow
+
+- Insurance:	Modelling insurance claims
+
+Questions to address
+
+1. Introduction: Describe the real-world phenomenon you selected.
+
+2. Randomness: Why is this phenomenon considered random?
+
+3. Time: How does the phenomenon evolve over time?
+
+4. Stochastic process: What stochastic process or model is suitable for describing the phenomenon? For example, Markov chain, Poisson process, random walk or Brownian motion.
+
+5. Application: How is the stochastic process used in practice?
+
+6. Decision-making: What insights can be obtained using this model?
+
+7. Limitations: What are the limitations of using a stochastic process to represent this phenomenon?
+
+## A Brief History of Stochastic Processes
+
+The development of stochastic processes is closely connected to the history of probability theory, mathematics, physics, biology and economics.
+
+Here is a chronological account of some important milestones.
+
+**1654 – Foundations of probability theory**
+
+Blaise Pascal and Pierre de Fermat developed foundational ideas in probability through their correspondence on gambling problems. These developments helped establish the mathematical foundations needed for studying random phenomena.
+
+**1713 – The law of large numbers**
+
+Jacob Bernoulli published Ars Conjectandi, which presented an early formal version of the law of large numbers. This established an important connection between probability and long-run behaviour.
+
+**1900 – Random processes in finance**
+
+Louis Bachelier introduced a mathematical model of stock price movements in his doctoral thesis Théorie de la spéculation. His work anticipated important ideas in the theory of Brownian motion and mathematical finance.
+
+**1906 – Markov chains**
+
+Andrey Markov developed the mathematical theory of dependent random sequences. His work introduced what are now known as Markov chains, where the future state depends on the current state rather than the entire past history.
+
+**1920s – Mathematical foundations of Brownian motion**
+
+Norbert Wiener developed a rigorous mathematical construction of Brownian motion, leading to the Wiener process, a fundamental continuous-time stochastic process.
+
+**1933 – Axiomatic foundations of probability**
+
+Andrey Kolmogorov published Grundbegriffe der Wahrscheinlichkeitsrechnung (Foundations of the Theory of Probability). His axiomatic formulation provided a rigorous mathematical foundation for modern probability theory and stochastic processes.
+
+**1940s–1950s – Modern stochastic process theory**
+
+Joseph L. Doob made major contributions to the rigorous mathematical theory of stochastic processes, including martingales, conditional expectation and the foundations of modern probability.
+
+**1940s onwards – Stochastic calculus88
+
+Kiyosi Itô developed stochastic calculus, particularly the Itô integral and Itô's formula. These tools became fundamental in mathematical finance, physics and stochastic differential equations.
