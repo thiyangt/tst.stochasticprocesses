@@ -24,6 +24,41 @@ ul.task-list li input[type="checkbox"] {
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
 }
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
 </style>
 
 
@@ -168,7 +203,10 @@ ul.task-list li input[type="checkbox"] {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a></li>
+  <li><a href="#preface" id="toc-preface" class="nav-link active" data-scroll-target="#preface">Preface</a>
+  <ul class="collapse">
+  <li><a href="#acknowledgements-and-accompanying-resources" id="toc-acknowledgements-and-accompanying-resources" class="nav-link" data-scroll-target="#acknowledgements-and-accompanying-resources">Acknowledgements and Accompanying Resources</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -203,10 +241,31 @@ ul.task-list li input[type="checkbox"] {
 
 <section id="preface" class="level1 unnumbered">
 <h1 class="unnumbered">Preface</h1><p><img src="cover.png" title="Introduction to Stochastic Processes" class="quarto-cover-image nolightbox img-fluid"></p>
-<p>This is a Quarto book.</p>
-<p>To learn more about Quarto books visit <a href="https://quarto.org/docs/books" class="uri">https://quarto.org/docs/books</a>.</p>
+<p>Stochastic processes provide a mathematical framework for understanding and modelling phenomena that evolve randomly over time or space. Many processes in the real world are inherently uncertain. Examples include fluctuations in stock market prices, changes in weather conditions, the spread of infectious diseases, customer arrivals at service centres, population growth, and the movement of animals. Although the exact outcome of these phenomena cannot always be predicted, their underlying patterns and probabilistic behaviour can be studied using mathematical and statistical tools. Stochastic processes provide the foundation for such investigations.</p>
+<p>The study of stochastic processes brings together concepts from probability theory, statistics, and mathematical modelling. Unlike deterministic processes, where the future state is completely determined by the current state and known conditions, stochastic processes incorporate randomness into their mathematical descriptions. They allow us to investigate how uncertainty develops, how random systems evolve, and how the behaviour of a system can be described through probability distributions, expected values, variances, and dependence structures.</p>
+<p>This book introduces the fundamental concepts and methods of stochastic processes, beginning with the basic definitions and classifications of random processes. It explores important concepts such as state spaces, parameter spaces, sample paths, finite-dimensional distributions, independence, stationarity, and dependence. Particular attention is given to important classes of stochastic processes, including discrete-time and continuous-time processes, Markov chains, Poisson processes, and other commonly used stochastic models.</p>
+<p>Throughout the book, mathematical explanations are supported by practical examples, illustrations, and computational activities. The use of R provides opportunities to simulate random processes, visualise sample paths, investigate theoretical properties, and explore the behaviour of stochastic models through experimentation. These computational activities are intended to complement mathematical understanding rather than replace it.</p>
+<p>The primary aim of this book is to develop both theoretical understanding and practical skills. It is intended for undergraduate students in statistics, mathematics, data science, and related disciplines, as well as researchers and practitioners interested in modelling uncertainty in real-world systems. Readers are encouraged not only to understand the mathematical properties of stochastic processes but also to recognise when and how these models can be applied to practical problems.</p>
+<p><strong>Accompanying R Package and Acknowledgements</strong></p>
+<p>This book is accompanied by an R package designed to support the practical exploration of stochastic processes. The package provides computational resources, examples, and activities that allow readers to simulate stochastic processes, visualise their sample paths, investigate their properties, and develop a deeper understanding of the theoretical concepts introduced throughout the book. Readers are encouraged to work through the R examples and experiment with the code to strengthen their understanding through practical applications.</p>
+<p>To install and load the package use</p>
+<div class="code-copy-outer-scaffold"><div class="sourceCode" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a>pak<span class="sc">::</span><span class="fu">pak</span>(<span class="st">"thiyangt/stochastic"</span>)</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="fu">library</span>(stochastic)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<section id="acknowledgements-and-accompanying-resources" class="level2">
+<h2 class="anchored" data-anchor-id="acknowledgements-and-accompanying-resources">Acknowledgements and Accompanying Resources</h2>
+<p>The development of this book has also benefited from a wide range of reference books, lecture notes, research articles, online resources, and other educational materials.</p>
+<p>I gratefully acknowledge the lecture notes on Markov Chains prepared by <a href="https://www.math.hkbu.edu.hk/~hpeng/Math3826/Lecture_Note2.pdf">H. Peng, Department of Mathematics, Hong Kong Baptist University</a>, which provided useful reference material for developing the discussions and explanations of stochastic processes and Markov chains.</p>
+<p>I also acknowledge Sheldon M. Ross’s textbook, A First Course in Probability, which has been an important reference for the foundational probability concepts underpinning this book. .</p>
+<p>I sincerely appreciate the contributions of these authors and educators, whose teaching materials and scholarly work have supported the development of this book.</p>
+<p>Suggested references</p>
+<ol type="1">
+<li><p>Peng, H. Lecture Notes 2: Markov Chains. Department of Mathematics, Hong Kong Baptist University. Lecture notes (PDF). URL: <a href="https://www.math.hkbu.edu.hk/~hpeng/Math3826/Lecture_Note2.pdf">https://www.math.hkbu.edu.hk/~hpeng/Math3826/Lecture_Note2.pdf</a></p></li>
+<li><p>Ross, S. M. (2019). A First Course in Probability (10th ed.). Pearson.</p></li>
+</ol>
+<p>These resources have provided valuable guidance in shaping the content, explanations, examples, and structure of the book.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->
