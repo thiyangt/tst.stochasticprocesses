@@ -1,0 +1,218 @@
+
+# Transition Probabilities and Instantaneous Transition Rates
+
+A common difficulty when studying continuous-time Markov chains is understanding the difference between transition probabilities over a specified time interval and instantaneous transition rates. The distinction is subtle but fundamental.
+
+In a continuous-time Markov chain (CTMC), the process evolves continuously over time and can move from one state to another at any instant. To describe the behaviour of such a process, it is important to distinguish between the probability of a transition occurring over a specified time interval and the instantaneous rate at which the transition occurs.
+
+## Transition Probabilities
+
+Let $\{X(t), t \geq 0\}$ be a continuous-time Markov chain with state space $S$. The transition probability from state $i$ to state $j$ over a time interval of length $h$ is defined as
+
+$$
+P_{ij}(h) = P(X(t+h)=j \mid X(t)=i).
+$$
+
+This represents the probability that the process will be in state $j$ at time $t+h$, given that it is currently in state $i$ at time $t$.
+
+For example, consider a machine that can be either operational or failed. If the machine is currently operational, the transition probability over the next hour describes the probability that it will be failed at the end of that hour.
+
+### Instantaneous Transition Rates
+
+In continuous-time stochastic processes, the probability of a transition occurring at one exact instant is zero under the usual continuous-time jump-process models. Therefore, instead of considering the probability of a transition at an exact instant, we examine the probability of a transition occurring within a very small time interval.
+
+For two distinct states $i$ and $j$, the instantaneous transition rate from state $i$ to state $j$ is defined as
+
+$$
+q_{ij} =
+\lim_{h \to 0}
+\frac{P(X(t+h)=j \mid X(t)=i)}{h},
+\qquad i \neq j.
+$$
+
+The instantaneous transition rate measures how rapidly transitions from state $i$ to state $j$ occur, given that the process is currently in state $i$.
+
+For a sufficiently small time interval $h$, the transition probability can be approximated by
+
+$$
+P_{ij}(h) = q_{ij}h + o(h),
+\qquad i \neq j,
+$$
+
+where $o(h)$ represents terms that become negligible relative to $h$ as $h$ approaches zero.
+
+Thus, the probability of a transition over a very small time interval is approximately equal to the instantaneous transition rate multiplied by the length of the interval.
+
+### Probability of Remaining in the Same State
+
+The process may also remain in its current state during a small time interval. The probability of remaining in state $i$ is
+
+$$
+P_{ii}(h) = 1 + q_{ii}h + o(h),
+$$
+
+where
+
+$$
+q_{ii} = -\sum_{j \neq i}q_{ij}.
+$$
+
+The diagonal element $q_{ii}$ is therefore the negative of the total instantaneous rate of leaving state $i$.
+
+Consequently,
+
+$$
+P_{ii}(h)
+=
+1-\left(\sum_{j \neq i}q_{ij}\right)h+o(h).
+$$
+
+### Numerical Example: Machine Failure
+
+Consider a machine that is initially operational. Suppose the instantaneous failure rate is $0.2$ per hour. Let $h$ denote a small time interval measured in hours.
+
+For a sufficiently small interval,
+
+$$
+P(\text{machine fails within }h)
+\approx 0.2h.
+$$
+
+The following table illustrates how the approximate probability of failure changes as the time interval becomes smaller.
+
+| Time interval $h$ (hours) | Approximate probability of failure |
+|---:|---:|
+| 1 | 0.2 |
+| 0.1 | 0.02 |
+| 0.01 | 0.002 |
+| 0.001 | 0.0002 |
+
+As the time interval decreases, the probability of failure also decreases. However, the ratio of the probability of failure to the time interval approaches the instantaneous failure rate:
+
+$$
+\begin{aligned}
+q
+&= \lim_{h \to 0}
+\frac{P(\text{failure within }h)}{h}\\
+&= 0.2 \text{ per hour}.
+\end{aligned}
+$$
+
+**Note:** The probabilities in the table are first-order approximations. They are not exact probabilities for finite time intervals. Under an exponential holding-time model with a constant failure rate of $0.2$, the exact probability of failure within $h$ hours is
+
+$$
+P(T \leq h)=1-e^{-0.2h}.
+$$
+
+### Transition Probabilities versus Instantaneous Transition Rates
+
+The distinction between transition probabilities and instantaneous transition rates is summarised below.
+
+| Feature | Transition probability | Instantaneous transition rate |
+|:---|:---|:---|
+| Notation | $P_{ij}(h)$ | $q_{ij}$ |
+| Meaning | Probability of moving from state $i$ to state $j$ over a time interval | Rate at which transitions from state $i$ to state $j$ occur |
+| Time interval | Specified time interval | Infinitesimally small time interval |
+| Mathematical range | Between 0 and 1 | Non-negative for $i \neq j$ |
+| Units | Dimensionless | Inverse time |
+| Interpretation | Likelihood of a transition | Speed of transition |
+
+**It is important to recognise that an instantaneous transition rate is not a probability.** It describes the rate at which transitions occur and is obtained as the limiting ratio of a transition probability to the length of a time interval.
+
+These instantaneous transition rates form the elements of the **infinitesimal generator matrix**, which is used to describe the evolution of a continuous-time Markov chain.
+
+
+## Summary: The Difference Between Transition Probabilities and Instantaneous Transition Rates
+
+### 1. The Main Problem
+
+Suppose a continuous-time Markov chain is currently in state $i$. We want to understand the probability that the process moves to state $j$.
+
+There are two different questions.
+
+**Question 1: Transition probability**
+
+What is the probability that the process will be in state $j$ after a time interval of length $h$?
+
+$$
+P_{ij}(h) = P(X(t+h)=j \mid X(t)=i).
+$$
+
+This is a probability over a specified time interval.
+
+**Question 2: Instantaneous transition rate**
+
+How quickly does the process move from state $i$ to state $j$ at time $t$?
+
+$$
+q_{ij} =
+\lim_{h\rightarrow 0}
+\frac{P(X(t+h)=j\mid X(t)=i)}{h},
+\qquad i\neq j.
+$$
+
+This is a rate, not a probability.
+
+### 2. Why Do We Need Instantaneous Transition Rates?
+
+Consider a machine that is currently operating. The machine may fail at any time.
+
+Suppose its failure rate is $\lambda=0.2$ per hour.
+
+We cannot meaningfully ask for the probability of failure at one exact instant because, in a continuous-time model, the probability of a transition at an exact instant is zero.
+
+Instead, we consider a very small time interval $h$.
+
+For sufficiently small $h$,
+
+$$
+P(X(t+h)=1\mid X(t)=0)
+=0.2h+o(h).
+$$
+
+This means that the probability of failure during a short interval is approximately proportional to the length of that interval.
+
+### 3. Numerical Illustration
+
+Suppose the failure rate is 0.2 per hour.
+
+| Time interval $h$ (hours) | Approximate probability of failure |
+|:---:|:---:|
+| 1 | 0.2 |
+| 0.1 | 0.02 |
+| 0.01 | 0.002 |
+| 0.001 | 0.0002 |
+
+These values use the first-order approximation $P(\text{failure})\approx\lambda h$, not the exact exponential waiting-time probabilities.
+
+As the time interval becomes smaller, the probability of a transition also becomes smaller.
+
+However, the ratio of the transition probability to the interval length approaches a constant:
+
+$$
+\lim_{h\to0}\frac{0.2h+o(h)}{h}=0.2.
+$$
+
+This limiting value is the instantaneous transition rate.
+
+### 4. The Mathematical Relationship
+
+For a CTMC, the transition probabilities satisfy
+
+$$
+P_{ij}(h)=
+\begin{cases}
+q_{ij}h+o(h), & i\neq j,\\[6pt]
+1+q_{ii}h+o(h), & i=j.
+\end{cases}
+$$
+
+Here:
+
+- $P_{ij}(h)$ is a probability.
+- $q_{ij}$ is an instantaneous transition rate.
+- $o(h)$ represents terms that become negligible relative to $h$ as $h\to0$.
+
+The important distinction is that the instantaneous transition rate is obtained by taking a limit of the transition probability divided by the interval length.
+
+
