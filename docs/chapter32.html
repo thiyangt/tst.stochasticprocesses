@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>chapter32 – Introduction to Stochastic Processes</title>
+<title>5&nbsp; Extensions of the Poisson Process – Introduction to Stochastic Processes</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -22,6 +22,41 @@ ul.task-list li input[type="checkbox"] {
   width: 0.8em;
   margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
   vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
 }
 </style>
 
@@ -73,10 +108,39 @@ ul.task-list li input[type="checkbox"] {
   }
 }</script>
 
+  <script src="https://cdnjs.cloudflare.com/polyfill/v3/polyfill.min.js?features=es6"></script>
+  <script defer="" src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml-full.js" type="text/javascript"></script>
+
+<script type="text/javascript">
+const typesetMath = (el) => {
+  if (window.MathJax) {
+    // MathJax Typeset
+    window.MathJax.typeset([el]);
+  } else if (window.katex) {
+    // KaTeX Render
+    var mathElements = el.getElementsByClassName("math");
+    var macros = [];
+    for (var i = 0; i < mathElements.length; i++) {
+      var texText = mathElements[i].firstChild;
+      if (mathElements[i].tagName == "SPAN" && texText && texText.data) {
+        window.katex.render(texText.data, mathElements[i], {
+          displayMode: mathElements[i].classList.contains('display'),
+          throwOnError: false,
+          macros: macros,
+          fleqn: false
+        });
+      }
+    }
+  }
+}
+window.Quarto = {
+  typesetMath
+};
+</script>
 
 </head>
 
-<body class="nav-sidebar floating fullcontent quarto-light">
+<body class="nav-sidebar floating quarto-light">
 
 <div id="quarto-search-results"></div>
   <header id="quarto-header" class="headroom fixed-top">
@@ -85,7 +149,7 @@ ul.task-list li input[type="checkbox"] {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter32.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">chapter32.html</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter32.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Extensions of the Poisson Process</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -143,7 +207,7 @@ ul.task-list li input[type="checkbox"] {
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter32.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">chapter32.html</span></span></a>
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Extensions of the Poisson Process</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -181,15 +245,1282 @@ ul.task-list li input[type="checkbox"] {
 </nav>
 <div id="quarto-sidebar-glass" class="quarto-sidebar-collapse-item" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item"></div>
 <!-- margin-sidebar -->
-    
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">Table of contents</h2>
+   
+  <ul>
+  <li><a href="#learning-objectives" id="toc-learning-objectives" class="nav-link active" data-scroll-target="#learning-objectives"><span class="header-section-number">5.1</span> Learning objectives</a></li>
+  <li><a href="#thinning-splitting-of-a-poisson-process" id="toc-thinning-splitting-of-a-poisson-process" class="nav-link" data-scroll-target="#thinning-splitting-of-a-poisson-process"><span class="header-section-number">5.2</span> Thinning (Splitting) of a Poisson Process</a>
+  <ul class="collapse">
+  <li><a href="#thinning-theorem" id="toc-thinning-theorem" class="nav-link" data-scroll-target="#thinning-theorem"><span class="header-section-number">5.2.1</span> Thinning theorem</a></li>
+  <li><a href="#example-electric-vehicles-arriving-at-a-charging-station" id="toc-example-electric-vehicles-arriving-at-a-charging-station" class="nav-link" data-scroll-target="#example-electric-vehicles-arriving-at-a-charging-station"><span class="header-section-number">5.2.2</span> Example: Electric vehicles arriving at a charging station</a></li>
+  <li><a href="#example-new-and-existing-customers-at-a-bank" id="toc-example-new-and-existing-customers-at-a-bank" class="nav-link" data-scroll-target="#example-new-and-existing-customers-at-a-bank"><span class="header-section-number">5.2.3</span> Example: New and existing customers at a bank</a></li>
+  </ul></li>
+  <li><a href="#extension-splitting-into-more-than-two-types" id="toc-extension-splitting-into-more-than-two-types" class="nav-link" data-scroll-target="#extension-splitting-into-more-than-two-types"><span class="header-section-number">5.3</span> Extension: Splitting into more than two types</a></li>
+  <li><a href="#compound-poisson-process" id="toc-compound-poisson-process" class="nav-link" data-scroll-target="#compound-poisson-process"><span class="header-section-number">5.4</span> Compound Poisson Process</a>
+  <ul class="collapse">
+  <li><a href="#definition" id="toc-definition" class="nav-link" data-scroll-target="#definition"><span class="header-section-number">5.4.1</span> Definition</a></li>
+  <li><a href="#examples-of-compound-poisson-processes" id="toc-examples-of-compound-poisson-processes" class="nav-link" data-scroll-target="#examples-of-compound-poisson-processes"><span class="header-section-number">5.4.2</span> Examples of compound Poisson processes</a></li>
+  <li><a href="#relationship-with-the-ordinary-poisson-process" id="toc-relationship-with-the-ordinary-poisson-process" class="nav-link" data-scroll-target="#relationship-with-the-ordinary-poisson-process"><span class="header-section-number">5.4.3</span> Relationship with the ordinary Poisson process</a></li>
+  <li><a href="#mean-and-variance-of-a-compound-poisson-process" id="toc-mean-and-variance-of-a-compound-poisson-process" class="nav-link" data-scroll-target="#mean-and-variance-of-a-compound-poisson-process"><span class="header-section-number">5.4.4</span> Mean and variance of a compound Poisson process</a></li>
+  <li><a href="#example-containers-arriving-at-a-seaport" id="toc-example-containers-arriving-at-a-seaport" class="nav-link" data-scroll-target="#example-containers-arriving-at-a-seaport"><span class="header-section-number">5.4.5</span> Example: Containers arriving at a seaport</a></li>
+  <li><a href="#additional-example-insurance-claims" id="toc-additional-example-insurance-claims" class="nav-link" data-scroll-target="#additional-example-insurance-claims"><span class="header-section-number">5.4.6</span> Additional example: Insurance claims</a></li>
+  </ul></li>
+  <li><a href="#non-homogeneous-poisson-process" id="toc-non-homogeneous-poisson-process" class="nav-link" data-scroll-target="#non-homogeneous-poisson-process"><span class="header-section-number">5.5</span> Non-homogeneous Poisson Process</a>
+  <ul class="collapse">
+  <li><a href="#stationary-increments" id="toc-stationary-increments" class="nav-link" data-scroll-target="#stationary-increments"><span class="header-section-number">5.5.1</span> Stationary increments</a></li>
+  <li><a href="#definition-of-a-non-homogeneous-poisson-process" id="toc-definition-of-a-non-homogeneous-poisson-process" class="nav-link" data-scroll-target="#definition-of-a-non-homogeneous-poisson-process"><span class="header-section-number">5.5.2</span> Definition of a non-homogeneous Poisson process</a></li>
+  <li><a href="#the-cumulative-intensity-function" id="toc-the-cumulative-intensity-function" class="nav-link" data-scroll-target="#the-cumulative-intensity-function"><span class="header-section-number">5.5.3</span> The cumulative intensity function</a></li>
+  <li><a href="#distribution-of-the-number-of-events" id="toc-distribution-of-the-number-of-events" class="nav-link" data-scroll-target="#distribution-of-the-number-of-events"><span class="header-section-number">5.5.4</span> Distribution of the number of events</a></li>
+  <li><a href="#mean-and-variance-of-a-non-homogeneous-poisson-process" id="toc-mean-and-variance-of-a-non-homogeneous-poisson-process" class="nav-link" data-scroll-target="#mean-and-variance-of-a-non-homogeneous-poisson-process"><span class="header-section-number">5.5.5</span> Mean and variance of a non-homogeneous Poisson process</a></li>
+  <li><a href="#notation" id="toc-notation" class="nav-link" data-scroll-target="#notation"><span class="header-section-number">5.5.6</span> Notation</a></li>
+  </ul></li>
+  <li><a href="#applications-of-non-homogeneous-poisson-processes" id="toc-applications-of-non-homogeneous-poisson-processes" class="nav-link" data-scroll-target="#applications-of-non-homogeneous-poisson-processes"><span class="header-section-number">5.6</span> Applications of Non-homogeneous Poisson Processes</a>
+  <ul class="collapse">
+  <li><a href="#buses-arriving-at-a-bus-terminal" id="toc-buses-arriving-at-a-bus-terminal" class="nav-link" data-scroll-target="#buses-arriving-at-a-bus-terminal"><span class="header-section-number">5.6.1</span> Buses arriving at a bus terminal</a></li>
+  <li><a href="#students-arriving-at-a-university-cafeteria" id="toc-students-arriving-at-a-university-cafeteria" class="nav-link" data-scroll-target="#students-arriving-at-a-university-cafeteria"><span class="header-section-number">5.6.2</span> Students arriving at a university cafeteria</a></li>
+  <li><a href="#emergency-calls-received-by-a-hospital" id="toc-emergency-calls-received-by-a-hospital" class="nav-link" data-scroll-target="#emergency-calls-received-by-a-hospital"><span class="header-section-number">5.6.3</span> Emergency calls received by a hospital</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">5.7</span> Summary</a></li>
+  <li><a href="#exercises" id="toc-exercises" class="nav-link" data-scroll-target="#exercises"><span class="header-section-number">5.8</span> Exercises</a>
+  <ul class="collapse">
+  <li><a href="#thinning-of-a-poisson-process" id="toc-thinning-of-a-poisson-process" class="nav-link" data-scroll-target="#thinning-of-a-poisson-process"><span class="header-section-number">5.8.1</span> Thinning of a Poisson process</a></li>
+  <li><a href="#independent-customer-streams" id="toc-independent-customer-streams" class="nav-link" data-scroll-target="#independent-customer-streams"><span class="header-section-number">5.8.2</span> Independent customer streams</a></li>
+  <li><a href="#compound-poisson-process-1" id="toc-compound-poisson-process-1" class="nav-link" data-scroll-target="#compound-poisson-process-1"><span class="header-section-number">5.8.3</span> Compound Poisson process</a></li>
+  <li><a href="#non-homogeneous-poisson-process-1" id="toc-non-homogeneous-poisson-process-1" class="nav-link" data-scroll-target="#non-homogeneous-poisson-process-1"><span class="header-section-number">5.8.4</span> Non-homogeneous Poisson process</a></li>
+  <li><a href="#application-and-interpretation" id="toc-application-and-interpretation" class="nav-link" data-scroll-target="#application-and-interpretation"><span class="header-section-number">5.8.5</span> Application and interpretation</a></li>
+  </ul></li>
+  </ul>
+</nav>
+    </div>
 <!-- main -->
-<main class="content" id="quarto-document-content"><header id="title-block-header" class="quarto-title-block"></header>
+<main class="content" id="quarto-document-content">
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Extensions of the Poisson Process</span></h1>
+</div>
 
 
 
+<div class="quarto-title-meta">
+
+    
+  
+    
+  </div>
+  
 
 
+</header>
 
+
+<section id="learning-objectives" class="level2" data-number="5.1">
+<h2 data-number="5.1" class="anchored" data-anchor-id="learning-objectives"><span class="header-section-number">5.1</span> Learning objectives</h2>
+<p>By the end of this chapter, students should be able to:</p>
+<ol type="1">
+<li>Explain the thinning and splitting properties of a Poisson process.</li>
+<li>Apply the thinning property to calculate probabilities involving independently classified events.</li>
+<li>Define a compound Poisson process and identify situations where it is appropriate.</li>
+<li>Calculate the expectation and variance of a compound Poisson random variable.</li>
+<li>Explain the difference between homogeneous and non-homogeneous Poisson processes.</li>
+<li>Define a non-homogeneous Poisson process using its intensity function.</li>
+<li>Calculate probabilities and expected numbers of events over specified time intervals in a non-homogeneous Poisson process.</li>
+</ol>
+</section>
+<section id="thinning-splitting-of-a-poisson-process" class="level2" data-number="5.2">
+<h2 data-number="5.2" class="anchored" data-anchor-id="thinning-splitting-of-a-poisson-process"><span class="header-section-number">5.2</span> Thinning (Splitting) of a Poisson Process</h2>
+<p>In many applications, events occurring according to a Poisson process can be classified into different categories.</p>
+<p>For example:</p>
+<ul>
+<li>Vehicles passing a toll gate can be classified as cars or motorcycles.</li>
+<li>Incoming telephone calls can be classified as local or international calls.</li>
+<li>Items produced by a manufacturing process can be classified as defective or non-defective.</li>
+<li>Customers entering a supermarket can be classified according to their payment method, such as cash or card.</li>
+</ul>
+<p>Suppose that events occur according to a Poisson process with rate <span class="math inline">\(\lambda\)</span>. Each event is independently classified into one of two types:</p>
+<ul>
+<li>Type I, with probability <span class="math inline">\(p\)</span>.</li>
+<li>Type II, with probability <span class="math inline">\(1-p\)</span>.</li>
+</ul>
+<p>The process of separating the original Poisson process into two processes according to these classifications is called <strong>thinning</strong> or <strong>splitting</strong> of a Poisson process.</p>
+<p>We are interested in studying the two resulting counting processes separately.</p>
+<p>Let</p>
+<p><span class="math display">\[
+N_1(t)=\text{number of Type I events in }[0,t]
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+N_2(t)=\text{number of Type II events in }[0,t].
+\]</span></p>
+<p>Since every event belongs to exactly one of the two categories,</p>
+<p><span class="math display">\[
+N(t)=N_1(t)+N_2(t).
+\]</span></p>
+<section id="thinning-theorem" class="level3" data-number="5.2.1">
+<h3 data-number="5.2.1" class="anchored" data-anchor-id="thinning-theorem"><span class="header-section-number">5.2.1</span> Thinning theorem</h3>
+<p><strong>Proposition</strong></p>
+<p>Consider a Poisson process <span class="math inline">\(\{N(t):t\geq 0\}\)</span> with rate <span class="math inline">\(\lambda\)</span>.</p>
+<p>Suppose that each event is independently classified as Type I with probability <span class="math inline">\(p\)</span> and Type II with probability <span class="math inline">\(1-p\)</span>.</p>
+<p>Let <span class="math inline">\(N_1(t)\)</span> and <span class="math inline">\(N_2(t)\)</span> denote the numbers of Type I and Type II events, respectively, occurring during the interval <span class="math inline">\([0,t]\)</span>.</p>
+<p>Then:</p>
+<ol type="1">
+<li><span class="math inline">\(\{N_1(t):t\geq 0\}\)</span> is a Poisson process with rate <span class="math inline">\(\lambda p\)</span>.</li>
+<li><span class="math inline">\(\{N_2(t):t\geq 0\}\)</span> is a Poisson process with rate <span class="math inline">\(\lambda(1-p)\)</span>.</li>
+<li>The two resulting Poisson processes are independent.</li>
+</ol>
+<p>Therefore, independently classifying the events of a Poisson process produces two independent Poisson processes with appropriately reduced rates.</p>
+<p><strong>Proof (in-class)</strong></p>
+<p>We first demonstrate that <span class="math inline">\(N_1(t)\)</span> follows a Poisson distribution.</p>
+<p>Since the original number of events in <span class="math inline">\([0,t]\)</span> follows a Poisson distribution,</p>
+<p><span class="math display">\[
+N(t)\sim \operatorname{Poisson}(\lambda t).
+\]</span></p>
+<p>Given that <span class="math inline">\(N(t)=n\)</span>, the number of Type I events follows a binomial distribution:</p>
+<p><span class="math display">\[
+N_1(t)\mid N(t)=n
+\sim \operatorname{Binomial}(n,p).
+\]</span></p>
+<p>Using the law of total probability,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P[N_1(t)=k]
+&amp;=\sum_{n=k}^{\infty}
+P[N_1(t)=k\mid N(t)=n]P[N(t)=n]\\
+&amp;=\sum_{n=k}^{\infty}
+{n\choose k}p^k(1-p)^{n-k}
+\frac{e^{-\lambda t}(\lambda t)^n}{n!}.
+\end{aligned}
+\]</span></p>
+<p>Let <span class="math inline">\(j=n-k\)</span>. Then,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P[N_1(t)=k]
+&amp;=\frac{e^{-\lambda t}(\lambda tp)^k}{k!}
+\sum_{j=0}^{\infty}
+\frac{[\lambda t(1-p)]^j}{j!}\\
+&amp;=\frac{e^{-\lambda t}(\lambda tp)^k}{k!}
+e^{\lambda t(1-p)}\\
+&amp;=\frac{e^{-\lambda tp}(\lambda tp)^k}{k!}.
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+N_1(t)\sim\operatorname{Poisson}(\lambda pt).
+\]</span></p>
+<p>Similarly,</p>
+<p><span class="math display">\[
+N_2(t)\sim\operatorname{Poisson}(\lambda(1-p)t).
+\]</span></p>
+<p>To establish independence, consider the joint probability:</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P[N_1(t)=i,N_2(t)=j]\\
+&amp;=P[N(t)=i+j]
+{ i+j\choose i}p^i(1-p)^j\\
+&amp;=\frac{e^{-\lambda t}(\lambda t)^{i+j}}{(i+j)!}
+\frac{(i+j)!}{i!j!}p^i(1-p)^j\\
+&amp;=\frac{e^{-\lambda pt}(\lambda pt)^i}{i!}
+\frac{e^{-\lambda(1-p)t}
+[\lambda(1-p)t]^j}{j!}.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P[N_1(t)=i,N_2(t)=j]\\
+&amp;=P[N_1(t)=i]P[N_2(t)=j].
+\end{aligned}
+\]</span></p>
+<p>Thus, the two counts are independent.</p>
+<p>The independent-increments property of the original process, together with the independent classification of events, ensures that both resulting processes have independent increments. Consequently, they are independent Poisson processes.</p>
+<p>This completes the proof.</p>
+</section>
+<section id="example-electric-vehicles-arriving-at-a-charging-station" class="level3" data-number="5.2.2">
+<h3 data-number="5.2.2" class="anchored" data-anchor-id="example-electric-vehicles-arriving-at-a-charging-station"><span class="header-section-number">5.2.2</span> Example: Electric vehicles arriving at a charging station</h3>
+<p>Vehicles arrive at a particular charging station according to a Poisson process at an average rate of 12 vehicles per hour. Suppose that 30% of the vehicles are electric vehicles and that each vehicle is independently classified.</p>
+<p>Find the probability that at least 8 electric vehicles arrive during the next two hours.</p>
+<p><strong>Solution</strong></p>
+<p>Let <span class="math inline">\(N(t)\)</span> denote the total number of vehicles arriving during time <span class="math inline">\(t\)</span>.</p>
+<p>The original arrival rate is</p>
+<p><span class="math display">\[
+\lambda=12\text{ vehicles per hour}.
+\]</span></p>
+<p>The probability that a vehicle is electric is</p>
+<p><span class="math display">\[
+p=0.30.
+\]</span></p>
+<p>By the thinning theorem, electric vehicles arrive according to a Poisson process with rate</p>
+<p><span class="math display">\[
+\lambda_1=\lambda p
+=12(0.30)=3.6.
+\]</span></p>
+<p>For a two-hour period, the Poisson parameter is</p>
+<p><span class="math display">\[
+\mu=\lambda_1t=3.6(2)=7.2.
+\]</span></p>
+<p>Let <span class="math inline">\(N_1(2)\)</span> denote the number of electric vehicles arriving during the next two hours.</p>
+<p>Then,</p>
+<p><span class="math display">\[
+N_1(2)\sim\operatorname{Poisson}(7.2).
+\]</span></p>
+<p>We need to calculate</p>
+<p><span class="math display">\[
+P[N_1(2)\geq 8].
+\]</span></p>
+<p>Using the complement rule,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P[N_1(2)\geq 8]
+&amp;=1-P[N_1(2)\leq 7]\\
+&amp;=1-\sum_{k=0}^{7}
+\frac{e^{-7.2}(7.2)^k}{k!}.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{P[N_1(2)\geq 8]\approx 0.4013}
+\]</span></p>
+<p>In R, the probability can be calculated using:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb1"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">7</span>, <span class="at">lambda =</span> <span class="fl">7.2</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.4310588</code></pre>
+</div>
+</div>
+</section>
+<section id="example-new-and-existing-customers-at-a-bank" class="level3" data-number="5.2.3">
+<h3 data-number="5.2.3" class="anchored" data-anchor-id="example-new-and-existing-customers-at-a-bank"><span class="header-section-number">5.2.3</span> Example: New and existing customers at a bank</h3>
+<p>Customers arrive at a bank according to a Poisson process at a rate of 12 customers per hour.</p>
+<p>Each customer is independently classified as either a new customer or an existing customer, with equal probabilities.</p>
+<p>Suppose that exactly 4 new customers arrive during a particular hour.</p>
+<p>Answer the following questions.</p>
+<p><strong>(i)</strong> Find the probability that exactly 6 existing customers arrive during the same hour.</p>
+<p><strong>(ii)</strong> Find the probability that at least 10 existing customers arrive during the same hour.</p>
+<p><strong>(iii)</strong> Find the probability that at least 14 customers arrive in total, given that exactly 4 new customers have arrived.</p>
+<p><strong>Solution</strong></p>
+<p>The original arrival rate is</p>
+<p><span class="math display">\[
+\lambda=12.
+\]</span></p>
+<p>The probability of being a new customer is <span class="math inline">\(p=0.5\)</span>.</p>
+<p>Therefore, by the thinning theorem, the new and existing customer arrival processes are independent Poisson processes, each with rate</p>
+<p><span class="math display">\[
+\lambda_1=12(0.5)=6
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\lambda_2=12(0.5)=6.
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+N_1(1)\sim\operatorname{Poisson}(6)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+N_2(1)\sim\operatorname{Poisson}(6).
+\]</span></p>
+<p><strong>(i) Probability of exactly 6 existing customers</strong></p>
+<p>We need</p>
+<p><span class="math display">\[
+P[N_2(1)=6].
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P[N_2(1)=6]
+&amp;=\frac{e^{-6}6^6}{6!}\\
+&amp;\approx 0.1606.
+\end{aligned}
+\]</span></p>
+<p><strong>(ii) Probability of at least 10 existing customers</strong></p>
+<p>We need</p>
+<p><span class="math display">\[
+P[N_2(1)\geq 10].
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P[N_2(1)\geq 10]
+&amp;=1-P[N_2(1)\leq 9]\\
+&amp;=1-\sum_{k=0}^{9}
+\frac{e^{-6}6^k}{k!}\\
+&amp;\approx 0.0839.
+\end{aligned}
+\]</span></p>
+<p><strong>(iii) Probability of at least 14 customers in total</strong></p>
+<p>We are given that exactly 4 new customers arrived.</p>
+<p>Therefore, at least 14 customers in total requires at least</p>
+<p><span class="math display">\[
+14-4=10
+\]</span></p>
+<p>existing customers.</p>
+<p>Since the two processes are independent,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P[N_1(1)+N_2(1)\geq14
+\mid N_1(1)=4]\\
+&amp;=P[N_2(1)\geq10]\\
+&amp;\approx 0.0839.
+\end{aligned}
+\]</span></p>
+<p>Notice that knowing the number of new customers does not change the distribution of existing customers because the two thinned processes are independent.</p>
+</section>
+</section>
+<section id="extension-splitting-into-more-than-two-types" class="level2" data-number="5.3">
+<h2 data-number="5.3" class="anchored" data-anchor-id="extension-splitting-into-more-than-two-types"><span class="header-section-number">5.3</span> Extension: Splitting into more than two types</h2>
+<p>The thinning property can be extended to more than two categories.</p>
+<p>Suppose that each event is independently classified into one of <span class="math inline">\(r\)</span> categories with probabilities</p>
+<p><span class="math display">\[
+p_1,p_2,\ldots,p_r,
+\]</span></p>
+<p>where</p>
+<p><span class="math display">\[
+\sum_{i=1}^{r}p_i=1.
+\]</span></p>
+<p>If the original process is a Poisson process with rate <span class="math inline">\(\lambda\)</span>, then the counting process for category <span class="math inline">\(i\)</span> is a Poisson process with rate</p>
+<p><span class="math display">\[
+\boxed{\lambda_i=\lambda p_i.}
+\]</span></p>
+<p>Furthermore, the resulting <span class="math inline">\(r\)</span> Poisson processes are mutually independent.</p>
+<p><strong>Example</strong></p>
+<p>Suppose customers arrive at a supermarket at a rate of 30 per hour. Customers independently choose one of three checkout methods:</p>
+<ul>
+<li>Cash: probability 0.2.</li>
+<li>Card: probability 0.5.</li>
+<li>Mobile payment: probability 0.3.</li>
+</ul>
+<p>The corresponding arrival rates are:</p>
+<p><span class="math display">\[
+\begin{aligned}
+\lambda_{\text{cash}}&amp;=30(0.2)=6,\\
+\lambda_{\text{card}}&amp;=30(0.5)=15,\\
+\lambda_{\text{mobile}}&amp;=30(0.3)=9.
+\end{aligned}
+\]</span></p>
+<p>Thus, the three customer streams are independent Poisson processes with rates 6, 15 and 9 customers per hour, respectively.</p>
+</section>
+<section id="compound-poisson-process" class="level2" data-number="5.4">
+<h2 data-number="5.4" class="anchored" data-anchor-id="compound-poisson-process"><span class="header-section-number">5.4</span> Compound Poisson Process</h2>
+<p>In an ordinary Poisson process, we count the number of events occurring within a specified time interval.</p>
+<p>However, in some applications, each event contributes a random amount to a total quantity.</p>
+<p>For example:</p>
+<ul>
+<li>Ships arrive at a port according to a Poisson process. Each ship carries a random number of containers.</li>
+<li>Customers enter a supermarket according to a Poisson process. Each customer spends a random amount of money.</li>
+<li>Insurance claims occur according to a Poisson process. Each claim has a random claim amount.</li>
+<li>Trucks arrive at a distribution centre according to a Poisson process. Each truck carries a random quantity of goods.</li>
+</ul>
+<p>In these situations, we are interested not only in the number of events but also in the cumulative contribution of all events.</p>
+<p>This leads to the concept of a <strong>compound Poisson process</strong>.</p>
+<section id="definition" class="level3" data-number="5.4.1">
+<h3 data-number="5.4.1" class="anchored" data-anchor-id="definition"><span class="header-section-number">5.4.1</span> Definition</h3>
+<p>A stochastic process <span class="math inline">\(\{X(t):t\geq0\}\)</span> is called a compound Poisson process if it can be represented as</p>
+<p><span class="math display">\[
+\boxed{
+X(t)=\sum_{i=1}^{N(t)}Y_i,\quad t\geq0
+}
+\]</span></p>
+<p>where:</p>
+<ul>
+<li><span class="math inline">\(\{N(t):t\geq0\}\)</span> is a Poisson process with rate <span class="math inline">\(\lambda\)</span>.</li>
+<li><span class="math inline">\(Y_1,Y_2,\ldots\)</span> are independent and identically distributed random variables.</li>
+<li>The random variables <span class="math inline">\(Y_i\)</span> are independent of the Poisson process <span class="math inline">\(N(t)\)</span>.</li>
+</ul>
+<p>The random variable <span class="math inline">\(Y_i\)</span> represents the contribution associated with the <span class="math inline">\(i\)</span>-th event.</p>
+<p>The sum is defined to be zero when <span class="math inline">\(N(t)=0\)</span>.</p>
+<p>For a fixed time <span class="math inline">\(t\)</span>, <span class="math inline">\(X(t)\)</span> is called a compound Poisson random variable.</p>
+</section>
+<section id="examples-of-compound-poisson-processes" class="level3" data-number="5.4.2">
+<h3 data-number="5.4.2" class="anchored" data-anchor-id="examples-of-compound-poisson-processes"><span class="header-section-number">5.4.2</span> Examples of compound Poisson processes</h3>
+<p><strong>Example 1: Total revenue from supermarket customers</strong></p>
+<p>Suppose customers enter a supermarket according to a Poisson process with rate <span class="math inline">\(\lambda\)</span> customers per hour.</p>
+<p>Let <span class="math inline">\(Y_i\)</span> represent the amount of money spent by the <span class="math inline">\(i\)</span>-th customer.</p>
+<p>Assume that the amounts spent by different customers are independent and identically distributed.</p>
+<p>Then,</p>
+<p><span class="math display">\[
+X(t)=\sum_{i=1}^{N(t)}Y_i
+\]</span></p>
+<p>represents the total revenue generated by customers during the first <span class="math inline">\(t\)</span> hours.</p>
+<p>Here:</p>
+<ul>
+<li><span class="math inline">\(N(t)\)</span> is the number of customers.</li>
+<li><span class="math inline">\(Y_i\)</span> is the amount spent by customer <span class="math inline">\(i\)</span>.</li>
+<li><span class="math inline">\(X(t)\)</span> is the total revenue.</li>
+</ul>
+<p><strong>Example 2: Containers arriving at a seaport</strong></p>
+<p>Suppose cargo ships arrive at a seaport according to a Poisson process.</p>
+<p>Let <span class="math inline">\(Y_i\)</span> denote the number of containers carried by the <span class="math inline">\(i\)</span>-th ship.</p>
+<p>Assume that the numbers of containers carried by different ships are independent and identically distributed.</p>
+<p>Then,</p>
+<p><span class="math display">\[
+X(t)=\sum_{i=1}^{N(t)}Y_i
+\]</span></p>
+<p>represents the total number of containers arriving at the seaport during the first <span class="math inline">\(t\)</span> hours.</p>
+<p><strong>Example 3: Insurance claims</strong></p>
+<p>Suppose insurance claims are submitted according to a Poisson process with rate <span class="math inline">\(\lambda\)</span> claims per month.</p>
+<p>Let <span class="math inline">\(Y_i\)</span> represent the monetary value of the <span class="math inline">\(i\)</span>-th insurance claim.</p>
+<p>Then,</p>
+<p><span class="math display">\[
+X(t)=\sum_{i=1}^{N(t)}Y_i
+\]</span></p>
+<p>represents the total claim amount accumulated during the first <span class="math inline">\(t\)</span> months.</p>
+<p>This model is particularly useful in actuarial science and insurance risk modelling.</p>
+</section>
+<section id="relationship-with-the-ordinary-poisson-process" class="level3" data-number="5.4.3">
+<h3 data-number="5.4.3" class="anchored" data-anchor-id="relationship-with-the-ordinary-poisson-process"><span class="header-section-number">5.4.3</span> Relationship with the ordinary Poisson process</h3>
+<p>Consider the compound Poisson process</p>
+<p><span class="math display">\[
+X(t)=\sum_{i=1}^{N(t)}Y_i.
+\]</span></p>
+<p>If every event contributes exactly one unit, that is,</p>
+<p><span class="math display">\[
+Y_i=1,\quad i=1,2,\ldots,
+\]</span></p>
+<p>then</p>
+<p><span class="math display">\[
+\begin{aligned}
+X(t)
+&amp;=\sum_{i=1}^{N(t)}1\\
+&amp;=N(t).
+\end{aligned}
+\]</span></p>
+<p>Therefore, the ordinary Poisson process is a special case of the compound Poisson process.</p>
+</section>
+<section id="mean-and-variance-of-a-compound-poisson-process" class="level3" data-number="5.4.4">
+<h3 data-number="5.4.4" class="anchored" data-anchor-id="mean-and-variance-of-a-compound-poisson-process"><span class="header-section-number">5.4.4</span> Mean and variance of a compound Poisson process</h3>
+<p>Let</p>
+<p><span class="math display">\[
+X(t)=\sum_{i=1}^{N(t)}Y_i,
+\]</span></p>
+<p>where <span class="math inline">\(N(t)\)</span> follows a Poisson distribution with parameter <span class="math inline">\(\lambda t\)</span>.</p>
+<p>Assume that the random variables <span class="math inline">\(Y_i\)</span> are independent and identically distributed, independent of <span class="math inline">\(N(t)\)</span>, and have finite second moments.</p>
+<p>Then,</p>
+<p><span class="math display">\[
+\boxed{E[X(t)]=\lambda t E[Y_1]}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\boxed{Var[X(t)]=\lambda t E[Y_1^2].}
+\]</span></p>
+<p><strong>Proof</strong></p>
+<p>Using the law of conditional expectation,</p>
+<p><span class="math display">\[
+E[X(t)]
+=E[E[X(t)\mid N(t)]].
+\]</span></p>
+<p>Given that <span class="math inline">\(N(t)=n\)</span>,</p>
+<p><span class="math display">\[
+X(t)=Y_1+Y_2+\cdots+Y_n.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+E[X(t)\mid N(t)=n]=nE[Y_1].
+\]</span></p>
+<p>Consequently,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[X(t)]
+&amp;=E[N(t)E(Y_1)]\\
+&amp;=E(Y_1)E[N(t)]\\
+&amp;=\lambda t E(Y_1).
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\boxed{E[X(t)]=\lambda t E[Y_1].}
+\]</span></p>
+<p>To obtain the variance, use the law of total variance:</p>
+<p><span class="math display">\[
+\begin{aligned}
+Var[X(t)]
+={}&amp;E[Var(X(t)\mid N(t))]\\
+&amp;+Var[E(X(t)\mid N(t))].
+\end{aligned}
+\]</span></p>
+<p>Given <span class="math inline">\(N(t)=n\)</span>, the variance is</p>
+<p><span class="math display">\[
+Var[X(t)\mid N(t)=n]=nVar(Y_1).
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[Var(X(t)\mid N(t))]
+&amp;=Var(Y_1)E[N(t)]\\
+&amp;=\lambda t Var(Y_1).
+\end{aligned}
+\]</span></p>
+<p>Also,</p>
+<p><span class="math display">\[
+\begin{aligned}
+Var[E(X(t)\mid N(t))]
+&amp;=Var[N(t)E(Y_1)]\\
+&amp;=[E(Y_1)]^2Var[N(t)]\\
+&amp;=\lambda t[E(Y_1)]^2.
+\end{aligned}
+\]</span></p>
+<p>Combining these results,</p>
+<p><span class="math display">\[
+\begin{aligned}
+Var[X(t)]
+&amp;=\lambda t Var(Y_1)
++\lambda t[E(Y_1)]^2\\
+&amp;=\lambda t
+\left\{Var(Y_1)+[E(Y_1)]^2\right\}\\
+&amp;=\lambda t E[Y_1^2].
+\end{aligned}
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\boxed{Var[X(t)]=\lambda t E[Y_1^2].}
+\]</span></p>
+</section>
+<section id="example-containers-arriving-at-a-seaport" class="level3" data-number="5.4.5">
+<h3 data-number="5.4.5" class="anchored" data-anchor-id="example-containers-arriving-at-a-seaport"><span class="header-section-number">5.4.5</span> Example: Containers arriving at a seaport</h3>
+<p>Cargo ships arrive at a seaport according to a Poisson process with an average rate of 3 ships per week.</p>
+<p>The number of containers carried by each ship is independent and follows the probability distribution below.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Number of containers (<span class="math inline">\(Y\)</span>)</th>
+<th style="text-align: center;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">0.2</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">30</td>
+<td style="text-align: center;">0.3</td>
+</tr>
+</tbody>
+</table>
+<p>Find the expected value and variance of the total number of containers arriving during a five-week period.</p>
+<p><strong>Solution</strong></p>
+<p>Let <span class="math inline">\(N(t)\)</span> denote the number of ships arriving during <span class="math inline">\(t\)</span> weeks.</p>
+<p>The arrival rate is</p>
+<p><span class="math display">\[
+\lambda=3\text{ ships per week}.
+\]</span></p>
+<p>The time period is</p>
+<p><span class="math display">\[
+t=5\text{ weeks}.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+N(5)\sim\operatorname{Poisson}(15).
+\]</span></p>
+<p>Let <span class="math inline">\(Y\)</span> denote the number of containers carried by a randomly selected ship.</p>
+<p>First, calculate the expected number of containers per ship:</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(Y)
+&amp;=\sum_y yP(Y=y)\\
+&amp;=10(0.2)+20(0.5)+30(0.3)\\
+&amp;=21.
+\end{aligned}
+\]</span></p>
+<p>Next, calculate the second moment:</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(Y^2)
+&amp;=\sum_y y^2P(Y=y)\\
+&amp;=10^2(0.2)+20^2(0.5)+30^2(0.3)\\
+&amp;=490.
+\end{aligned}
+\]</span></p>
+<p><strong>Expected total number of containers</strong></p>
+<p>Using the compound Poisson expectation formula,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[X(5)]
+&amp;=\lambda t E(Y)\\
+&amp;=3(5)(21)\\
+&amp;=315.
+\end{aligned}
+\]</span></p>
+<p>Therefore, the expected number of containers arriving during five weeks is</p>
+<p><span class="math display">\[
+\boxed{E[X(5)]=315.}
+\]</span></p>
+<p><strong>Variance of the total number of containers</strong></p>
+<p>Using the compound Poisson variance formula,</p>
+<p><span class="math display">\[
+\begin{aligned}
+Var[X(5)]
+&amp;=\lambda t E(Y^2)\\
+&amp;=3(5)(490)\\
+&amp;=7350.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{Var[X(5)]=7350.}
+\]</span></p>
+<p>Notice that the variance formula uses <span class="math inline">\(E(Y^2)\)</span>, not <span class="math inline">\(Var(Y)\)</span>.</p>
+</section>
+<section id="additional-example-insurance-claims" class="level3" data-number="5.4.6">
+<h3 data-number="5.4.6" class="anchored" data-anchor-id="additional-example-insurance-claims"><span class="header-section-number">5.4.6</span> Additional example: Insurance claims</h3>
+<p>An insurance company receives claims according to a Poisson process at a rate of 4 claims per day.</p>
+<p>The amount of each claim, measured in thousands of rupees, has the following probability distribution.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Claim amount (<span class="math inline">\(Y\)</span>)</th>
+<th style="text-align: center;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">10</td>
+<td style="text-align: center;">0.5</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0.3</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">50</td>
+<td style="text-align: center;">0.2</td>
+</tr>
+</tbody>
+</table>
+<p>Assume that claim amounts are independent and identically distributed and independent of the claim arrival process.</p>
+<p>Find:</p>
+<p><strong>(i)</strong> The expected total claim amount during a 10-day period.</p>
+<p><strong>(ii)</strong> The variance of the total claim amount during the same period.</p>
+<p><strong>Solution</strong></p>
+<p>First,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(Y)
+&amp;=10(0.5)+20(0.3)+50(0.2)\\
+&amp;=21.
+\end{aligned}
+\]</span></p>
+<p>Next,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E(Y^2)
+&amp;=10^2(0.5)+20^2(0.3)+50^2(0.2)\\
+&amp;=730.
+\end{aligned}
+\]</span></p>
+<p>The Poisson arrival rate is</p>
+<p><span class="math display">\[
+\lambda=4
+\]</span></p>
+<p>and the observation period is</p>
+<p><span class="math display">\[
+t=10.
+\]</span></p>
+<p>The expected total claim amount is</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[X(10)]
+&amp;=4(10)(21)\\
+&amp;=840.
+\end{aligned}
+\]</span></p>
+<p>Since the amounts are measured in thousands of rupees,</p>
+<p><span class="math display">\[
+\boxed{E[X(10)]=\text{Rs. }840,000.}
+\]</span></p>
+<p>The variance is</p>
+<p><span class="math display">\[
+\begin{aligned}
+Var[X(10)]
+&amp;=4(10)(730)\\
+&amp;=29200.
+\end{aligned}
+\]</span></p>
+<p>Since the original amounts were measured in thousands of rupees, the variance is in squared thousands of rupees.</p>
+<p><span class="math display">\[
+\boxed{Var[X(10)]=29200\;(\text{thousand Rs.})^2.}
+\]</span></p>
+</section>
+</section>
+<section id="non-homogeneous-poisson-process" class="level2" data-number="5.5">
+<h2 data-number="5.5" class="anchored" data-anchor-id="non-homogeneous-poisson-process"><span class="header-section-number">5.5</span> Non-homogeneous Poisson Process</h2>
+<p>In a homogeneous Poisson process, the average rate of occurrence of events remains constant over time.</p>
+<p>However, in many real-world situations, the rate at which events occur changes over time.</p>
+<p>For example:</p>
+<ul>
+<li>Students arrive at a university cafeteria at a higher rate during lunchtime than in the afternoon.</li>
+<li>Passengers arrive at an airport at different rates depending on flight departure schedules.</li>
+<li>Emergency calls received by a hospital may increase during certain periods of the day.</li>
+<li>Customers arrive at a supermarket at a higher rate during evenings and weekends.</li>
+<li>Electricity demand changes throughout the day.</li>
+</ul>
+<p>In such situations, assuming a constant arrival rate may not be appropriate.</p>
+<p>A <strong>non-homogeneous Poisson process (NHPP)</strong> allows the event arrival rate to vary over time.</p>
+<p>The main difference between the two processes is:</p>
+<ul>
+<li><strong>Homogeneous Poisson process:</strong> The arrival rate is constant, <span class="math inline">\(\lambda\)</span>.</li>
+<li><strong>Non-homogeneous Poisson process:</strong> The arrival rate is a function of time, <span class="math inline">\(\lambda(t)\)</span>.</li>
+</ul>
+<p>The function <span class="math inline">\(\lambda(t)\)</span> is called the <strong>intensity function</strong> or <strong>instantaneous rate function</strong>.</p>
+<p>Unlike the homogeneous Poisson process, a non-homogeneous Poisson process does not generally have stationary increments.</p>
+<section id="stationary-increments" class="level3" data-number="5.5.1">
+<h3 data-number="5.5.1" class="anchored" data-anchor-id="stationary-increments"><span class="header-section-number">5.5.1</span> Stationary increments</h3>
+<p>A counting process has stationary increments if the probability distribution of the number of events occurring in an interval depends only on the length of the interval and not on its starting point.</p>
+<p>For example, consider the intervals</p>
+<p><span class="math display">\[
+[1,2]\quad\text{and}\quad[5,6].
+\]</span></p>
+<p>Both intervals have length one.</p>
+<p>In a homogeneous Poisson process,</p>
+<p><span class="math display">\[
+N(2)-N(1)
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+N(6)-N(5)
+\]</span></p>
+<p>have the same probability distribution because the arrival rate is constant.</p>
+<p>More generally,</p>
+<p><span class="math display">\[
+N(t+s)-N(t)\sim\operatorname{Poisson}(\lambda s).
+\]</span></p>
+<p>Therefore, the distribution of the number of arrivals depends only on <span class="math inline">\(s\)</span>, the length of the interval.</p>
+<p>This property is called stationary increments.</p>
+<p>In a non-homogeneous Poisson process, the intensity function varies with time. Consequently, two intervals of equal length may have different expected numbers of arrivals.</p>
+<p>For example, the expected number of students arriving between 11:00 a.m. and 12:00 noon may be greater than the expected number arriving between 3:00 p.m. and 4:00 p.m.</p>
+<p>Thus, a non-homogeneous Poisson process does not generally have stationary increments.</p>
+<p>However, it retains the independent-increments property.</p>
+</section>
+<section id="definition-of-a-non-homogeneous-poisson-process" class="level3" data-number="5.5.2">
+<h3 data-number="5.5.2" class="anchored" data-anchor-id="definition-of-a-non-homogeneous-poisson-process"><span class="header-section-number">5.5.2</span> Definition of a non-homogeneous Poisson process</h3>
+<p>A counting process <span class="math inline">\(\{N(t):t\geq0\}\)</span> is called a non-homogeneous Poisson process with intensity function <span class="math inline">\(\lambda(t)\)</span>, where <span class="math inline">\(\lambda(t)\)</span> is non-negative and locally integrable, if the following conditions hold.</p>
+<p><strong>Condition 1: Initial condition</strong></p>
+<p><span class="math display">\[
+N(0)=0.
+\]</span></p>
+<p><strong>Condition 2: Independent increments</strong></p>
+<p>The numbers of events occurring during disjoint time intervals are independent.</p>
+<p><strong>Condition 3: Behaviour over a small time interval</strong></p>
+<p>For a small time interval of length <span class="math inline">\(h\)</span>,</p>
+<p><span class="math display">\[
+P[N(t+h)-N(t)=1]
+=\lambda(t)h+o(h),
+\]</span></p>
+<p><span class="math display">\[
+P[N(t+h)-N(t)=0]
+=1-\lambda(t)h+o(h),
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+P[N(t+h)-N(t)\geq2]=o(h),
+\]</span></p>
+<p>where <span class="math inline">\(o(h)\)</span> denotes a quantity that approaches zero faster than <span class="math inline">\(h\)</span> as <span class="math inline">\(h\rightarrow0\)</span>.</p>
+<p>The intensity function <span class="math inline">\(\lambda(t)\)</span> represents the instantaneous rate of event occurrence at time <span class="math inline">\(t\)</span>.</p>
+<p>In particular,</p>
+<p><span class="math display">\[
+\lambda(t)
+=
+\lim_{h\rightarrow0}
+\frac{P[N(t+h)-N(t)=1]}{h}.
+\]</span></p>
+</section>
+<section id="the-cumulative-intensity-function" class="level3" data-number="5.5.3">
+<h3 data-number="5.5.3" class="anchored" data-anchor-id="the-cumulative-intensity-function"><span class="header-section-number">5.5.3</span> The cumulative intensity function</h3>
+<p>For a non-homogeneous Poisson process, define the cumulative intensity function as</p>
+<p><span class="math display">\[
+\boxed{
+m(t)=\int_0^t\lambda(u)\,du.
+}
+\]</span></p>
+<p>The cumulative intensity function represents the expected number of events occurring during the interval <span class="math inline">\([0,t]\)</span>.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{E[N(t)]=m(t).}
+\]</span></p>
+<p>Unlike a homogeneous Poisson process, where the expected number of events is <span class="math inline">\(\lambda t\)</span>, the expected number of events in a non-homogeneous Poisson process is obtained by integrating the intensity function.</p>
+</section>
+<section id="distribution-of-the-number-of-events" class="level3" data-number="5.5.4">
+<h3 data-number="5.5.4" class="anchored" data-anchor-id="distribution-of-the-number-of-events"><span class="header-section-number">5.5.4</span> Distribution of the number of events</h3>
+<p><strong>Theorem</strong></p>
+<p>Let <span class="math inline">\(\{N(t):t\geq0\}\)</span> be a non-homogeneous Poisson process with intensity function <span class="math inline">\(\lambda(t)\)</span>.</p>
+<p>Then, for <span class="math inline">\(s\geq0\)</span> and <span class="math inline">\(t\geq0\)</span>,</p>
+<p><span class="math display">\[
+\boxed{
+P[N(t+s)-N(t)=n]
+=
+\frac{e^{-[m(t+s)-m(t)]}
+[m(t+s)-m(t)]^n}{n!}
+}
+\]</span></p>
+<p>for <span class="math inline">\(n=0,1,2,\ldots\)</span>, where</p>
+<p><span class="math display">\[
+m(t)=\int_0^t\lambda(u)\,du.
+\]</span></p>
+<p>Equivalently,</p>
+<p><span class="math display">\[
+N(t+s)-N(t)
+\sim
+\operatorname{Poisson}
+\left(
+\int_t^{t+s}\lambda(u)\,du
+\right).
+\]</span></p>
+<p>Thus, the number of events occurring during an interval follows a Poisson distribution, but its parameter is determined by the integral of the intensity function over that interval.</p>
+<p><strong>Proof (in-class)</strong></p>
+<p>The result follows from the independent-increments property and the infinitesimal definition of a non-homogeneous Poisson process.</p>
+<p>Students are encouraged to derive the probability distribution using the cumulative intensity function.</p>
+</section>
+<section id="mean-and-variance-of-a-non-homogeneous-poisson-process" class="level3" data-number="5.5.5">
+<h3 data-number="5.5.5" class="anchored" data-anchor-id="mean-and-variance-of-a-non-homogeneous-poisson-process"><span class="header-section-number">5.5.5</span> Mean and variance of a non-homogeneous Poisson process</h3>
+<p>Let</p>
+<p><span class="math display">\[
+N(t+s)-N(t)\sim\operatorname{Poisson}
+\left(
+\int_t^{t+s}\lambda(u)\,du
+\right).
+\]</span></p>
+<p>Since the mean and variance of a Poisson random variable are equal to its parameter,</p>
+<p><span class="math display">\[
+\boxed{
+E[N(t+s)-N(t)]
+=
+\int_t^{t+s}\lambda(u)\,du
+}
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+\boxed{
+Var[N(t+s)-N(t)]
+=
+\int_t^{t+s}\lambda(u)\,du.
+}
+\]</span></p>
+<p>Therefore, the expected number of events and the variance of the number of events over an interval are both equal to the integrated intensity over that interval.</p>
+</section>
+<section id="notation" class="level3" data-number="5.5.6">
+<h3 data-number="5.5.6" class="anchored" data-anchor-id="notation"><span class="header-section-number">5.5.6</span> Notation</h3>
+<p>For a homogeneous Poisson process,</p>
+<p><span class="math display">\[
+P_n(t)=P[N(t)=n].
+\]</span></p>
+<p>For a non-homogeneous Poisson process, it is useful to write</p>
+<p><span class="math display">\[
+P_{n,t}(s)=P[N(t+s)-N(t)=n].
+\]</span></p>
+<p>Here:</p>
+<ul>
+<li><span class="math inline">\(n\)</span> represents the number of events.</li>
+<li><span class="math inline">\(t\)</span> represents the starting time of the interval.</li>
+<li><span class="math inline">\(s\)</span> represents the length of the interval.</li>
+</ul>
+<p>Therefore,</p>
+<p><span class="math display">\[
+P_{n,t}(s)
+=
+\frac{
+e^{-\int_t^{t+s}\lambda(u)\,du}
+\left[\int_t^{t+s}\lambda(u)\,du\right]^n
+}{n!}.
+\]</span></p>
+<p>The distribution depends on both the starting time and the length of the interval.</p>
+</section>
+</section>
+<section id="applications-of-non-homogeneous-poisson-processes" class="level2" data-number="5.6">
+<h2 data-number="5.6" class="anchored" data-anchor-id="applications-of-non-homogeneous-poisson-processes"><span class="header-section-number">5.6</span> Applications of Non-homogeneous Poisson Processes</h2>
+<section id="buses-arriving-at-a-bus-terminal" class="level3" data-number="5.6.1">
+<h3 data-number="5.6.1" class="anchored" data-anchor-id="buses-arriving-at-a-bus-terminal"><span class="header-section-number">5.6.1</span> Buses arriving at a bus terminal</h3>
+<p>Buses arrive at a particular bus terminal according to a non-homogeneous Poisson process.</p>
+<p>Let <span class="math inline">\(t\)</span> denote the number of hours after 6:00 a.m.</p>
+<p>Suppose the average arrival rate is described as follows:</p>
+<ul>
+<li>From 6:00 a.m. to 9:00 a.m., the arrival rate increases linearly from 3 buses per hour to 9 buses per hour.</li>
+<li>From 9:00 a.m. to 12:00 noon, the arrival rate remains constant at 9 buses per hour.</li>
+<li>From 12:00 noon to 6:00 p.m., the arrival rate decreases linearly from 9 buses per hour to 3 buses per hour.</li>
+</ul>
+<p>Assume that the numbers of buses arriving during disjoint time intervals are independent.</p>
+<p>Find:</p>
+<p><strong>(i)</strong> The intensity function <span class="math inline">\(\lambda(t)\)</span>.</p>
+<p><strong>(ii)</strong> The expected number of buses arriving between 7:00 a.m. and 8:00 a.m.</p>
+<p><strong>(iii)</strong> The probability that no buses arrive between 7:00 a.m. and 8:00 a.m.</p>
+<p><strong>Solution</strong></p>
+<p><strong>(i) Intensity function</strong></p>
+<p>From 6:00 a.m. to 9:00 a.m., the rate increases linearly from 3 to 9 over three hours.</p>
+<p>The slope is</p>
+<p><span class="math display">\[
+\frac{9-3}{3}=2.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\lambda(t)=3+2t,\quad 0\leq t&lt;3.
+\]</span></p>
+<p>From 9:00 a.m. to 12:00 noon,</p>
+<p><span class="math display">\[
+\lambda(t)=9,\quad 3\leq t&lt;6.
+\]</span></p>
+<p>From 12:00 noon to 6:00 p.m., the rate decreases linearly from 9 to 3 over six hours.</p>
+<p>The slope is</p>
+<p><span class="math display">\[
+\frac{3-9}{6}=-1.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\lambda(t)=9-(t-6)=15-t,
+\quad 6\leq t\leq12.
+\]</span></p>
+<p>Combining these expressions,</p>
+<p><span class="math display">\[
+\boxed{
+\lambda(t)=
+\begin{cases}
+3+2t, &amp; 0\leq t&lt;3,\\
+9, &amp; 3\leq t&lt;6,\\
+15-t, &amp; 6\leq t\leq12.
+\end{cases}
+}
+\]</span></p>
+<p><strong>(ii) Expected number of buses between 7:00 a.m. and 8:00 a.m.</strong></p>
+<p>Since <span class="math inline">\(t\)</span> is measured from 6:00 a.m.,</p>
+<p><span class="math display">\[
+7{:}00\text{ a.m.}\longrightarrow t=1
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+8{:}00\text{ a.m.}\longrightarrow t=2.
+\]</span></p>
+<p>The expected number of arrivals is</p>
+<p><span class="math display">\[
+E[N(2)-N(1)]
+=
+\int_1^2(3+2u)\,du.
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[N(2)-N(1)]
+&amp;=\left[3u+u^2\right]_1^2\\
+&amp;=(6+4)-(3+1)\\
+&amp;=6.
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\boxed{E[N(2)-N(1)]=6.}
+\]</span></p>
+<p><strong>(iii) Probability that no buses arrive between 7:00 a.m. and 8:00 a.m.</strong></p>
+<p>The number of arrivals follows a Poisson distribution with parameter 6.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+N(2)-N(1)\sim\operatorname{Poisson}(6).
+\]</span></p>
+<p>The required probability is</p>
+<p><span class="math display">\[
+\begin{aligned}
+P[N(2)-N(1)=0]
+&amp;=\frac{e^{-6}6^0}{0!}\\
+&amp;=e^{-6}.
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+\boxed{P[N(2)-N(1)=0]\approx0.00248.}
+\]</span></p>
+<p>In R:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb3"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="fu">exp</span>(<span class="sc">-</span><span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.002478752</code></pre>
+</div>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb5"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="fu">dpois</span>(<span class="dv">0</span>, <span class="at">lambda =</span> <span class="dv">6</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.002478752</code></pre>
+</div>
+</div>
+</section>
+<section id="students-arriving-at-a-university-cafeteria" class="level3" data-number="5.6.2">
+<h3 data-number="5.6.2" class="anchored" data-anchor-id="students-arriving-at-a-university-cafeteria"><span class="header-section-number">5.6.2</span> Students arriving at a university cafeteria</h3>
+<p>Students arrive at a university cafeteria according to a non-homogeneous Poisson process.</p>
+<p>Let <span class="math inline">\(t\)</span> represent the number of hours after 10:00 a.m.</p>
+<p>Suppose the arrival rate is</p>
+<p><span class="math display">\[
+\lambda(t)=
+\begin{cases}
+20+10t, &amp; 0\leq t&lt;2,\\
+40, &amp; 2\leq t\leq4.
+\end{cases}
+\]</span></p>
+<p>The rate is measured in students per hour.</p>
+<p>Find:</p>
+<p><strong>(i)</strong> The expected number of students arriving between 10:30 a.m. and 11:30 a.m.</p>
+<p><strong>(ii)</strong> The probability that exactly 30 students arrive during this period.</p>
+<p><strong>(iii)</strong> The variance of the number of students arriving during this period.</p>
+<p><strong>Solution</strong></p>
+<p>The time interval is</p>
+<p><span class="math display">\[
+10{:}30\text{ a.m.}\longrightarrow t=0.5
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+11{:}30\text{ a.m.}\longrightarrow t=1.5.
+\]</span></p>
+<p>Both times lie within the first part of the intensity function.</p>
+<p><strong>(i) Expected number of students</strong></p>
+<p><span class="math display">\[
+\begin{aligned}
+E[N(1.5)-N(0.5)]
+&amp;=\int_{0.5}^{1.5}(20+10u)\,du\\
+&amp;=\left[20u+5u^2\right]_{0.5}^{1.5}\\
+&amp;=30.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{E[N(1.5)-N(0.5)]=30.}
+\]</span></p>
+<p><strong>(ii) Probability of exactly 30 students</strong></p>
+<p>The number of students follows a Poisson distribution with parameter 30.</p>
+<p>Thus,</p>
+<p><span class="math display">\[
+N(1.5)-N(0.5)\sim\operatorname{Poisson}(30).
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+&amp;P[N(1.5)-N(0.5)=30]\\
+&amp;=\frac{e^{-30}30^{30}}{30!}\\
+&amp;\approx0.0726.
+\end{aligned}
+\]</span></p>
+<p><strong>(iii) Variance</strong></p>
+<p>The variance of a Poisson random variable equals its parameter.</p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{Var[N(1.5)-N(0.5)]=30.}
+\]</span></p>
+</section>
+<section id="emergency-calls-received-by-a-hospital" class="level3" data-number="5.6.3">
+<h3 data-number="5.6.3" class="anchored" data-anchor-id="emergency-calls-received-by-a-hospital"><span class="header-section-number">5.6.3</span> Emergency calls received by a hospital</h3>
+<p>The number of emergency calls received by a hospital varies throughout the day.</p>
+<p>Suppose that the calls follow a non-homogeneous Poisson process with the following intensity function, where <span class="math inline">\(t\)</span> is measured in hours after 6:00 a.m.:</p>
+<p><span class="math display">\[
+\lambda(t)=
+\begin{cases}
+4+2t, &amp; 0\leq t&lt;3,\\
+10, &amp; 3\leq t&lt;6,\\
+16-t, &amp; 6\leq t\leq12.
+\end{cases}
+\]</span></p>
+<p>The intensity is measured in calls per hour.</p>
+<p>Find:</p>
+<p><strong>(i)</strong> The expected number of emergency calls between 7:00 a.m. and 8:00 a.m.</p>
+<p><strong>(ii)</strong> The probability that no emergency calls are received during this period.</p>
+<p><strong>(iii)</strong> The probability that at least 5 emergency calls are received between 9:00 a.m. and 10:00 a.m.</p>
+<p><strong>Solution</strong></p>
+<p><strong>(i) Expected number of calls between 7:00 a.m. and 8:00 a.m.</strong></p>
+<p>The corresponding time interval is <span class="math inline">\([1,2]\)</span>.</p>
+<p><span class="math display">\[
+\begin{aligned}
+E[N(2)-N(1)]
+&amp;=\int_1^2(4+2u)\,du\\
+&amp;=\left[4u+u^2\right]_1^2\\
+&amp;=7.
+\end{aligned}
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\boxed{E[N(2)-N(1)]=7.}
+\]</span></p>
+<p><strong>(ii) Probability of no emergency calls</strong></p>
+<p>Since the number of calls follows a Poisson distribution with parameter 7,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P[N(2)-N(1)=0]
+&amp;=e^{-7}\\
+&amp;\approx0.000912.
+\end{aligned}
+\]</span></p>
+<p><strong>(iii) Probability of at least 5 calls between 9:00 a.m. and 10:00 a.m.</strong></p>
+<p>The corresponding time interval is <span class="math inline">\([3,4]\)</span>.</p>
+<p>During this period, the intensity is constant at 10 calls per hour.</p>
+<p>Thus,</p>
+<p><span class="math display">\[
+N(4)-N(3)\sim\operatorname{Poisson}(10).
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P[N(4)-N(3)\geq5]
+&amp;=1-P[N(4)-N(3)\leq4]\\
+&amp;=1-\sum_{k=0}^{4}
+\frac{e^{-10}10^k}{k!}\\
+&amp;\approx0.9707.
+\end{aligned}
+\]</span></p>
+<p>In R:</p>
+<div class="cell">
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb7"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="dv">1</span> <span class="sc">-</span> <span class="fu">ppois</span>(<span class="dv">4</span>, <span class="at">lambda =</span> <span class="dv">10</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<div class="cell-output cell-output-stdout">
+<pre><code>[1] 0.9707473</code></pre>
+</div>
+</div>
+</section>
+</section>
+<section id="summary" class="level2" data-number="5.7">
+<h2 data-number="5.7" class="anchored" data-anchor-id="summary"><span class="header-section-number">5.7</span> Summary</h2>
+<p>The three extensions of the ordinary Poisson process discussed in this chapter are useful for modelling different types of event data.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Process</th>
+<th style="text-align: left;">Main idea</th>
+<th style="text-align: left;">Important result</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Thinning</td>
+<td style="text-align: left;">Classifying events independently into different categories</td>
+<td style="text-align: left;">The resulting processes are independent Poisson processes</td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Compound Poisson</td>
+<td style="text-align: left;">Each event contributes a random amount</td>
+<td style="text-align: left;"><span class="math inline">\(E[X(t)]=\lambda tE(Y)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Non-homogeneous Poisson</td>
+<td style="text-align: left;">The event arrival rate changes over time</td>
+<td style="text-align: left;">The Poisson parameter is <span class="math inline">\(\int_a^b\lambda(u)\,du\)</span></td>
+</tr>
+</tbody>
+</table>
+<p>The following table summarises the key mathematical expressions.</p>
+<p><strong>Thinning</strong></p>
+<p>If the original process has rate <span class="math inline">\(\lambda\)</span>, then</p>
+<p><span class="math display">\[
+\lambda_1=\lambda p,\qquad
+\lambda_2=\lambda(1-p).
+\]</span></p>
+<p><strong>Compound Poisson process</strong></p>
+<p><span class="math display">\[
+X(t)=\sum_{i=1}^{N(t)}Y_i
+\]</span></p>
+<p><span class="math display">\[
+E[X(t)]=\lambda tE(Y)
+\]</span></p>
+<p><span class="math display">\[
+Var[X(t)]=\lambda tE(Y^2).
+\]</span></p>
+<p><strong>Non-homogeneous Poisson process</strong></p>
+<p><span class="math display">\[
+m(t)=\int_0^t\lambda(u)\,du
+\]</span></p>
+<p><span class="math display">\[
+N(b)-N(a)\sim
+\operatorname{Poisson}
+\left(\int_a^b\lambda(u)\,du\right).
+\]</span></p>
+</section>
+<section id="exercises" class="level2" data-number="5.8">
+<h2 data-number="5.8" class="anchored" data-anchor-id="exercises"><span class="header-section-number">5.8</span> Exercises</h2>
+<section id="thinning-of-a-poisson-process" class="level3" data-number="5.8.1">
+<h3 data-number="5.8.1" class="anchored" data-anchor-id="thinning-of-a-poisson-process"><span class="header-section-number">5.8.1</span> Thinning of a Poisson process</h3>
+<p>Vehicles arrive at a highway toll gate according to a Poisson process at an average rate of 20 vehicles per minute. Suppose that 15% of the vehicles are motorcycles and that each vehicle is independently classified.</p>
+<ol type="1">
+<li>Find the arrival rates of motorcycles and other vehicles.</li>
+<li>Find the probability that exactly 4 motorcycles arrive during the next minute.</li>
+<li>Find the probability that at least 10 motorcycles arrive during the next two minutes.</li>
+<li>Find the expected number of other vehicles arriving during the next five minutes.</li>
+</ol>
+</section>
+<section id="independent-customer-streams" class="level3" data-number="5.8.2">
+<h3 data-number="5.8.2" class="anchored" data-anchor-id="independent-customer-streams"><span class="header-section-number">5.8.2</span> Independent customer streams</h3>
+<p>Customers arrive at a supermarket at a rate of 15 per hour. Each customer independently chooses cash payment with probability 0.4 and card payment with probability 0.6.</p>
+<ol type="1">
+<li>Find the arrival rates of cash and card customers.</li>
+<li>Find the probability that exactly 5 cash customers arrive during the next hour.</li>
+<li>Find the probability that no card customers arrive during the next 10 minutes.</li>
+<li>Find the probability that exactly 5 cash customers and 8 card customers arrive during the next hour.</li>
+</ol>
+</section>
+<section id="compound-poisson-process-1" class="level3" data-number="5.8.3">
+<h3 data-number="5.8.3" class="anchored" data-anchor-id="compound-poisson-process-1"><span class="header-section-number">5.8.3</span> Compound Poisson process</h3>
+<p>Delivery trucks arrive at a distribution centre according to a Poisson process at a rate of 4 trucks per day.</p>
+<p>The number of packages carried by each truck has the following distribution.</p>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th style="text-align: center;">Number of packages</th>
+<th style="text-align: center;">Probability</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: center;">20</td>
+<td style="text-align: center;">0.3</td>
+</tr>
+<tr class="even">
+<td style="text-align: center;">40</td>
+<td style="text-align: center;">0.5</td>
+</tr>
+<tr class="odd">
+<td style="text-align: center;">60</td>
+<td style="text-align: center;">0.2</td>
+</tr>
+</tbody>
+</table>
+<p>Assume that the package quantities are independent and identically distributed.</p>
+<ol type="1">
+<li>Calculate the expected number of packages carried by a truck.</li>
+<li>Calculate the second moment of the number of packages carried by a truck.</li>
+<li>Find the expected total number of packages arriving during a three-day period.</li>
+<li>Find the variance of the total number of packages arriving during the same period.</li>
+</ol>
+</section>
+<section id="non-homogeneous-poisson-process-1" class="level3" data-number="5.8.4">
+<h3 data-number="5.8.4" class="anchored" data-anchor-id="non-homogeneous-poisson-process-1"><span class="header-section-number">5.8.4</span> Non-homogeneous Poisson process</h3>
+<p>Customers arrive at a shopping mall according to a non-homogeneous Poisson process.</p>
+<p>Let <span class="math inline">\(t\)</span> represent the number of hours after 8:00 a.m. Suppose that the intensity function is</p>
+<p><span class="math display">\[
+\lambda(t)=
+\begin{cases}
+5+3t, &amp; 0\leq t&lt;3,\\
+14, &amp; 3\leq t&lt;5,\\
+24-2t, &amp; 5\leq t\leq8.
+\end{cases}
+\]</span></p>
+<p>The intensity is measured in customers per hour.</p>
+<ol type="1">
+<li>Find the expected number of customers arriving between 9:00 a.m. and 10:00 a.m.</li>
+<li>Find the probability that no customers arrive during this period.</li>
+<li>Find the expected number of customers arriving between 11:00 a.m. and 2:00 p.m.</li>
+<li>Find the variance of the number of customers arriving during the interval in question 3.</li>
+<li>Explain why the number of customers arriving between 9:00 a.m. and 10:00 a.m. does not necessarily have the same distribution as the number arriving between 3:00 p.m. and 4:00 p.m.</li>
+</ol>
+</section>
+<section id="application-and-interpretation" class="level3" data-number="5.8.5">
+<h3 data-number="5.8.5" class="anchored" data-anchor-id="application-and-interpretation"><span class="header-section-number">5.8.5</span> Application and interpretation</h3>
+<p>A hospital records emergency cases throughout the day. The arrival rate is lower during the early morning, increases during the morning and remains high during the afternoon.</p>
+<ol type="1">
+<li>Explain why a homogeneous Poisson process may not be an appropriate model.</li>
+<li>Suggest a suitable form of an intensity function for modelling the arrival rate.</li>
+<li>Explain the meaning of the cumulative intensity function.</li>
+<li>Describe how you would calculate the probability of receiving no emergency cases during a specified one-hour period.</li>
+<li>Explain the difference between independent increments and stationary increments.</li>
+</ol>
+
+
+</section>
+</section>
 
 </main> <!-- /main -->
 <script id="quarto-html-after-body" type="application/javascript">

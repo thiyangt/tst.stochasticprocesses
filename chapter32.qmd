@@ -1,42 +1,33 @@
 # Extensions of the Poisson Process
 
+
 ## Learning objectives
 
 By the end of this chapter, students should be able to:
 
 1. Explain the thinning and splitting properties of a Poisson process.
-
 2. Apply the thinning property to calculate probabilities involving independently classified events.
-
 3. Define a compound Poisson process and identify situations where it is appropriate.
-
 4. Calculate the expectation and variance of a compound Poisson random variable.
-
 5. Explain the difference between homogeneous and non-homogeneous Poisson processes.
-
 6. Define a non-homogeneous Poisson process using its intensity function.
-
 7. Calculate probabilities and expected numbers of events over specified time intervals in a non-homogeneous Poisson process.
 
 ## Thinning (Splitting) of a Poisson Process
-
 
 In many applications, events occurring according to a Poisson process can be classified into different categories.
 
 For example:
 
 - Vehicles passing a toll gate can be classified as cars or motorcycles.
-
 - Incoming telephone calls can be classified as local or international calls.
-
 - Items produced by a manufacturing process can be classified as defective or non-defective.
-
 - Customers entering a supermarket can be classified according to their payment method, such as cash or card.
 
-Suppose that events occur according to a Poisson process with rate \(\lambda\). Each event is independently classified into one of two types:
+Suppose that events occur according to a Poisson process with rate $\lambda$. Each event is independently classified into one of two types:
 
-- Type I, with probability \(p\).
-- Type II, with probability \(1-p\).
+- Type I, with probability $p$.
+- Type II, with probability $1-p$.
 
 The process of separating the original Poisson process into two processes according to these classifications is called **thinning** or **splitting** of a Poisson process.
 
@@ -44,51 +35,51 @@ We are interested in studying the two resulting counting processes separately.
 
 Let
 
-\[
+$$
 N_1(t)=\text{number of Type I events in }[0,t]
-\]
+$$
 
 and
 
-\[
+$$
 N_2(t)=\text{number of Type II events in }[0,t].
-\]
+$$
 
 Since every event belongs to exactly one of the two categories,
 
-\[
+$$
 N(t)=N_1(t)+N_2(t).
-\]
+$$
 
-## Thinning theorem
+### Thinning theorem
 
 **Proposition**
 
-Consider a Poisson process \(\{N(t):t\geq 0\}\) with rate \(\lambda\).
+Consider a Poisson process $\{N(t):t\geq 0\}$ with rate $\lambda$.
 
-Suppose that each event is independently classified as Type I with probability \(p\) and Type II with probability \(1-p\).
+Suppose that each event is independently classified as Type I with probability $p$ and Type II with probability $1-p$.
 
-Let \(N_1(t)\) and \(N_2(t)\) denote the numbers of Type I and Type II events, respectively, occurring during the interval \([0,t]\).
+Let $N_1(t)$ and $N_2(t)$ denote the numbers of Type I and Type II events, respectively, occurring during the interval $[0,t]$.
 
 Then:
 
-1. \(\{N_1(t):t\geq 0\}\) is a Poisson process with rate \(\lambda p\).
-2. \(\{N_2(t):t\geq 0\}\) is a Poisson process with rate \(\lambda(1-p)\).
+1. $\{N_1(t):t\geq 0\}$ is a Poisson process with rate $\lambda p$.
+2. $\{N_2(t):t\geq 0\}$ is a Poisson process with rate $\lambda(1-p)$.
 3. The two resulting Poisson processes are independent.
 
 Therefore, independently classifying the events of a Poisson process produces two independent Poisson processes with appropriately reduced rates.
 
 **Proof (in-class)**
 
-We first demonstrate that \(N_1(t)\) follows a Poisson distribution.
+We first demonstrate that $N_1(t)$ follows a Poisson distribution.
 
-Since the original number of events in \([0,t]\) follows a Poisson distribution,
+Since the original number of events in $[0,t]$ follows a Poisson distribution,
 
 $$
 N(t)\sim \operatorname{Poisson}(\lambda t).
 $$
 
-Given that \(N(t)=n\), the number of Type I events follows a binomial distribution:
+Given that $N(t)=n$, the number of Type I events follows a binomial distribution:
 
 $$
 N_1(t)\mid N(t)=n
@@ -108,7 +99,7 @@ P[N_1(t)=k\mid N(t)=n]P[N(t)=n]\\
 \end{aligned}
 $$
 
-Let \(j=n-k\). Then,
+Let $j=n-k$. Then,
 
 $$
 \begin{aligned}
@@ -157,6 +148,7 @@ $$
 &=P[N_1(t)=i]P[N_2(t)=j].
 \end{aligned}
 $$
+
 Thus, the two counts are independent.
 
 The independent-increments property of the original process, together with the independent classification of events, ensures that both resulting processes have independent increments. Consequently, they are independent Poisson processes.
@@ -198,7 +190,7 @@ $$
 \mu=\lambda_1t=3.6(2)=7.2.
 $$
 
-Let \(N_1(2)\) denote the number of electric vehicles arriving during the next two hours.
+Let $N_1(2)$ denote the number of electric vehicles arriving during the next two hours.
 
 Then,
 
@@ -255,65 +247,65 @@ Answer the following questions.
 
 The original arrival rate is
 
-\[
+$$
 \lambda=12.
-\]
+$$
 
-The probability of being a new customer is \(p=0.5\).
+The probability of being a new customer is $p=0.5$.
 
 Therefore, by the thinning theorem, the new and existing customer arrival processes are independent Poisson processes, each with rate
 
-\[
+$$
 \lambda_1=12(0.5)=6
-\]
+$$
 
 and
 
-\[
+$$
 \lambda_2=12(0.5)=6.
-\]
+$$
 
 Thus,
 
-\[
+$$
 N_1(1)\sim\operatorname{Poisson}(6)
-\]
+$$
 
 and
 
-\[
+$$
 N_2(1)\sim\operatorname{Poisson}(6).
-\]
+$$
 
 **(i) Probability of exactly 6 existing customers**
 
 We need
 
-\[
+$$
 P[N_2(1)=6].
-\]
+$$
 
 Hence,
 
-\[
+$$
 \begin{aligned}
 P[N_2(1)=6]
 &=\frac{e^{-6}6^6}{6!}\\
 &\approx 0.1606.
 \end{aligned}
-\]
+$$
 
 **(ii) Probability of at least 10 existing customers**
 
 We need
 
-\[
+$$
 P[N_2(1)\geq 10].
-\]
+$$
 
 Therefore,
 
-\[
+$$
 \begin{aligned}
 P[N_2(1)\geq 10]
 &=1-P[N_2(1)\leq 9]\\
@@ -321,7 +313,7 @@ P[N_2(1)\geq 10]
 \frac{e^{-6}6^k}{k!}\\
 &\approx 0.0839.
 \end{aligned}
-\]
+$$
 
 **(iii) Probability of at least 14 customers in total**
 
@@ -329,22 +321,22 @@ We are given that exactly 4 new customers arrived.
 
 Therefore, at least 14 customers in total requires at least
 
-\[
+$$
 14-4=10
-\]
+$$
 
 existing customers.
 
 Since the two processes are independent,
 
-\[
+$$
 \begin{aligned}
 &P[N_1(1)+N_2(1)\geq14
 \mid N_1(1)=4]\\
 &=P[N_2(1)\geq10]\\
 &\approx 0.0839.
 \end{aligned}
-\]
+$$
 
 Notice that knowing the number of new customers does not change the distribution of existing customers because the two thinned processes are independent.
 
@@ -352,25 +344,25 @@ Notice that knowing the number of new customers does not change the distribution
 
 The thinning property can be extended to more than two categories.
 
-Suppose that each event is independently classified into one of \(r\) categories with probabilities
+Suppose that each event is independently classified into one of $r$ categories with probabilities
 
-\[
+$$
 p_1,p_2,\ldots,p_r,
-\]
+$$
 
 where
 
-\[
+$$
 \sum_{i=1}^{r}p_i=1.
-\]
+$$
 
-If the original process is a Poisson process with rate \(\lambda\), then the counting process for category \(i\) is a Poisson process with rate
+If the original process is a Poisson process with rate $\lambda$, then the counting process for category $i$ is a Poisson process with rate
 
-\[
+$$
 \boxed{\lambda_i=\lambda p_i.}
-\]
+$$
 
-Furthermore, the resulting \(r\) Poisson processes are mutually independent.
+Furthermore, the resulting $r$ Poisson processes are mutually independent.
 
 **Example**
 
@@ -382,18 +374,17 @@ Suppose customers arrive at a supermarket at a rate of 30 per hour. Customers in
 
 The corresponding arrival rates are:
 
-\[
+$$
 \begin{aligned}
 \lambda_{\text{cash}}&=30(0.2)=6,\\
 \lambda_{\text{card}}&=30(0.5)=15,\\
 \lambda_{\text{mobile}}&=30(0.3)=9.
 \end{aligned}
-\]
+$$
 
 Thus, the three customer streams are independent Poisson processes with rates 6, 15 and 9 customers per hour, respectively.
 
 ## Compound Poisson Process
-
 
 In an ordinary Poisson process, we count the number of events occurring within a specified time interval.
 
@@ -402,11 +393,8 @@ However, in some applications, each event contributes a random amount to a total
 For example:
 
 - Ships arrive at a port according to a Poisson process. Each ship carries a random number of containers.
-
 - Customers enter a supermarket according to a Poisson process. Each customer spends a random amount of money.
-
 - Insurance claims occur according to a Poisson process. Each claim has a random claim amount.
-
 - Trucks arrive at a distribution centre according to a Poisson process. Each truck carries a random quantity of goods.
 
 In these situations, we are interested not only in the number of events but also in the cumulative contribution of all events.
@@ -415,210 +403,210 @@ This leads to the concept of a **compound Poisson process**.
 
 ### Definition
 
-A stochastic process \(\{X(t):t\geq0\}\) is called a compound Poisson process if it can be represented as
+A stochastic process $\{X(t):t\geq0\}$ is called a compound Poisson process if it can be represented as
 
-\[
+$$
 \boxed{
 X(t)=\sum_{i=1}^{N(t)}Y_i,\quad t\geq0
 }
-\]
+$$
 
 where:
 
-- \(\{N(t):t\geq0\}\) is a Poisson process with rate \(\lambda\).
-- \(Y_1,Y_2,\ldots\) are independent and identically distributed random variables.
-- The random variables \(Y_i\) are independent of the Poisson process \(N(t)\).
+- $\{N(t):t\geq0\}$ is a Poisson process with rate $\lambda$.
+- $Y_1,Y_2,\ldots$ are independent and identically distributed random variables.
+- The random variables $Y_i$ are independent of the Poisson process $N(t)$.
 
-The random variable \(Y_i\) represents the contribution associated with the \(i\)-th event.
+The random variable $Y_i$ represents the contribution associated with the $i$-th event.
 
-The sum is defined to be zero when \(N(t)=0\).
+The sum is defined to be zero when $N(t)=0$.
 
-For a fixed time \(t\), \(X(t)\) is called a compound Poisson random variable.
+For a fixed time $t$, $X(t)$ is called a compound Poisson random variable.
 
 ### Examples of compound Poisson processes
 
 **Example 1: Total revenue from supermarket customers**
 
-Suppose customers enter a supermarket according to a Poisson process with rate \(\lambda\) customers per hour.
+Suppose customers enter a supermarket according to a Poisson process with rate $\lambda$ customers per hour.
 
-Let \(Y_i\) represent the amount of money spent by the \(i\)-th customer.
+Let $Y_i$ represent the amount of money spent by the $i$-th customer.
 
 Assume that the amounts spent by different customers are independent and identically distributed.
 
 Then,
 
-\[
+$$
 X(t)=\sum_{i=1}^{N(t)}Y_i
-\]
+$$
 
-represents the total revenue generated by customers during the first \(t\) hours.
+represents the total revenue generated by customers during the first $t$ hours.
 
 Here:
 
-- \(N(t)\) is the number of customers.
-- \(Y_i\) is the amount spent by customer \(i\).
-- \(X(t)\) is the total revenue.
+- $N(t)$ is the number of customers.
+- $Y_i$ is the amount spent by customer $i$.
+- $X(t)$ is the total revenue.
 
 **Example 2: Containers arriving at a seaport**
 
 Suppose cargo ships arrive at a seaport according to a Poisson process.
 
-Let \(Y_i\) denote the number of containers carried by the \(i\)-th ship.
+Let $Y_i$ denote the number of containers carried by the $i$-th ship.
 
 Assume that the numbers of containers carried by different ships are independent and identically distributed.
 
 Then,
 
-\[
+$$
 X(t)=\sum_{i=1}^{N(t)}Y_i
-\]
+$$
 
-represents the total number of containers arriving at the seaport during the first \(t\) hours.
+represents the total number of containers arriving at the seaport during the first $t$ hours.
 
 **Example 3: Insurance claims**
 
-Suppose insurance claims are submitted according to a Poisson process with rate \(\lambda\) claims per month.
+Suppose insurance claims are submitted according to a Poisson process with rate $\lambda$ claims per month.
 
-Let \(Y_i\) represent the monetary value of the \(i\)-th insurance claim.
+Let $Y_i$ represent the monetary value of the $i$-th insurance claim.
 
 Then,
 
-\[
+$$
 X(t)=\sum_{i=1}^{N(t)}Y_i
-\]
+$$
 
-represents the total claim amount accumulated during the first \(t\) months.
+represents the total claim amount accumulated during the first $t$ months.
 
 This model is particularly useful in actuarial science and insurance risk modelling.
 
-##  Relationship with the ordinary Poisson process
+### Relationship with the ordinary Poisson process
 
 Consider the compound Poisson process
 
-\[
+$$
 X(t)=\sum_{i=1}^{N(t)}Y_i.
-\]
+$$
 
 If every event contributes exactly one unit, that is,
 
-\[
+$$
 Y_i=1,\quad i=1,2,\ldots,
-\]
+$$
 
 then
 
-\[
+$$
 \begin{aligned}
 X(t)
 &=\sum_{i=1}^{N(t)}1\\
 &=N(t).
 \end{aligned}
-\]
+$$
 
 Therefore, the ordinary Poisson process is a special case of the compound Poisson process.
 
-## Mean and variance of a compound Poisson process
+### Mean and variance of a compound Poisson process
 
 Let
 
-\[
+$$
 X(t)=\sum_{i=1}^{N(t)}Y_i,
-\]
+$$
 
-where \(N(t)\) follows a Poisson distribution with parameter \(\lambda t\).
+where $N(t)$ follows a Poisson distribution with parameter $\lambda t$.
 
-Assume that the random variables \(Y_i\) are independent and identically distributed, independent of \(N(t)\), and have finite second moments.
+Assume that the random variables $Y_i$ are independent and identically distributed, independent of $N(t)$, and have finite second moments.
 
 Then,
 
-\[
+$$
 \boxed{E[X(t)]=\lambda t E[Y_1]}
-\]
+$$
 
 and
 
-\[
+$$
 \boxed{Var[X(t)]=\lambda t E[Y_1^2].}
-\]
+$$
 
 **Proof**
 
 Using the law of conditional expectation,
 
-\[
+$$
 E[X(t)]
 =E[E[X(t)\mid N(t)]].
-\]
+$$
 
-Given that \(N(t)=n\),
+Given that $N(t)=n$,
 
-\[
+$$
 X(t)=Y_1+Y_2+\cdots+Y_n.
-\]
+$$
 
 Therefore,
 
-\[
+$$
 E[X(t)\mid N(t)=n]=nE[Y_1].
-\]
+$$
 
 Consequently,
 
-\[
+$$
 \begin{aligned}
 E[X(t)]
 &=E[N(t)E(Y_1)]\\
 &=E(Y_1)E[N(t)]\\
 &=\lambda t E(Y_1).
 \end{aligned}
-\]
+$$
 
 Hence,
 
-\[
+$$
 \boxed{E[X(t)]=\lambda t E[Y_1].}
-\]
+$$
 
 To obtain the variance, use the law of total variance:
 
-\[
+$$
 \begin{aligned}
 Var[X(t)]
 ={}&E[Var(X(t)\mid N(t))]\\
 &+Var[E(X(t)\mid N(t))].
 \end{aligned}
-\]
+$$
 
-Given \(N(t)=n\), the variance is
+Given $N(t)=n$, the variance is
 
-\[
+$$
 Var[X(t)\mid N(t)=n]=nVar(Y_1).
-\]
+$$
 
 Therefore,
 
-\[
+$$
 \begin{aligned}
 E[Var(X(t)\mid N(t))]
 &=Var(Y_1)E[N(t)]\\
 &=\lambda t Var(Y_1).
 \end{aligned}
-\]
+$$
 
 Also,
 
-\[
+$$
 \begin{aligned}
 Var[E(X(t)\mid N(t))]
 &=Var[N(t)E(Y_1)]\\
 &=[E(Y_1)]^2Var[N(t)]\\
 &=\lambda t[E(Y_1)]^2.
 \end{aligned}
-\]
+$$
 
 Combining these results,
 
-\[
+$$
 \begin{aligned}
 Var[X(t)]
 &=\lambda t Var(Y_1)
@@ -627,21 +615,21 @@ Var[X(t)]
 \left\{Var(Y_1)+[E(Y_1)]^2\right\}\\
 &=\lambda t E[Y_1^2].
 \end{aligned}
-\]
+$$
 
 Thus,
 
-\[
+$$
 \boxed{Var[X(t)]=\lambda t E[Y_1^2].}
-\]
+$$
 
-## Example: Containers arriving at a seaport
+### Example: Containers arriving at a seaport
 
 Cargo ships arrive at a seaport according to a Poisson process with an average rate of 3 ships per week.
 
 The number of containers carried by each ship is independent and follows the probability distribution below.
 
-| Number of containers (\(Y\)) | Probability |
+| Number of containers ($Y$) | Probability |
 |:---:|:---:|
 | 10 | 0.2 |
 | 20 | 0.5 |
@@ -651,97 +639,97 @@ Find the expected value and variance of the total number of containers arriving 
 
 **Solution**
 
-Let \(N(t)\) denote the number of ships arriving during \(t\) weeks.
+Let $N(t)$ denote the number of ships arriving during $t$ weeks.
 
 The arrival rate is
 
-\[
+$$
 \lambda=3\text{ ships per week}.
-\]
+$$
 
 The time period is
 
-\[
+$$
 t=5\text{ weeks}.
-\]
+$$
 
 Therefore,
 
-\[
+$$
 N(5)\sim\operatorname{Poisson}(15).
-\]
+$$
 
-Let \(Y\) denote the number of containers carried by a randomly selected ship.
+Let $Y$ denote the number of containers carried by a randomly selected ship.
 
 First, calculate the expected number of containers per ship:
 
-\[
+$$
 \begin{aligned}
 E(Y)
 &=\sum_y yP(Y=y)\\
 &=10(0.2)+20(0.5)+30(0.3)\\
 &=21.
 \end{aligned}
-\]
+$$
 
 Next, calculate the second moment:
 
-\[
+$$
 \begin{aligned}
 E(Y^2)
 &=\sum_y y^2P(Y=y)\\
 &=10^2(0.2)+20^2(0.5)+30^2(0.3)\\
 &=490.
 \end{aligned}
-\]
+$$
 
 **Expected total number of containers**
 
 Using the compound Poisson expectation formula,
 
-\[
+$$
 \begin{aligned}
 E[X(5)]
 &=\lambda t E(Y)\\
 &=3(5)(21)\\
 &=315.
 \end{aligned}
-\]
+$$
 
 Therefore, the expected number of containers arriving during five weeks is
 
-\[
+$$
 \boxed{E[X(5)]=315.}
-\]
+$$
 
 **Variance of the total number of containers**
 
 Using the compound Poisson variance formula,
 
-\[
+$$
 \begin{aligned}
 Var[X(5)]
 &=\lambda t E(Y^2)\\
 &=3(5)(490)\\
 &=7350.
 \end{aligned}
-\]
+$$
 
 Therefore,
 
-\[
+$$
 \boxed{Var[X(5)]=7350.}
-\]
+$$
 
-Notice that the variance formula uses \(E(Y^2)\), not \(Var(Y)\).
+Notice that the variance formula uses $E(Y^2)$, not $Var(Y)$.
 
-## 2.7 Additional example: Insurance claims
+### Additional example: Insurance claims
 
 An insurance company receives claims according to a Poisson process at a rate of 4 claims per day.
 
 The amount of each claim, measured in thousands of rupees, has the following probability distribution.
 
-| Claim amount (\(Y\)) | Probability |
+| Claim amount ($Y$) | Probability |
 |:---:|:---:|
 | 10 | 0.5 |
 | 20 | 0.3 |
@@ -759,70 +747,69 @@ Find:
 
 First,
 
-\[
+$$
 \begin{aligned}
 E(Y)
 &=10(0.5)+20(0.3)+50(0.2)\\
 &=21.
 \end{aligned}
-\]
+$$
 
 Next,
 
-\[
+$$
 \begin{aligned}
 E(Y^2)
 &=10^2(0.5)+20^2(0.3)+50^2(0.2)\\
 &=730.
 \end{aligned}
-\]
+$$
 
 The Poisson arrival rate is
 
-\[
+$$
 \lambda=4
-\]
+$$
 
 and the observation period is
 
-\[
+$$
 t=10.
-\]
+$$
 
 The expected total claim amount is
 
-\[
+$$
 \begin{aligned}
 E[X(10)]
 &=4(10)(21)\\
 &=840.
 \end{aligned}
-\]
+$$
 
 Since the amounts are measured in thousands of rupees,
 
-\[
+$$
 \boxed{E[X(10)]=\text{Rs. }840,000.}
-\]
+$$
 
 The variance is
 
-\[
+$$
 \begin{aligned}
 Var[X(10)]
 &=4(10)(730)\\
 &=29200.
 \end{aligned}
-\]
+$$
 
 Since the original amounts were measured in thousands of rupees, the variance is in squared thousands of rupees.
 
-\[
+$$
 \boxed{Var[X(10)]=29200\;(\text{thousand Rs.})^2.}
-\]
+$$
 
 ## Non-homogeneous Poisson Process
-
 
 In a homogeneous Poisson process, the average rate of occurrence of events remains constant over time.
 
@@ -831,13 +818,9 @@ However, in many real-world situations, the rate at which events occur changes o
 For example:
 
 - Students arrive at a university cafeteria at a higher rate during lunchtime than in the afternoon.
-
 - Passengers arrive at an airport at different rates depending on flight departure schedules.
-
 - Emergency calls received by a hospital may increase during certain periods of the day.
-
 - Customers arrive at a supermarket at a higher rate during evenings and weekends.
-
 - Electricity demand changes throughout the day.
 
 In such situations, assuming a constant arrival rate may not be appropriate.
@@ -846,47 +829,46 @@ A **non-homogeneous Poisson process (NHPP)** allows the event arrival rate to va
 
 The main difference between the two processes is:
 
-- **Homogeneous Poisson process:** The arrival rate is constant, \(\lambda\).
+- **Homogeneous Poisson process:** The arrival rate is constant, $\lambda$.
+- **Non-homogeneous Poisson process:** The arrival rate is a function of time, $\lambda(t)$.
 
-- **Non-homogeneous Poisson process:** The arrival rate is a function of time, \(\lambda(t)\).
-
-The function \(\lambda(t)\) is called the **intensity function** or **instantaneous rate function**.
+The function $\lambda(t)$ is called the **intensity function** or **instantaneous rate function**.
 
 Unlike the homogeneous Poisson process, a non-homogeneous Poisson process does not generally have stationary increments.
 
-## Stationary increments
+### Stationary increments
 
 A counting process has stationary increments if the probability distribution of the number of events occurring in an interval depends only on the length of the interval and not on its starting point.
 
 For example, consider the intervals
 
-\[
+$$
 [1,2]\quad\text{and}\quad[5,6].
-\]
+$$
 
 Both intervals have length one.
 
 In a homogeneous Poisson process,
 
-\[
+$$
 N(2)-N(1)
-\]
+$$
 
 and
 
-\[
+$$
 N(6)-N(5)
-\]
+$$
 
 have the same probability distribution because the arrival rate is constant.
 
 More generally,
 
-\[
+$$
 N(t+s)-N(t)\sim\operatorname{Poisson}(\lambda s).
-\]
+$$
 
-Therefore, the distribution of the number of arrivals depends only on \(s\), the length of the interval.
+Therefore, the distribution of the number of arrivals depends only on $s$, the length of the interval.
 
 This property is called stationary increments.
 
@@ -898,15 +880,15 @@ Thus, a non-homogeneous Poisson process does not generally have stationary incre
 
 However, it retains the independent-increments property.
 
-## Definition of a non-homogeneous Poisson process
+### Definition of a non-homogeneous Poisson process
 
-A counting process \(\{N(t):t\geq0\}\) is called a non-homogeneous Poisson process with intensity function \(\lambda(t)\), where \(\lambda(t)\) is non-negative and locally integrable, if the following conditions hold.
+A counting process $\{N(t):t\geq0\}$ is called a non-homogeneous Poisson process with intensity function $\lambda(t)$, where $\lambda(t)$ is non-negative and locally integrable, if the following conditions hold.
 
 **Condition 1: Initial condition**
 
-\[
+$$
 N(0)=0.
-\]
+$$
 
 **Condition 2: Independent increments**
 
@@ -914,90 +896,90 @@ The numbers of events occurring during disjoint time intervals are independent.
 
 **Condition 3: Behaviour over a small time interval**
 
-For a small time interval of length \(h\),
+For a small time interval of length $h$,
 
-\[
+$$
 P[N(t+h)-N(t)=1]
 =\lambda(t)h+o(h),
-\]
+$$
 
-\[
+$$
 P[N(t+h)-N(t)=0]
 =1-\lambda(t)h+o(h),
-\]
+$$
 
 and
 
-\[
+$$
 P[N(t+h)-N(t)\geq2]=o(h),
-\]
+$$
 
-where \(o(h)\) denotes a quantity that approaches zero faster than \(h\) as \(h\rightarrow0\).
+where $o(h)$ denotes a quantity that approaches zero faster than $h$ as $h\rightarrow0$.
 
-The intensity function \(\lambda(t)\) represents the instantaneous rate of event occurrence at time \(t\).
+The intensity function $\lambda(t)$ represents the instantaneous rate of event occurrence at time $t$.
 
 In particular,
 
-\[
+$$
 \lambda(t)
 =
 \lim_{h\rightarrow0}
 \frac{P[N(t+h)-N(t)=1]}{h}.
-\]
+$$
 
-## The cumulative intensity function
+### The cumulative intensity function
 
 For a non-homogeneous Poisson process, define the cumulative intensity function as
 
-\[
+$$
 \boxed{
 m(t)=\int_0^t\lambda(u)\,du.
 }
-\]
+$$
 
-The cumulative intensity function represents the expected number of events occurring during the interval \([0,t]\).
+The cumulative intensity function represents the expected number of events occurring during the interval $[0,t]$.
 
 Therefore,
 
-\[
+$$
 \boxed{E[N(t)]=m(t).}
-\]
+$$
 
-Unlike a homogeneous Poisson process, where the expected number of events is \(\lambda t\), the expected number of events in a non-homogeneous Poisson process is obtained by integrating the intensity function.
+Unlike a homogeneous Poisson process, where the expected number of events is $\lambda t$, the expected number of events in a non-homogeneous Poisson process is obtained by integrating the intensity function.
 
-## Distribution of the number of events
+### Distribution of the number of events
 
 **Theorem**
 
-Let \(\{N(t):t\geq0\}\) be a non-homogeneous Poisson process with intensity function \(\lambda(t)\).
+Let $\{N(t):t\geq0\}$ be a non-homogeneous Poisson process with intensity function $\lambda(t)$.
 
-Then, for \(s\geq0\) and \(t\geq0\),
+Then, for $s\geq0$ and $t\geq0$,
 
-\[
+$$
 \boxed{
 P[N(t+s)-N(t)=n]
 =
 \frac{e^{-[m(t+s)-m(t)]}
 [m(t+s)-m(t)]^n}{n!}
 }
-\]
+$$
 
-for \(n=0,1,2,\ldots\), where
+for $n=0,1,2,\ldots$, where
 
-\[
+$$
 m(t)=\int_0^t\lambda(u)\,du.
-\]
+$$
 
 Equivalently,
 
-\[
+$$
 N(t+s)-N(t)
 \sim
 \operatorname{Poisson}
 \left(
 \int_t^{t+s}\lambda(u)\,du
 \right).
-\]
+$$
 
 Thus, the number of events occurring during an interval follows a Poisson distribution, but its parameter is determined by the integral of the intensity function over that interval.
 
@@ -1007,79 +989,79 @@ The result follows from the independent-increments property and the infinitesima
 
 Students are encouraged to derive the probability distribution using the cumulative intensity function.
 
-## Mean and variance of a non-homogeneous Poisson process
+### Mean and variance of a non-homogeneous Poisson process
 
 Let
 
-\[
+$$
 N(t+s)-N(t)\sim\operatorname{Poisson}
 \left(
 \int_t^{t+s}\lambda(u)\,du
 \right).
-\]
+$$
 
 Since the mean and variance of a Poisson random variable are equal to its parameter,
 
-\[
+$$
 \boxed{
 E[N(t+s)-N(t)]
 =
 \int_t^{t+s}\lambda(u)\,du
 }
-\]
+$$
 
 and
 
-\[
+$$
 \boxed{
 Var[N(t+s)-N(t)]
 =
 \int_t^{t+s}\lambda(u)\,du.
 }
-\]
+$$
 
 Therefore, the expected number of events and the variance of the number of events over an interval are both equal to the integrated intensity over that interval.
 
-##  Notation
+### Notation
 
 For a homogeneous Poisson process,
 
-\[
+$$
 P_n(t)=P[N(t)=n].
-\]
+$$
 
 For a non-homogeneous Poisson process, it is useful to write
 
-\[
+$$
 P_{n,t}(s)=P[N(t+s)-N(t)=n].
-\]
+$$
 
 Here:
 
-- \(n\) represents the number of events.
-- \(t\) represents the starting time of the interval.
-- \(s\) represents the length of the interval.
+- $n$ represents the number of events.
+- $t$ represents the starting time of the interval.
+- $s$ represents the length of the interval.
 
 Therefore,
 
-\[
+$$
 P_{n,t}(s)
 =
 \frac{
 e^{-\int_t^{t+s}\lambda(u)\,du}
 \left[\int_t^{t+s}\lambda(u)\,du\right]^n
 }{n!}.
-\]
+$$
 
 The distribution depends on both the starting time and the length of the interval.
 
 ## Applications of Non-homogeneous Poisson Processes
 
-## Buses arriving at a bus terminal
+### Buses arriving at a bus terminal
 
 Buses arrive at a particular bus terminal according to a non-homogeneous Poisson process.
 
-Let \(t\) denote the number of hours after 6:00 a.m.
+Let $t$ denote the number of hours after 6:00 a.m.
 
 Suppose the average arrival rate is described as follows:
 
@@ -1091,7 +1073,7 @@ Assume that the numbers of buses arriving during disjoint time intervals are ind
 
 Find:
 
-**(i)** The intensity function \(\lambda(t)\).
+**(i)** The intensity function $\lambda(t)$.
 
 **(ii)** The expected number of buses arriving between 7:00 a.m. and 8:00 a.m.
 
@@ -1105,40 +1087,40 @@ From 6:00 a.m. to 9:00 a.m., the rate increases linearly from 3 to 9 over three 
 
 The slope is
 
-\[
+$$
 \frac{9-3}{3}=2.
-\]
+$$
 
 Therefore,
 
-\[
+$$
 \lambda(t)=3+2t,\quad 0\leq t<3.
-\]
+$$
 
 From 9:00 a.m. to 12:00 noon,
 
-\[
+$$
 \lambda(t)=9,\quad 3\leq t<6.
-\]
+$$
 
 From 12:00 noon to 6:00 p.m., the rate decreases linearly from 9 to 3 over six hours.
 
 The slope is
 
-\[
+$$
 \frac{3-9}{6}=-1.
-\]
+$$
 
 Therefore,
 
-\[
+$$
 \lambda(t)=9-(t-6)=15-t,
 \quad 6\leq t\leq12.
-\]
+$$
 
 Combining these expressions,
 
-\[
+$$
 \boxed{
 \lambda(t)=
 \begin{cases}
@@ -1147,46 +1129,46 @@ Combining these expressions,
 15-t, & 6\leq t\leq12.
 \end{cases}
 }
-\]
+$$
 
 **(ii) Expected number of buses between 7:00 a.m. and 8:00 a.m.**
 
-Since \(t\) is measured from 6:00 a.m.,
+Since $t$ is measured from 6:00 a.m.,
 
-\[
+$$
 7{:}00\text{ a.m.}\longrightarrow t=1
-\]
+$$
 
 and
 
-\[
+$$
 8{:}00\text{ a.m.}\longrightarrow t=2.
-\]
+$$
 
 The expected number of arrivals is
 
-\[
+$$
 E[N(2)-N(1)]
 =
 \int_1^2(3+2u)\,du.
-\]
+$$
 
 Therefore,
 
-\[
+$$
 \begin{aligned}
 E[N(2)-N(1)]
 &=\left[3u+u^2\right]_1^2\\
 &=(6+4)-(3+1)\\
 &=6.
 \end{aligned}
-\]
+$$
 
 Hence,
 
-\[
+$$
 \boxed{E[N(2)-N(1)]=6.}
-\]
+$$
 
 **(iii) Probability that no buses arrive between 7:00 a.m. and 8:00 a.m.**
 
@@ -1194,25 +1176,25 @@ The number of arrivals follows a Poisson distribution with parameter 6.
 
 Therefore,
 
-\[
+$$
 N(2)-N(1)\sim\operatorname{Poisson}(6).
-\]
+$$
 
 The required probability is
 
-\[
+$$
 \begin{aligned}
 P[N(2)-N(1)=0]
 &=\frac{e^{-6}6^0}{0!}\\
 &=e^{-6}.
 \end{aligned}
-\]
+$$
 
 Hence,
 
-\[
+$$
 \boxed{P[N(2)-N(1)=0]\approx0.00248.}
-\]
+$$
 
 In R:
 
@@ -1222,21 +1204,21 @@ exp(-6)
 dpois(0, lambda = 6)
 ```
 
-##  Students arriving at a university cafeteria
+### Students arriving at a university cafeteria
 
 Students arrive at a university cafeteria according to a non-homogeneous Poisson process.
 
-Let \(t\) represent the number of hours after 10:00 a.m.
+Let $t$ represent the number of hours after 10:00 a.m.
 
 Suppose the arrival rate is
 
-\[
+$$
 \lambda(t)=
 \begin{cases}
 20+10t, & 0\leq t<2,\\
 40, & 2\leq t\leq4.
 \end{cases}
-\]
+$$
 
 The rate is measured in students per hour.
 
@@ -1252,34 +1234,34 @@ Find:
 
 The time interval is
 
-\[
+$$
 10{:}30\text{ a.m.}\longrightarrow t=0.5
-\]
+$$
 
 and
 
-\[
+$$
 11{:}30\text{ a.m.}\longrightarrow t=1.5.
-\]
+$$
 
 Both times lie within the first part of the intensity function.
 
 **(i) Expected number of students**
 
-\[
+$$
 \begin{aligned}
 E[N(1.5)-N(0.5)]
 &=\int_{0.5}^{1.5}(20+10u)\,du\\
 &=\left[20u+5u^2\right]_{0.5}^{1.5}\\
 &=30.
 \end{aligned}
-\]
+$$
 
 Therefore,
 
-\[
+$$
 \boxed{E[N(1.5)-N(0.5)]=30.}
-\]
+$$
 
 **(ii) Probability of exactly 30 students**
 
@@ -1287,19 +1269,19 @@ The number of students follows a Poisson distribution with parameter 30.
 
 Thus,
 
-\[
+$$
 N(1.5)-N(0.5)\sim\operatorname{Poisson}(30).
-\]
+$$
 
 Therefore,
 
-\[
+$$
 \begin{aligned}
 &P[N(1.5)-N(0.5)=30]\\
 &=\frac{e^{-30}30^{30}}{30!}\\
 &\approx0.0726.
 \end{aligned}
-\]
+$$
 
 **(iii) Variance**
 
@@ -1307,24 +1289,24 @@ The variance of a Poisson random variable equals its parameter.
 
 Therefore,
 
-\[
+$$
 \boxed{Var[N(1.5)-N(0.5)]=30.}
-\]
+$$
 
-## Emergency calls received by a hospital
+### Emergency calls received by a hospital
 
 The number of emergency calls received by a hospital varies throughout the day.
 
-Suppose that the calls follow a non-homogeneous Poisson process with the following intensity function, where \(t\) is measured in hours after 6:00 a.m.:
+Suppose that the calls follow a non-homogeneous Poisson process with the following intensity function, where $t$ is measured in hours after 6:00 a.m.:
 
-\[
+$$
 \lambda(t)=
 \begin{cases}
 4+2t, & 0\leq t<3,\\
 10, & 3\leq t<6,\\
 16-t, & 6\leq t\leq12.
 \end{cases}
-\]
+$$
 
 The intensity is measured in calls per hour.
 
@@ -1340,50 +1322,50 @@ Find:
 
 **(i) Expected number of calls between 7:00 a.m. and 8:00 a.m.**
 
-The corresponding time interval is \([1,2]\).
+The corresponding time interval is $[1,2]$.
 
-\[
+$$
 \begin{aligned}
 E[N(2)-N(1)]
 &=\int_1^2(4+2u)\,du\\
 &=\left[4u+u^2\right]_1^2\\
 &=7.
 \end{aligned}
-\]
+$$
 
 Therefore,
 
-\[
+$$
 \boxed{E[N(2)-N(1)]=7.}
-\]
+$$
 
 **(ii) Probability of no emergency calls**
 
 Since the number of calls follows a Poisson distribution with parameter 7,
 
-\[
+$$
 \begin{aligned}
 P[N(2)-N(1)=0]
 &=e^{-7}\\
 &\approx0.000912.
 \end{aligned}
-\]
+$$
 
 **(iii) Probability of at least 5 calls between 9:00 a.m. and 10:00 a.m.**
 
-The corresponding time interval is \([3,4]\).
+The corresponding time interval is $[3,4]$.
 
 During this period, the intensity is constant at 10 calls per hour.
 
 Thus,
 
-\[
+$$
 N(4)-N(3)\sim\operatorname{Poisson}(10).
-\]
+$$
 
 Therefore,
 
-\[
+$$
 \begin{aligned}
 P[N(4)-N(3)\geq5]
 &=1-P[N(4)-N(3)\leq4]\\
@@ -1391,7 +1373,7 @@ P[N(4)-N(3)\geq5]
 \frac{e^{-10}10^k}{k!}\\
 &\approx0.9707.
 \end{aligned}
-\]
+$$
 
 In R:
 
@@ -1406,45 +1388,45 @@ The three extensions of the ordinary Poisson process discussed in this chapter a
 | Process | Main idea | Important result |
 |:---|:---|:---|
 | Thinning | Classifying events independently into different categories | The resulting processes are independent Poisson processes |
-| Compound Poisson | Each event contributes a random amount | \(E[X(t)]=\lambda tE(Y)\) |
-| Non-homogeneous Poisson | The event arrival rate changes over time | The Poisson parameter is \(\int_a^b\lambda(u)\,du\) |
+| Compound Poisson | Each event contributes a random amount | $E[X(t)]=\lambda tE(Y)$ |
+| Non-homogeneous Poisson | The event arrival rate changes over time | The Poisson parameter is $\int_a^b\lambda(u)\,du$ |
 
 The following table summarises the key mathematical expressions.
 
 **Thinning**
 
-If the original process has rate \(\lambda\), then
+If the original process has rate $\lambda$, then
 
-\[
+$$
 \lambda_1=\lambda p,\qquad
 \lambda_2=\lambda(1-p).
-\]
+$$
 
 **Compound Poisson process**
 
-\[
+$$
 X(t)=\sum_{i=1}^{N(t)}Y_i
-\]
+$$
 
-\[
+$$
 E[X(t)]=\lambda tE(Y)
-\]
+$$
 
-\[
+$$
 Var[X(t)]=\lambda tE(Y^2).
-\]
+$$
 
 **Non-homogeneous Poisson process**
 
-\[
+$$
 m(t)=\int_0^t\lambda(u)\,du
-\]
+$$
 
-\[
+$$
 N(b)-N(a)\sim
 \operatorname{Poisson}
 \left(\int_a^b\lambda(u)\,du\right).
-\]
+$$
 
 ## Exercises
 
@@ -1453,11 +1435,8 @@ N(b)-N(a)\sim
 Vehicles arrive at a highway toll gate according to a Poisson process at an average rate of 20 vehicles per minute. Suppose that 15% of the vehicles are motorcycles and that each vehicle is independently classified.
 
 1. Find the arrival rates of motorcycles and other vehicles.
-
 2. Find the probability that exactly 4 motorcycles arrive during the next minute.
-
 3. Find the probability that at least 10 motorcycles arrive during the next two minutes.
-
 4. Find the expected number of other vehicles arriving during the next five minutes.
 
 ### Independent customer streams
@@ -1465,14 +1444,11 @@ Vehicles arrive at a highway toll gate according to a Poisson process at an aver
 Customers arrive at a supermarket at a rate of 15 per hour. Each customer independently chooses cash payment with probability 0.4 and card payment with probability 0.6.
 
 1. Find the arrival rates of cash and card customers.
-
 2. Find the probability that exactly 5 cash customers arrive during the next hour.
-
 3. Find the probability that no card customers arrive during the next 10 minutes.
-
 4. Find the probability that exactly 5 cash customers and 8 card customers arrive during the next hour.
 
-## Compound Poisson process
+### Compound Poisson process
 
 Delivery trucks arrive at a distribution centre according to a Poisson process at a rate of 4 trucks per day.
 
@@ -1495,16 +1471,16 @@ Assume that the package quantities are independent and identically distributed.
 
 Customers arrive at a shopping mall according to a non-homogeneous Poisson process.
 
-Let \(t\) represent the number of hours after 8:00 a.m. Suppose that the intensity function is
+Let $t$ represent the number of hours after 8:00 a.m. Suppose that the intensity function is
 
-\[
+$$
 \lambda(t)=
 \begin{cases}
 5+3t, & 0\leq t<3,\\
 14, & 3\leq t<5,\\
 24-2t, & 5\leq t\leq8.
 \end{cases}
-\]
+$$
 
 The intensity is measured in customers per hour.
 
@@ -1519,11 +1495,7 @@ The intensity is measured in customers per hour.
 A hospital records emergency cases throughout the day. The arrival rate is lower during the early morning, increases during the morning and remains high during the afternoon.
 
 1. Explain why a homogeneous Poisson process may not be an appropriate model.
-
 2. Suggest a suitable form of an intensity function for modelling the arrival rate.
-
 3. Explain the meaning of the cumulative intensity function.
-
 4. Describe how you would calculate the probability of receiving no emergency cases during a specified one-hour period.
-
 5. Explain the difference between independent increments and stationary increments.
