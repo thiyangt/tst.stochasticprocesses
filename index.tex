@@ -1,0 +1,5900 @@
+% Options for packages loaded elsewhere
+% Options for packages loaded elsewhere
+\PassOptionsToPackage{unicode}{hyperref}
+\PassOptionsToPackage{hyphens}{url}
+\PassOptionsToPackage{dvipsnames,svgnames,x11names}{xcolor}
+%
+\documentclass[
+  letterpaper,
+  DIV=11,
+  numbers=noendperiod]{scrreprt}
+\usepackage{xcolor}
+\usepackage{amsmath,amssymb}
+\setcounter{secnumdepth}{5}
+\usepackage{iftex}
+\ifPDFTeX
+  \usepackage[T1]{fontenc}
+  \usepackage[utf8]{inputenc}
+  \usepackage{textcomp} % provide euro and other symbols
+\else % if luatex or xetex
+  \usepackage{unicode-math} % this also loads fontspec
+  \defaultfontfeatures{Scale=MatchLowercase}
+  \defaultfontfeatures[\rmfamily]{Ligatures=TeX,Scale=1}
+\fi
+\usepackage{lmodern}
+\ifPDFTeX\else
+  % xetex/luatex font selection
+\fi
+% Use upquote if available, for straight quotes in verbatim environments
+\IfFileExists{upquote.sty}{\usepackage{upquote}}{}
+\IfFileExists{microtype.sty}{% use microtype if available
+  \usepackage[]{microtype}
+  \UseMicrotypeSet[protrusion]{basicmath} % disable protrusion for tt fonts
+}{}
+\makeatletter
+\@ifundefined{KOMAClassName}{% if non-KOMA class
+  \IfFileExists{parskip.sty}{%
+    \usepackage{parskip}
+  }{% else
+    \setlength{\parindent}{0pt}
+    \setlength{\parskip}{6pt plus 2pt minus 1pt}}
+}{% if KOMA class
+  \KOMAoptions{parskip=half}}
+\makeatother
+% Make \paragraph and \subparagraph free-standing
+\makeatletter
+\ifx\paragraph\undefined\else
+  \let\oldparagraph\paragraph
+  \renewcommand{\paragraph}{
+    \@ifstar
+      \xxxParagraphStar
+      \xxxParagraphNoStar
+  }
+  \newcommand{\xxxParagraphStar}[1]{\oldparagraph*{#1}\mbox{}}
+  \newcommand{\xxxParagraphNoStar}[1]{\oldparagraph{#1}\mbox{}}
+\fi
+\ifx\subparagraph\undefined\else
+  \let\oldsubparagraph\subparagraph
+  \renewcommand{\subparagraph}{
+    \@ifstar
+      \xxxSubParagraphStar
+      \xxxSubParagraphNoStar
+  }
+  \newcommand{\xxxSubParagraphStar}[1]{\oldsubparagraph*{#1}\mbox{}}
+  \newcommand{\xxxSubParagraphNoStar}[1]{\oldsubparagraph{#1}\mbox{}}
+\fi
+\makeatother
+
+\usepackage{color}
+\usepackage{fancyvrb}
+\newcommand{\VerbBar}{|}
+\newcommand{\VERB}{\Verb[commandchars=\\\{\}]}
+\DefineVerbatimEnvironment{Highlighting}{Verbatim}{commandchars=\\\{\}}
+% Add ',fontsize=\small' for more characters per line
+\usepackage{framed}
+\definecolor{shadecolor}{RGB}{241,243,245}
+\newenvironment{Shaded}{\begin{snugshade}}{\end{snugshade}}
+\newcommand{\AlertTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\AnnotationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\AttributeTok}[1]{\textcolor[rgb]{0.40,0.45,0.13}{#1}}
+\newcommand{\BaseNTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\BuiltInTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\CharTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\CommentTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\CommentVarTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ConstantTok}[1]{\textcolor[rgb]{0.56,0.35,0.01}{#1}}
+\newcommand{\ControlFlowTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\DataTypeTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DecValTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\DocumentationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+\newcommand{\ErrorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\ExtensionTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\FloatTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\FunctionTok}[1]{\textcolor[rgb]{0.28,0.35,0.67}{#1}}
+\newcommand{\ImportTok}[1]{\textcolor[rgb]{0.00,0.46,0.62}{#1}}
+\newcommand{\InformationTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\KeywordTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{\textbf{#1}}}
+\newcommand{\NormalTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\OperatorTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\OtherTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\PreprocessorTok}[1]{\textcolor[rgb]{0.68,0.00,0.00}{#1}}
+\newcommand{\RegionMarkerTok}[1]{\textcolor[rgb]{0.00,0.23,0.31}{#1}}
+\newcommand{\SpecialCharTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{#1}}
+\newcommand{\SpecialStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\StringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\VariableTok}[1]{\textcolor[rgb]{0.07,0.07,0.07}{#1}}
+\newcommand{\VerbatimStringTok}[1]{\textcolor[rgb]{0.13,0.47,0.30}{#1}}
+\newcommand{\WarningTok}[1]{\textcolor[rgb]{0.37,0.37,0.37}{\textit{#1}}}
+
+\usepackage{longtable,booktabs,array}
+\newcounter{none} % for unnumbered tables
+\usepackage{calc} % for calculating minipage widths
+% Correct order of tables after \paragraph or \subparagraph
+\usepackage{etoolbox}
+\makeatletter
+\patchcmd\longtable{\par}{\if@noskipsec\mbox{}\fi\par}{}{}
+\makeatother
+% Allow footnotes in longtable head/foot
+\IfFileExists{footnotehyper.sty}{\usepackage{footnotehyper}}{\usepackage{footnote}}
+\makesavenoteenv{longtable}
+\usepackage{graphicx}
+\makeatletter
+\newsavebox\pandoc@box
+\newcommand*\pandocbounded[1]{% scales image to fit in text height/width
+  \sbox\pandoc@box{#1}%
+  \Gscale@div\@tempa{\textheight}{\dimexpr\ht\pandoc@box+\dp\pandoc@box\relax}%
+  \Gscale@div\@tempb{\linewidth}{\wd\pandoc@box}%
+  \ifdim\@tempb\p@<\@tempa\p@\let\@tempa\@tempb\fi% select the smaller of both
+  \ifdim\@tempa\p@<\p@\scalebox{\@tempa}{\usebox\pandoc@box}%
+  \else\usebox{\pandoc@box}%
+  \fi%
+}
+% Set default figure placement to htbp
+\def\fps@figure{htbp}
+\makeatother
+
+
+
+
+
+\setlength{\emergencystretch}{3em} % prevent overfull lines
+
+\providecommand{\tightlist}{%
+  \setlength{\itemsep}{0pt}\setlength{\parskip}{0pt}}
+
+
+
+ 
+
+
+\KOMAoption{captions}{tableheading}
+\makeatletter
+\@ifpackageloaded{bookmark}{}{\usepackage{bookmark}}
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\AtBeginDocument{%
+\ifdefined\contentsname
+  \renewcommand*\contentsname{Table of contents}
+\else
+  \newcommand\contentsname{Table of contents}
+\fi
+\ifdefined\listfigurename
+  \renewcommand*\listfigurename{List of Figures}
+\else
+  \newcommand\listfigurename{List of Figures}
+\fi
+\ifdefined\listtablename
+  \renewcommand*\listtablename{List of Tables}
+\else
+  \newcommand\listtablename{List of Tables}
+\fi
+\ifdefined\figurename
+  \renewcommand*\figurename{Figure}
+\else
+  \newcommand\figurename{Figure}
+\fi
+\ifdefined\tablename
+  \renewcommand*\tablename{Table}
+\else
+  \newcommand\tablename{Table}
+\fi
+}
+\@ifpackageloaded{float}{}{\usepackage{float}}
+\floatstyle{ruled}
+\@ifundefined{c@chapter}{\newfloat{codelisting}{h}{lop}}{\newfloat{codelisting}{h}{lop}[chapter]}
+\floatname{codelisting}{Listing}
+\newcommand*\listoflistings{\listof{codelisting}{List of Listings}}
+\makeatother
+\makeatletter
+\makeatother
+\makeatletter
+\@ifpackageloaded{caption}{}{\usepackage{caption}}
+\@ifpackageloaded{subcaption}{}{\usepackage{subcaption}}
+\makeatother
+\usepackage{bookmark}
+\IfFileExists{xurl.sty}{\usepackage{xurl}}{} % add URL line breaks if available
+\urlstyle{same}
+\hypersetup{
+  pdftitle={Introduction to Stochastic Processes},
+  pdfauthor={Thiyanga S. Talagala},
+  colorlinks=true,
+  linkcolor={blue},
+  filecolor={Maroon},
+  citecolor={Blue},
+  urlcolor={Blue},
+  pdfcreator={LaTeX via pandoc}}
+
+
+\title{Introduction to Stochastic Processes}
+\author{Thiyanga S. Talagala}
+\date{}
+\begin{document}
+\maketitle
+
+\renewcommand*\contentsname{Table of contents}
+{
+\setcounter{tocdepth}{2}
+\tableofcontents
+}
+
+\bookmarksetup{startatroot}
+
+\chapter*{Preface}\label{preface}
+\addcontentsline{toc}{chapter}{Preface}
+
+\markboth{Preface}{Preface}
+
+Stochastic processes provide a mathematical framework for understanding
+and modelling phenomena that evolve randomly over time or space. Many
+processes in the real world are inherently uncertain. Examples include
+fluctuations in stock market prices, changes in weather conditions, the
+spread of infectious diseases, customer arrivals at service centres,
+population growth, and the movement of animals. Although the exact
+outcome of these phenomena cannot always be predicted, their underlying
+patterns and probabilistic behaviour can be studied using mathematical
+and statistical tools. Stochastic processes provide the foundation for
+such investigations.
+
+The study of stochastic processes brings together concepts from
+probability theory, statistics, and mathematical modelling. Unlike
+deterministic processes, where the future state is completely determined
+by the current state and known conditions, stochastic processes
+incorporate randomness into their mathematical descriptions. They allow
+us to investigate how uncertainty develops, how random systems evolve,
+and how the behaviour of a system can be described through probability
+distributions, expected values, variances, and dependence structures.
+
+This book introduces the fundamental concepts and methods of stochastic
+processes, beginning with the basic definitions and classifications of
+random processes. It explores important concepts such as state spaces,
+parameter spaces, sample paths, finite-dimensional distributions,
+independence, stationarity, and dependence. Particular attention is
+given to important classes of stochastic processes, including
+discrete-time and continuous-time processes, Markov chains, Poisson
+processes, and other commonly used stochastic models.
+
+Throughout the book, mathematical explanations are supported by
+practical examples, illustrations, and computational activities. The use
+of R provides opportunities to simulate random processes, visualise
+sample paths, investigate theoretical properties, and explore the
+behaviour of stochastic models through experimentation. These
+computational activities are intended to complement mathematical
+understanding rather than replace it.
+
+The primary aim of this book is to develop both theoretical
+understanding and practical skills. It is intended for undergraduate
+students in statistics, mathematics, data science, and related
+disciplines, as well as researchers and practitioners interested in
+modelling uncertainty in real-world systems. Readers are encouraged not
+only to understand the mathematical properties of stochastic processes
+but also to recognise when and how these models can be applied to
+practical problems.
+
+\textbf{Accompanying R Package and Acknowledgements}
+
+This book is accompanied by an R package designed to support the
+practical exploration of stochastic processes. The package provides
+computational resources, examples, and activities that allow readers to
+simulate stochastic processes, visualise their sample paths, investigate
+their properties, and develop a deeper understanding of the theoretical
+concepts introduced throughout the book. Readers are encouraged to work
+through the R examples and experiment with the code to strengthen their
+understanding through practical applications.
+
+To install and load the package use
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{pak}\SpecialCharTok{::}\FunctionTok{pak}\NormalTok{(}\StringTok{"thiyangt/stochastic"}\NormalTok{)}
+\FunctionTok{library}\NormalTok{(stochastic)}
+\end{Highlighting}
+\end{Shaded}
+
+\section*{Acknowledgements and Accompanying
+Resources}\label{acknowledgements-and-accompanying-resources}
+\addcontentsline{toc}{section}{Acknowledgements and Accompanying
+Resources}
+
+\markright{Acknowledgements and Accompanying Resources}
+
+The development of this book has also benefited from a wide range of
+reference books, lecture notes, research articles, online resources, and
+other educational materials.
+
+I gratefully acknowledge the lecture notes on Markov Chains prepared by
+\href{https://www.math.hkbu.edu.hk/~hpeng/Math3826/Lecture_Note2.pdf}{H.
+Peng, Department of Mathematics, Hong Kong Baptist University}, which
+provided useful reference material for developing the discussions and
+explanations of stochastic processes and Markov chains.
+
+I also acknowledge Sheldon M. Ross's textbook, A First Course in
+Probability, which has been an important reference for the foundational
+probability concepts underpinning this book. .
+
+I sincerely appreciate the contributions of these authors and educators,
+whose teaching materials and scholarly work have supported the
+development of this book.
+
+Suggested references
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Peng, H. Lecture Notes 2: Markov Chains. Department of Mathematics,
+  Hong Kong Baptist University. Lecture notes (PDF). URL:
+  \url{https://www.math.hkbu.edu.hk/~hpeng/Math3826/Lecture_Note2.pdf}
+\item
+  Ross, S. M. (2019). A First Course in Probability (10th ed.). Pearson.
+\end{enumerate}
+
+These resources have provided valuable guidance in shaping the content,
+explanations, examples, and structure of the book.
+
+\bookmarksetup{startatroot}
+
+\chapter{Introduction}\label{introduction}
+
+\section{Why Study Stochastic
+Processes?}\label{why-study-stochastic-processes}
+
+Many phenomena in the real world evolve over time in ways that cannot be
+predicted with certainty. Examples include daily temperature, rainfall,
+disease transmission, stock prices, customer arrivals, animal movement
+and population growth.
+
+Traditional statistical methods often focus on understanding the
+distribution of observations or relationships between variables.
+However, when the interest lies in how a random phenomenon evolves over
+time, we need a framework that describes both randomness and temporal
+dependence.
+
+This is where stochastic processes become important.
+
+A stochastic process is a collection of random variables indexed by time
+or another parameter. It provides a mathematical framework for
+describing systems whose behaviour changes over time under uncertainty.
+
+\section{What can we learn from stochastic
+processes?}\label{what-can-we-learn-from-stochastic-processes}
+
+Studying stochastic processes allows us to:
+
+\begin{itemize}
+\item
+  Model uncertainty: Represent phenomena that evolve randomly over time.
+\item
+  Understand temporal dependence: Investigate how the present state
+  relates to previous states.
+\item
+  Describe system dynamics: Understand how a system changes over time.
+\item
+  Predict future behaviour: Develop probabilistic forecasts and quantify
+  uncertainty.
+\item
+  Evaluate risks: Estimate the probability of rare events, failures and
+  extreme outcomes.
+\item
+  Support decision-making: Use mathematical models to make informed
+  decisions under uncertainty.
+\end{itemize}
+
+\textbf{An important distinction is that stochastic processes do not
+necessarily aim to predict the exact future outcome.} Instead, they help
+us understand the possible future outcomes and their associated
+probabilities.
+
+\section{What is a Stochastic
+Process?}\label{what-is-a-stochastic-process}
+
+First, let's see what does ``stochastic'' mean? The meaning of
+``stochastic'' is \textbf{random}. The term ``process'' refers to a
+mathematical or statistical model that describes the evolution of a
+random variable over time. In the study of a stochastic process, we
+examine a collection of random variables indexed by a certain parameter,
+typically time, representing the evolution of a system over a series of
+discrete or continuous instances.
+
+For example, suppose we monitor the weather condition every hour in a
+day sunny, rainy, and cloudy. Then you are essentially observing a
+stochastic process. This process describes how the weather condition
+evolves over time.
+
+Can we describe this situation using a single random variable? No, we
+cannot. We need a sequence of random variables index by time as follows:
+
+\(X_0\) - weather condition from 00:00 to 01:00
+
+\(X_1\) - weather condition from 01:00 to 02:00
+
+.
+
+.
+
+.
+
+\(X_{23}\) - weather condition from 23:00 - 00:00
+
+The above scenario can be framed as a stochastic process. Here's how it
+relates to the concept of a stochastic process:
+
+\textbf{Time index:} The time index is the hour of the day as 0, 1, 2,
+3, \ldots{} 23. Each hour is a specific point in time.
+
+\textbf{Random variable:} The weather conditions at each hour can be
+viewed as random variables. These random variables can be take different
+values such as sunny, rainy and cloudy. The weather conditions
+sunny,rainy and cloudy are called \emph{states} (see Section for more
+information).
+
+In many real life situations, observations are made over a period of
+time. Stochastic processes are used to model and analyze such
+time-dependent random phenomena, allowing you to study the probabilistic
+behavior and make predictions about future states based on past
+observations. When dealing with stochastic processes, we can address
+various probabilistic questions, including but not limited to:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Conditional probabilities: }For instance, given that the
+  weather has been cloudy for the first five hours of the day, you can
+  use the stochastic process to estimate the likelihood of it remaining
+  cloudy or changing to a different condition in the next hour.
+\item
+  \textbf{Time to an event: } For example, you can estimate how long it
+  will take for the weather to change from cloudy to sunny.
+\item
+  \textbf{Transition probabilities: } For instance, you can determine
+  the likelihood of going from a rainy day to a sunny day or vice versa.
+\item
+  \textbf{Frequency of Events:} You can examine the frequency of
+  specific events occurring within a given time frame.
+\end{enumerate}
+
+These are just a few examples of the probabilistic questions that can be
+addressed using stochastic processes. The specific questions you can
+answer will depend on the nature of the process and the data available
+for analysis.
+
+\section{Definition of a stochastic
+process}\label{definition-of-a-stochastic-process}
+
+\textbf{Definition 1}
+
+A stochastic process is a collection of random variables
+\(\{X_t, t\in T\}\) or \({X(t), t \in T}\) where \(T\) is an index
+set.That is for each \(t \in T\), the random variable \(X_t\) (or
+\(X(t)\)) is a random variable.
+
+\section{Parameter space}\label{parameter-space}
+
+In definition 1, the index set \(T\) is called the parameter space. It
+is usually interpreted as a time variable, telling us when the process
+is measured. The parameter space can be discrete or continuous.
+
+\subsection{Discrete-parameter
+process}\label{discrete-parameter-process}
+
+When \(T\) is a countable set, the process is said to be a
+discrete-parameter process. A discrete-parameter stochastic process is
+defined as follows:
+
+\[\{X_t: t \in T\}\] \textbf{Example:} Number of Customers arriving each
+hour to a particular super market (Discrete Parameter Space)
+
+In this scenario, you are interested in the number of customers arriving
+during each discrete time interval, typically on an hourly basis.
+
+\subsection{Continuous-parameter
+space}\label{continuous-parameter-space}
+
+When \(T\) is an interval of the real line, the process is said to be a
+continuous-parameter process. A continuous-parameter stochastic process
+is defined as follows:
+
+\[\{X(t): t \in T\}\]
+
+\textbf{Example 1:} Number of Customers Arriving from 8 AM to 10 PM
+(Continuous Parameter Space):
+
+In this scenario, you are interested in the total number of customers
+arriving over a continuous time period, specifically from 8 AM to 10 PM.
+
+\section{State space}\label{state-space}
+
+The set of possible values of an individual random variable \(X_t\) or
+\(X(t)\) of a stochastic process is called the state space. The state
+space can be discrete or continuous.
+
+\section{Random Variable in Probability Theory vs Stochastic
+Theory}\label{random-variable-in-probability-theory-vs-stochastic-theory}
+
+\subsection{Probability theory}\label{probability-theory}
+
+Let \((\Omega, \mathscr{F}, \mathbb{P})\) be a probability space. A
+measurable mapping \(X: \Omega \rightarrow \mathbb{R}\) is called a
+random variable. The \(X(\omega)\) for \(\omega \in \Omega\) iscalled a
+realization of \(X\).
+
+\textbf{Example:}
+
+\subsection{Stochastic theory}\label{stochastic-theory}
+
+Suppose that \((\Omega, \mathscr{F}, \mathbb{P})\) is a probability
+space, the function \(X: T \times \Omega \rightarrow \mathbb{R}\) .
+
+\begin{itemize}
+\tightlist
+\item
+  We will always assume that the cardinality of \(T\) is infinite,
+  either countable or uncountable.
+\end{itemize}
+
+If \(T=\mathbb{Z}^+\) then we called \(X\) a discrete time stochastic
+process.
+
+If \(I = [0,\infty)\), then \(X\) is said to be a continuous time
+stochastic processes.
+
+\section{Classification of Stochastic
+Processes}\label{classification-of-stochastic-processes}
+
+A stochastic process can be classified according to two characteristics:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \textbf{Parameter space:} Whether the parameter (usually time) is
+  discrete or continuous.
+\item
+  \textbf{State space:} Whether the values taken by the stochastic
+  process are discrete or continuous.
+\end{enumerate}
+
+Based on these two characteristics, stochastic processes can be
+classified into four categories.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Parameter space (Time) & State space & Type of stochastic process \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Discrete & Discrete & Discrete-time, discrete-state \\
+Discrete & Continuous & Discrete-time, continuous-state \\
+Continuous & Discrete & Continuous-time, discrete-state \\
+Continuous & Continuous & Continuous-time, continuous-state \\
+\end{longtable}
+}
+
+\section{1. Discrete-Time, Discrete-State Stochastic
+Processes}\label{discrete-time-discrete-state-stochastic-processes}
+
+A stochastic process is classified as a \textbf{discrete-time,
+discrete-state stochastic process} when both its parameter space and
+state space are discrete.
+
+The process is observed at distinct time points, and it can take values
+from a finite or countably infinite set.
+
+Mathematically, the process can be represented as
+
+\[
+\{X_n;n=0,1,2,\ldots\},
+\]
+
+where the parameter space is discrete and the state space may be
+represented by
+
+\[
+S=\{0,1,2,\ldots\}.
+\]
+
+\textbf{Example: Number of defective products}
+
+Consider a manufacturing company that records the number of defective
+products identified during a daily quality inspection.
+
+Let \(X_n\) denote the number of defective products identified on day
+\(n\).
+
+\begin{itemize}
+\tightlist
+\item
+  The parameter space consists of discrete time points (days).
+\item
+  The state space consists of nonnegative integers.
+\end{itemize}
+
+Therefore, this is a discrete-time, discrete-state stochastic process.
+
+Other examples include:
+
+\begin{itemize}
+\tightlist
+\item
+  Number of customers in a shop recorded at the end of each hour.
+\item
+  Number of rainy days in each month.
+\item
+  Number of students absent from a lecture recorded daily.
+\item
+  Assessment of crop condition during routine field inspections in
+  agriculture is categorized as: healthy, pest-infested, diseased,
+  damaged. These field inspections are typically conducted at regular
+  intervals, such as once a week
+\end{itemize}
+
+\section{2. Discrete-Time, Continuous-State Stochastic
+Processes}\label{discrete-time-continuous-state-stochastic-processes}
+
+A stochastic process is classified as a \textbf{discrete-time,
+continuous-state stochastic process} when the parameter space is
+discrete but the state space is continuous.
+
+The process is observed at distinct time points, but the values it takes
+can be any real number within a specified range.
+
+Mathematically, the process can be represented as
+
+\[
+\{X_n;n=0,1,2,\ldots\},
+\]
+
+where the state space is a subset of the real numbers, typically
+
+\[
+S\subseteq\mathbb{R}.
+\]
+
+\textbf{Example: Daily temperature measurements}
+
+Consider a meteorological station that records the average air
+temperature at the end of each day.
+
+Let \(X_n\) denote the average temperature recorded on day \(n\).
+
+\begin{itemize}
+\tightlist
+\item
+  The parameter space consists of discrete time points (days).
+\item
+  The state space consists of continuous numerical values, such as
+  \(25.4^\circ C\), \(26.1^\circ C\), and \(27.8^\circ C\).
+\end{itemize}
+
+Therefore, this is a discrete-time, continuous-state stochastic process.
+
+Other examples include:
+
+\begin{itemize}
+\tightlist
+\item
+  Daily rainfall measurements.
+\item
+  Monthly average exchange rates.
+\item
+  Weekly average stock prices.
+\item
+  Annual measurements of crop yield per hectare.
+\end{itemize}
+
+\section{3. Continuous-Time, Discrete-State Stochastic
+Processes}\label{continuous-time-discrete-state-stochastic-processes}
+
+A stochastic process is classified as a \textbf{continuous-time,
+discrete-state stochastic process} when the parameter space is
+continuous but the state space is discrete.
+
+The process evolves continuously over time and takes values from a
+finite or countably infinite set.
+
+Mathematically, the process can be represented as
+
+\[
+\{X(t);t\geq 0\},
+\]
+
+where the state space may be
+
+\[
+S=\{0,1,2,\ldots\}.
+\]
+
+\textbf{Example: Number of customer arrivals}
+
+Consider a bank where customers arrive at different times throughout the
+day.
+
+Let \(N(t)\) denote the total number of customers who have arrived at
+the bank by time \(t\).
+
+\begin{itemize}
+\tightlist
+\item
+  The parameter space is continuous because customers can arrive at any
+  instant of time.
+\item
+  The state space is discrete because the number of arrivals can only be
+  a nonnegative integer.
+\end{itemize}
+
+Therefore, this is a continuous-time, discrete-state stochastic process.
+
+A Poisson process is an important example of this type of stochastic
+process.
+
+Other examples include:
+
+\begin{itemize}
+\tightlist
+\item
+  Number of telephone calls received by a call centre over time.
+\item
+  Number of patients arriving at a hospital emergency unit.
+\item
+  Number of customers waiting in a service queue.
+\item
+  Number of machine failures occurring over time.
+\end{itemize}
+
+\section{4. Continuous-Time, Continuous-State Stochastic
+Processes}\label{continuous-time-continuous-state-stochastic-processes}
+
+A stochastic process is classified as a \textbf{continuous-time,
+continuous-state stochastic process} when both its parameter space and
+state space are continuous.
+
+The process evolves continuously over time and can take any real value
+within its state space.
+
+Mathematically, the process can be represented as
+
+\[
+\{X(t);t\geq 0\},
+\]
+
+where
+
+\[
+S\subseteq\mathbb{R}.
+\]
+
+\textbf{Example: Brownian motion}
+
+Brownian motion is a continuous-time, continuous-state stochastic
+process used to describe random movements over time.
+
+Let \(W(t)\) represent the position of a particle undergoing Brownian
+motion at time \(t\).
+
+\begin{itemize}
+\tightlist
+\item
+  The parameter space is continuous because the process is defined for
+  every \(t\geq 0\).
+\item
+  The state space is continuous because the position can take any real
+  value.
+\end{itemize}
+
+Therefore, Brownian motion is a continuous-time, continuous-state
+stochastic process.
+
+Other examples include:
+
+\begin{itemize}
+\tightlist
+\item
+  Continuous-time models of stock price movements.
+\item
+  Fluctuations in the temperature of a chemical reactor.
+\item
+  Continuous-time models of water levels in a reservoir.
+\item
+  Random fluctuations in the concentration of a chemical substance.
+\end{itemize}
+
+\textbf{Summary}
+
+The four categories of stochastic processes can be distinguished by
+examining whether their parameter space and state space are discrete or
+continuous.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 6\tabcolsep) * \real{0.2500}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Type
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Parameter space
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+State space
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Example
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Discrete-time, discrete-state & Discrete & Discrete & Daily number of
+defective products \\
+Discrete-time, continuous-state & Discrete & Continuous & Daily average
+temperature \\
+Continuous-time, discrete-state & Continuous & Discrete & Number of
+customer arrivals \\
+Continuous-time, continuous-state & Continuous & Continuous & Brownian
+motion \\
+\end{longtable}
+}
+
+\textbf{Important:} The distinction between discrete and continuous time
+is different from the distinction between discrete and continuous state
+space. A process may have a continuous parameter space but a discrete
+state space, or a discrete parameter space but a continuous state space.
+
+\section{Sample Path (Trajectory) of a Stochastic
+Process}\label{sample-path-trajectory-of-a-stochastic-process}
+
+A \textbf{sample path}, also known as a \textbf{trajectory}, is the
+realisation of a stochastic process over time for a particular outcome
+of the underlying random experiment.
+
+Let \(\{X_t;t\in T\}\) be a stochastic process defined on a probability
+space \((\Omega,\mathcal{F},P)\).
+
+For a fixed outcome \(\omega\in\Omega\), the function
+
+\[
+t\longrightarrow X_t(\omega)
+\]
+
+is called a \textbf{sample path} or \textbf{trajectory} of the
+stochastic process.
+
+In other words, for each fixed outcome \(\omega\), we obtain a function
+of time that describes how the process evolves over time.
+
+Different outcomes \(\omega\) generally produce different sample paths.
+
+\subsection{Example: Daily Temperature}\label{example-daily-temperature}
+
+Suppose that \(X_t\) represents the temperature (in degrees Celsius)
+recorded at a weather station at time \(t\), where \(t=1,2,\ldots,5\)
+represents five consecutive days.
+
+Consider the following three possible sample paths:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}crrr@{}}
+\toprule\noalign{}
+Day (\(t\)) & Sample path 1 & Sample path 2 & Sample path 3 \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 25.2 & 26.1 & 24.8 \\
+2 & 26.4 & 25.7 & 25.5 \\
+3 & 27.1 & 26.8 & 26.2 \\
+4 & 25.9 & 27.2 & 25.7 \\
+5 & 26.7 & 26.3 & 27.0 \\
+\end{longtable}
+}
+
+Each column represents one possible realisation of the stochastic
+process.
+
+For example, the first sample path is
+
+\[
+X_1(\omega_1)=25.2,\quad
+X_2(\omega_1)=26.4,\quad
+\ldots,\quad
+X_5(\omega_1)=26.7.
+\]
+
+Similarly, the second and third columns represent sample paths
+corresponding to different outcomes.
+
+\textbf{Important distinction:}
+
+\begin{itemize}
+\tightlist
+\item
+  A stochastic process describes the collection of random variables over
+  time.
+\item
+  A sample path describes one particular realisation of that process
+  over time.
+\end{itemize}
+
+Thus, a stochastic process can generate many possible sample paths.
+
+\subsection{Sample Paths of a Poisson
+Process}\label{sample-paths-of-a-poisson-process}
+
+Consider a Poisson process \(\{N(t);t\geq 0\}\) representing the number
+of customers arriving at a bank over time.
+
+Different realisations of the arrival process produce different sample
+paths. Each sample path is a non-decreasing step function because the
+number of arrivals can increase by one at an arrival time but cannot
+decrease.
+
+For a Poisson process, the sample path starts at zero:
+
+\[
+N(0)=0.
+\]
+
+The process remains constant between successive arrivals and increases
+whenever a new arrival occurs. We will learn more about this later.
+
+\section{Stochastic proceses vs Time
+series}\label{stochastic-proceses-vs-time-series}
+
+Figure Figure~\ref{fig-plot1} shows a weekly dengue cases in Sri Lanka
+from 2006 - Week 52 to 2023 - Week 8. The data are available in the
+denguedatahub package in R (\textbf{dengudatahub?}). The first few rows
+of the dataset is shown below.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rrlllr@{}}
+\toprule\noalign{}
+year & week & start.date & end.date & district & cases \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+2006 & 52 & 12/23/2006 & 12/29/2006 & Colombo & 71 \\
+2007 & 1 & 12/30/2006 & 1/5/2007 & Colombo & 40 \\
+2007 & 2 & 1/6/2007 & 1/12/2007 & Colombo & 43 \\
+2007 & 3 & 1/13/2007 & 1/19/2007 & Colombo & 38 \\
+2007 & 4 & 1/20/2007 & 1/26/2007 & Colombo & 52 \\
+2007 & 5 & 1/27/2007 & 2/2/2007 & Colombo & 69 \\
+\end{longtable}
+}
+
+Let's define the set of random variables as follows:
+
+\(X_0\) - Cases of dengue during the fifty second week of 2006
+
+\(X_1\) - Cases of dengue during the first week of 2007
+
+\(X_2\) - Cases of dengue during the second week of 2007
+
+.
+
+.
+
+.
+
+Do you consider Figure~\ref{fig-plot1} as a visual representation of the
+above \textbf{Stochastic Process}?
+
+\begin{figure}
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{intro_files/figure-pdf/fig-plot1-1.pdf}}
+
+}
+
+\caption{\label{fig-plot1}Weekly dengue cases in Sri Lanka from 2007 to
+2023 August}
+
+\end{figure}%
+
+The answer is ``No''. Figure~\ref{fig-plot1} is not a visual
+representation of the stochastic process. It is a realization of the
+above stochastic process. According to the data set in the fifty second
+week of 2006, there were 76 cases were reported. This is the observed
+value of the random variable \(X_0\). Similarly, the observed value of
+the random variable \(X_1\) is 40. Hence, Figure~\ref{fig-plot1}
+represents the set of observed values of the the stochastic process.
+This is called a time series. ``In other words, time series is a
+realization of a stochastic process. When we say a time series is a
+realization, we mean that it represents a specific outcome or path or
+trajectory of a stochastic process. A realization is essentially a
+particular observed sequence of values that the process can take.
+Therefore, when we say a time series is a realization of a stochastic
+process, we are highlighting that the observed sequence of data points
+in a time series is \textbf{one possible outcome} of a random process
+that unfolds over time. The stochastic nature implies that, even though
+the underlying process has certain statistical properties, the specific
+values observed at any given point in time are not predetermined and can
+exhibit variability.
+
+\section{Stochastic process vs a deterministic
+process}\label{stochastic-process-vs-a-deterministic-process}
+
+Consider the following data generating process and its visual
+representation. Let's define the set of random variables as follows:
+
+\(X_0\) - value at time \(t=1\)
+
+\(X_1\) - value at time \(t=2\)
+
+\(X_2\) - value at time \(t=3\)
+
+.
+
+.
+
+.
+
+Do you consider Figure~\ref{fig-plot2} as a realization of a stochastic
+process?
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{t }\OtherTok{\textless{}{-}} \DecValTok{1}\SpecialCharTok{:}\DecValTok{100}
+\NormalTok{xt }\OtherTok{\textless{}{-}} \FunctionTok{sin}\NormalTok{(}\DecValTok{2}\SpecialCharTok{*}\NormalTok{pi}\SpecialCharTok{*}\NormalTok{t)}
+\NormalTok{df }\OtherTok{\textless{}{-}} \FunctionTok{data.frame}\NormalTok{(}\AttributeTok{xt=}\NormalTok{xt, }\AttributeTok{t=}\NormalTok{t)}
+\FunctionTok{ggplot}\NormalTok{(}\AttributeTok{data=}\NormalTok{df, }\FunctionTok{aes}\NormalTok{(}\AttributeTok{x=}\NormalTok{t, }\AttributeTok{y=}\NormalTok{xt)) }\SpecialCharTok{+} 
+  \FunctionTok{geom\_point}\NormalTok{() }\SpecialCharTok{+} 
+  \FunctionTok{geom\_line}\NormalTok{()}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{figure}[H]
+
+\centering{
+
+\pandocbounded{\includegraphics[keepaspectratio]{intro_files/figure-pdf/fig-plot2-1.pdf}}
+
+}
+
+\caption{\label{fig-plot2}Visual representation of data}
+
+\end{figure}%
+
+The answer is ``No''. The reason is when you observe the above R-code
+you can see the values are generated based on the function
+\(\sin(2 \pi t)\). Hence, there is no randomness associated with he
+random variables. This type of process is called a deterministic
+process.
+
+\section{Applications of stochastic
+processes}\label{applications-of-stochastic-processes}
+
+Student Assignment: Applications of Stochastic Processes
+
+Title: Exploring Stochastic Processes in Real-World Applications
+
+Objective:
+
+To identify how stochastic processes are used to model real-world
+phenomena, understand the role of randomness and time, and explain the
+practical importance of stochastic modelling.
+
+Assignment instructions:
+
+Select one real-world application where stochastic processes are used.
+Investigate the application and prepare a short report explaining how
+stochastic processes help understand or model the phenomenon.
+
+Suggested application areas:
+
+\begin{itemize}
+\item
+  Public health Modelling: the spread of dengue or COVID-19
+\item
+  Weather and climate: Daily rainfall or temperature patterns
+\item
+  Finance: Stock price movements
+\item
+  Ecology: Animal movement and migration
+\item
+  Population studies: Population growth and birth--death processes
+\item
+  Business: Customer arrivals and waiting times
+\item
+  Engineering: Reliability and system failures
+\item
+  Computer science: Internet traffic and network congestion
+\item
+  Transportation: Vehicle arrivals and traffic flow
+\item
+  Insurance: Modelling insurance claims
+\end{itemize}
+
+Questions to address
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Introduction: Describe the real-world phenomenon you selected.
+\item
+  Randomness: Why is this phenomenon considered random?
+\item
+  Time: How does the phenomenon evolve over time?
+\item
+  Stochastic process: What stochastic process or model is suitable for
+  describing the phenomenon? For example, Markov chain, Poisson process,
+  random walk or Brownian motion.
+\item
+  Application: How is the stochastic process used in practice?
+\item
+  Decision-making: What insights can be obtained using this model?
+\item
+  Limitations: What are the limitations of using a stochastic process to
+  represent this phenomenon?
+\end{enumerate}
+
+\section{A Brief History of Stochastic
+Processes}\label{a-brief-history-of-stochastic-processes}
+
+The development of stochastic processes is closely connected to the
+history of probability theory, mathematics, physics, biology and
+economics.
+
+Here is a chronological account of some important milestones.
+
+\textbf{1654 -- Foundations of probability theory}
+
+Blaise Pascal and Pierre de Fermat developed foundational ideas in
+probability through their correspondence on gambling problems. These
+developments helped establish the mathematical foundations needed for
+studying random phenomena.
+
+\textbf{1713 -- The law of large numbers}
+
+Jacob Bernoulli published Ars Conjectandi, which presented an early
+formal version of the law of large numbers. This established an
+important connection between probability and long-run behaviour.
+
+\textbf{1900 -- Random processes in finance}
+
+Louis Bachelier introduced a mathematical model of stock price movements
+in his doctoral thesis Théorie de la spéculation. His work anticipated
+important ideas in the theory of Brownian motion and mathematical
+finance.
+
+\textbf{1906 -- Markov chains}
+
+Andrey Markov developed the mathematical theory of dependent random
+sequences. His work introduced what are now known as Markov chains,
+where the future state depends on the current state rather than the
+entire past history.
+
+\textbf{1920s -- Mathematical foundations of Brownian motion}
+
+Norbert Wiener developed a rigorous mathematical construction of
+Brownian motion, leading to the Wiener process, a fundamental
+continuous-time stochastic process.
+
+\textbf{1933 -- Axiomatic foundations of probability}
+
+Andrey Kolmogorov published Grundbegriffe der
+Wahrscheinlichkeitsrechnung (Foundations of the Theory of Probability).
+His axiomatic formulation provided a rigorous mathematical foundation
+for modern probability theory and stochastic processes.
+
+\textbf{1940s--1950s -- Modern stochastic process theory}
+
+Joseph L. Doob made major contributions to the rigorous mathematical
+theory of stochastic processes, including martingales, conditional
+expectation and the foundations of modern probability.
+
+**1940s onwards -- Stochastic calculus88
+
+Kiyosi Itô developed stochastic calculus, particularly the Itô integral
+and Itô's formula. These tools became fundamental in mathematical
+finance, physics and stochastic differential equations.
+
+\bookmarksetup{startatroot}
+
+\chapter{Discrete Parameter Markov
+Chains}\label{discrete-parameter-markov-chains}
+
+\section{Introduction}\label{introduction-1}
+
+A discrete parameter Markov chain process is a modeling approach used to
+represent systems that evolve over time in \textbf{discrete steps},
+where the \textbf{future state depends only on the current state}. This
+is very useful in analyzing distinct states and transitions. Discrete
+Parameter Markov Chains is also known as ``Discrete-time Markov
+Chains''.
+
+\textbf{Definition}
+
+Let \(\{X_n; n = 0, 1, 2, ...\}\) be a stochastic process that takes on
+a finite or countable number of possible values. If \(X_n=i,\) then the
+process is said to be in state \(i\) at time \(n\).
+
+The discrete-parameter, discrete state stochastic process
+\(\{X_n; n=0, 1, 2,...\}\) is called a \textbf{discrete-parameter Markov
+chain} if for all states \(i_0, i_1,...i_{n-1}, i, j\) and all
+\(n \geq 0\),
+
+\[P(X_{n+1}=j|X_n=i, X_{n-1}=i_{n-1}, ..., X_1=i_1, X_0=i_0) = P(X_{n+1}=j|X_n=i).\]
+
+This means, a stochastic process is a Markov chain if the probability of
+moving to the next state depends only on the current state and not on
+the sequence of events that preceded it.
+
+\section{One-step transition
+probabilities}\label{one-step-transition-probabilities}
+
+We have a set of states, \(S = \{i_0, i_1, i_2,...i_{n-1}, i, j\}\). The
+process starts in one of these states and moves successively from one
+state to another. Each move is called a \textbf{step}.
+
+\(P_{nij} = P(X_{n+1}=j|X_n=i, X_{n-1}=i_{n-1}, ..., X_1=i_1, X_0=i_0) = P(X_{n+1}=j|X_n=i)\)
+
+If the chain is currently in state \(i\), then it moves to state \(j\)
+at the next step with a probability denoted by \(p_{nij}\) , and this
+probability does not depend upon which states the chain was in before
+the current state.
+
+The probabilities \(p_{nij}\) are called one-step transition
+probabilities.
+
+\section{Time Homogeneous Discrete-Parameter Markov
+Chain}\label{time-homogeneous-discrete-parameter-markov-chain}
+
+If the conditional probability \(P(X_{n+1}=j|X_n=i)\) does not depend on
+\(n\), then the process is known as time homogeneous Markov chain
+process or stationary Markov chain process. Then we can write the
+conditional probability \(p_{nij}\) as \(P_{i,j}\). Moreover, when there
+is no risk of confusion, we can write \(P_{i,j}\) simply as \(P_{ij}\).
+
+\subsection{Intuition behind time-homogenous Markov chain
+process}\label{intuition-behind-time-homogenous-markov-chain-process}
+
+\textbf{Example 1:}
+
+Suppose we observe the condition of crop's soil moisture on every
+morning. We record the conditions as dry, normal and wet. Let's denote
+the states as follows:
+
+\begin{itemize}
+\item
+  state 0: dry
+\item
+  state 1: normal
+\item
+  state 2: wet
+\end{itemize}
+
+Let's assume that the soil moisture condition on a given day depends
+only on the moisture condition of the previous day. Furthermore, in this
+case conditional probability \(P(X_{n+1}=j|X_n=i)\) actually depend on
+\(n\). The probability of moving wet to wet \(P(X_{n+1}=2|X_n=2)\) is
+not same for the whole year. This probability is small during the dry
+season and very high during the rainy season. If you are living in a
+country with four seasons, then this probability will vary according to
+the seasons: winter, summer, spring, and autumn. Hence, this is a
+non-stationary discrete-parameter discrete-state space Markov chain
+process. We can use a stationary Markov chain only for a short period of
+time.
+
+In this book we only consider time-homogeneous Markov chain processes.
+
+\textbf{Example 2}
+
+Let's consider modeling the mood of a person as a time-homogeneous
+Markov chain with three states:
+
+\begin{itemize}
+\item
+  state 0: happy
+\item
+  state 1: neutral
+\item
+  state 2: sad
+\end{itemize}
+
+Here is the time homogeneous transition probability matrix
+
+\[P = \left[\begin{array}{cccccccc}
+p_{00} & p_{01} & p_{02} & ...\\
+p_{10} & p_{11} & p_{12} & ...\\
+. & . & . & ...\\
+p_{i0} & p_{i1} & p_{i2} & ...\\
+. & . & . & ...
+\end{array}\right]\]
+
+\section{Exercise}\label{exercise}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Suppose there are two types of crops (Crop A and Crop B) planted in
+  different fields, and farmers perform certain operations that may
+  affect the composition of crops in each field. After each agricultural
+  season, a random selection of crops from one field is transferred to
+  the other. Let \(X_t\) denote the number of Crop A plants in the first
+  field after the \(t\)th season. What are the parameter space and state
+  space for this agricultural scenario, and can \(\{X_t\}\) be
+  considered a Markov chain given certain conditions on the planting and
+  transfer processes?
+\end{enumerate}
+
+\section{One-step transition probability
+matrix}\label{one-step-transition-probability-matrix}
+
+Let \(P\) denote the matrix of one-step transition probabilities
+\(P_{ij}\), so that
+
+\[P = \left[\begin{array}{cccccccc}
+p_{00} & p_{01} & p_{02} & ...\\
+p_{10} & p_{11} & p_{12} & ...\\
+. & . & . & ...\\
+p_{i0} & p_{i1} & p_{i2} & ...\\
+. & . & . & ...
+\end{array}\right]\]
+
+Since probabilities are nonnegative and since the process must make a
+transition into some state, we have
+
+\(p_{ij} \geq 0,\) for \(i, j \geq 0\),
+\(\sum_{j=0}^\infty p_{ij} = 1,\) for \(i = 0, 1, ...\)
+
+\section{Higher (n-step) transition
+probabilities}\label{higher-n-step-transition-probabilities}
+
+\(P_{ij}\) - One step transition probabilities
+
+\(P^n_{ij}\) - n - step transition probabilities
+
+Probability that a process in state \(i\) will be in state \(j\) after
+\(n\) additional transitions. That is,
+
+\[P^n_{ij}=P(X_{n+k}=j|X_k=i), \text{ } n\geq 0, \text{ }i, j \geq 0.\]
+
+\section{Chapman-Kolmogorov
+equations}\label{chapman-kolmogorov-equations}
+
+\[P_{ij}^{n+m}=\sum_{k=0}^{\infty}P_{ik}^nP_{kj}^m\text{ for all n, m} \geq 0, \text{ all i, j,}\]
+where, \(P^n_{ik}P^m_{kj}\) represents the probability that starting in
+\(i\) the process will go to state \(j\) in \(n+m\) with an intermediate
+stop in state \(k\) after \(n\) steps.
+
+This can be used to compute \(n\)-step transition probabilities
+
+\section{Exercise}\label{exercise-1}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Show that
+  \(P_{ij}^{n+m}=\sum_{k=0}^{\infty}P_{ik}^nP_{kj}^m\text{ for all n, m} \geq 0, \text{ all i, j.}\)
+\end{enumerate}
+
+\section{\texorpdfstring{\(n\) - step transition
+matrix}{n - step transition matrix}}\label{n---step-transition-matrix}
+
+The n-step transition matrix is
+
+\[\mathbf{P}^{(n)} = \left[\begin{array}
+{rrrr}
+P_{00}^{(n)} & P_{01}^{(n)} & P_{02}^{(n)} & ...\\
+P_{10}^{(n)} & P_{11}^{(n)} & P_{12}^{(n)} & ...\\
+. & .  & . & ...\\
+. & .  & . & ...\\
+. & .  & . & ...\\
+\end{array}\right]
+\] The Chapman-Kolmogrov equations imply
+
+\[\mathbf{P}^{(n+m)}=P^{(n)}P^{(m)}.\]
+
+In particular,
+
+\[\mathbf{P}^{(2)}=\mathbf{P}^{(1)}\mathbf{P}^{(1)}=\mathbf{P}\mathbf{P}=\mathbf{P}^2.\]
+By induction,
+
+\[\mathbf{P}^{(n)}=\mathbf{P}^{(n-1+1)}=\mathbf{P}^{n-1}\mathbf{P}=\mathbf{P}^n.\]
+
+\section{\texorpdfstring{\(n\) - step transition
+matrix}{n - step transition matrix}}\label{n---step-transition-matrix-1}
+
+\textbf{Proposition}
+
+\[P^{(n)} = P^n = P \times P \times P \times ... \times P, \text{ } n \geq 1.\]
+That is, \(P^{(n)}\) is equal to \(P\) multiplied by itself \(n\) times.
+
+\section{Types of States}\label{types-of-states}
+
+\emph{Definition}: If \(P_{ij}^{(n)}>0\) for some \(n \geq 0,\) state
+\(j\) is \textbf{accessible} from \(i\).
+
+Notation: \(i \rightarrow j.\)
+
+\emph{Definition}: If \(i \rightarrow j\) and \(j \rightarrow i\), then
+\(i\) and \(j\) \textbf{communicate}.
+
+Notation: \(i \leftrightarrow j.\)
+
+\vspace{3cm}
+
+\section{Theorem:}\label{theorem}
+
+Communication is an equivalence relation:
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\item
+  \(i \leftrightarrow i\) for all \(i\) (reflexive).
+\item
+  \(i \leftrightarrow j\) implies \(j \leftrightarrow i\) (symmetric).
+\item
+  \(i \leftrightarrow j\) and \(j \leftrightarrow k\) imply
+  \(i \leftrightarrow k\) (transitive).
+\end{enumerate}
+
+\section{In-class: Proof}\label{in-class-proof}
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\tightlist
+\item
+  \(i \leftrightarrow i\) for all \(i\) (reflexive).
+\end{enumerate}
+
+\section{In-class: Proof}\label{in-class-proof-1}
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{1}
+\tightlist
+\item
+  \(i \leftrightarrow j\) implies \(j \leftrightarrow i\) (symmetric).
+\end{enumerate}
+
+\section{In-class: Proof}\label{in-class-proof-2}
+
+\begin{enumerate}
+\def\labelenumi{(\roman{enumi})}
+\setcounter{enumi}{2}
+\tightlist
+\item
+  \(i \leftrightarrow j\) and \(j \leftrightarrow k\) imply
+  \(i \leftrightarrow k\) (transitive).
+\end{enumerate}
+
+\section{In-class: Proof}\label{in-class-proof-3}
+
+\section{Note:}\label{note}
+
+\begin{itemize}
+\item
+  Two states that communicate are said to be in the same \textbf{class}.
+\item
+  The concept of communication divides the state space up into a number
+  of separate classes.
+\end{itemize}
+
+In-class: demonstration
+
+\section{Theorem}\label{theorem-1}
+
+\textbf{Definition}: An equivalence class consists of all states that
+communicate with each other.
+
+Remark: Easy to see that two equivalence classes are disjoint.
+
+Example: The following P has equivalence classes \(\{0, 1\}\) and
+\(\{2, 3\}\)
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rrrr}
+                        0.5 & 0.5 & 0 & 0 \\
+                        0.5 & 0.5  & 0 & 0\\
+                        0 & 0  & 0.75 & 0.25\\
+                        0 & 0  & 0.25 & 0.75\\
+                        \end{array}\right]\)
+
+\textbf{What about this?}
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rrrr}
+                        0.5 & 0.5 & 0 & 0 \\
+                        0.5 & 0.3  & 0.2 & 0\\
+                        0 & 0  & 0.75 & 0.25\\
+                        0 & 0  & 0.25 & 0.75\\
+                        \end{array}\right]\)
+
+\section{Irreducible}\label{irreducible}
+
+\emph{Definition}: A MC is irreducible if there is only one equivalence
+class (i.e., if all states communicate with each other).
+
+\textbf{What about these?}
+
+\textbf{Example 1}
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rrrr}
+                        0.5 & 0.5 & 0 & 0 \\
+                        0.5 & 0.5  & 0 & 0\\
+                        0 & 0  & 0.75 & 0.25\\
+                        0 & 0  & 0.25 & 0.75\\
+                        \end{array}\right]\)
+
+\textbf{Example 2}
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rrrr}
+                        0.5 & 0.5 & 0 & 0 \\
+                        0.5 & 0.3  & 0.2 & 0\\
+                        0 & 0  & 0.75 & 0.25\\
+                        0 & 0  & 0.25 & 0.75\\
+                        \end{array}\right]\)
+
+\textbf{Example 3}
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rr}
+                        0.5 & 0.5 \\
+                        0.25 & 0.75 \\
+                        \end{array}\right]\)
+
+\textbf{Example 4}
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rrr}
+                        0.25 & 0 & 0.75  \\
+                        1 & 0  & 0 \\
+                        0 & 0.5 & 0.5\\
+                        \end{array}\right]\)
+
+\section{Identify the equivalence
+classes}\label{identify-the-equivalence-classes}
+
+Consider a Markov chain with a state space \(S = \{0, 1, 2, 3, 4\}\) and
+having the following one-step transition probability matrix.
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rrrrr}
+                        0.4 & 0.2 & 0 & 0.4 & 0  \\
+                          0.2 & 0.4 & 0.1 & 0.3 & 0  \\
+                          0.1 & 0.2 & 0 .5& 0.1 & 0.1  \\
+                            0 & 0 & 0 & 1 & 0  \\
+                              0 & 0 & 0 & 0 & 1  \\
+                        \end{array}\right]\)
+
+\section[Problems ]{\texorpdfstring{Problems
+\footnote{Introduction to Probability Models, Sheldon M. Ross}}{Problems }}\label{problems}
+
+Example 4.10
+
+Example 4.11
+
+Example 4.12
+
+\section{Theorem}\label{theorem-2}
+
+The relation of communication partitions the state space into mutually
+exclusive and exhaustive classes. (The states in a given class
+communicate with each other. But states in different classes do not
+communicate with each other.)
+
+\section{Definition}\label{definition}
+
+Let \(f_i\) denote the probability that, starting in state \(i\), the
+process will ever re-enters state \(i\), i.e,
+
+\(f_i = P(X_n=i \text{ for some } n \geq 1|X_0=i)\) \vspace{5cm}
+
+\textbf{Example 1}
+
+Consider the Markov chain consisting of the states 0, 1, 2, 3 with the
+transition probability matrix,
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rrrr}
+                        \frac{1}{2} & \frac{1}{2} & 0 & 0 \\
+                          \frac{1}{2} &   \frac{1}{2}  & 0 & 0\\
+                          \frac{1}{4} &   \frac{1}{4}  &   \frac{1}{4} &   \frac{1}{4}\\
+                        0 & 0  & 0 & 1\\
+                        \end{array}\right]\)
+
+Find \(f_0\), \(f_1\), \(f_2\), \(f_3\).
+
+\section{Recurrent and transient
+states}\label{recurrent-and-transient-states}
+
+Let \(f_i\) be the probability that, starting in state \(i\), the
+process will ever re-enter state \(i\). State \(i\) is said to be
+recurrent if \(f_i = 1\) and transient if \(f_i < 1\).
+
+\textbf{Example 1}
+
+Consider the Markov chain consisting of the states 0,1,2 with the
+transition probability matrix
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rrr}
+                        0 & \frac{1}{2} & \frac{1}{2} \\
+                          \frac{1}{2}  & 0 &  \frac{1}{2}\\
+                          \frac{1}{2} &   \frac{1}{2}  &   0 \\
+                        \end{array}\right]\)
+
+Determine which states are transient and which are recurrent.
+
+\textbf{Example 2}
+
+Consider the Markov chain consisting of the states 0, 1, 2, 3 with the
+transition probability matrix
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rrrr}
+                        0 & 0 & 0 & 1 \\
+                         0  & 0 & 0 & 1\\
+                          \frac{1}{2} &   \frac{1}{2}  & 0 & 0 \\
+                          0 &   0  & 1 & 0 \\
+                        \end{array}\right]\)
+
+Determine which states are transient and which are recurrent.
+
+\textbf{Example 3}
+
+Consider the Markov chain consisting of the states 0, 1, 2, 3, 4 with
+the transition probability matrix
+
+\(\mathbf{P}\)= \(\left[\begin{array}
+                        {rrrrr}
+                        \frac{1}{2} & 0 & \frac{1}{2} & 0 & 0\\
+                       \frac{1}{4} & \frac{1}{2} & \frac{1}{4} & 0 & 0\\
+                       \frac{1}{2} & 0 & \frac{1}{2} & 0 & 0\\
+                       0 & 0 & 0 & \frac{1}{2} & \frac{1}{2}\\
+                       0 & 0 & 0 & \frac{1}{2} & \frac{1}{2}\\
+                        \end{array}\right]\)
+
+Determine which states are transient and which are recurrent.
+
+\section{Theorem}\label{theorem-3}
+
+if state \(i\) is recurrent then, starting in state \(i\), the process
+will re-enter state \(i\) again and again and again---in fact,
+infinitely often.
+
+\section{Theorem}\label{theorem-4}
+
+For any state \(i\), let \(f_i\) denote the probability that, starting
+in state \(i\), the process will ever re-enter state \(i\). If state
+\(i\) is transient then, starting in state \(i\), the number of time
+periods that the process will be in state \(i\) has a geometric
+distribution with finite mean \(\frac{1}{1 - f_i}\).
+
+Proof: In-class
+
+\section{Theorem}\label{theorem-5}
+
+State \(i\) is
+
+\[\text{ recurrent if } \sum_{n=1}^\infty P_{ii}^n=\infty,\]
+
+\[\text{ transient if } \sum_{n=1}^\infty P_{ii}^n < \infty,\]
+
+Proof: In-class
+
+\section{Corollary 1}\label{corollary-1}
+
+If state \(i\) is recurrent, and state \(i\) communicates with state
+\(j\) (\(i \leftrightarrow j\)), then state \(j\) is recurrent.
+
+Proof: In-class
+
+\section{Corollary 2}\label{corollary-2}
+
+In a Markov Chain with a finite number of states not all of the states
+can be transient (There should be at least one recurrent state).
+
+Proof: In-class \vspace{5cm}
+
+\section{Corollary 3}\label{corollary-3}
+
+If one state in an equivalent class is transient, then all other states
+in that class are also transient.
+
+Proof: In-class \vspace{5cm}
+
+\section{Corollary 4}\label{corollary-4}
+
+Not all states in a finite Markov chain can be transient. This leads to
+the conclusion that \textbf{all states of a finite irreducible Markov
+chain are recurrent}.
+
+\bookmarksetup{startatroot}
+
+\chapter{Practical}\label{practical}
+
+\section{Package}\label{package}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\#pak::pak("thiyangt/stochastic")}
+\FunctionTok{library}\NormalTok{(stochastic)}
+\end{Highlighting}
+\end{Shaded}
+
+\subsection{n-step transition probability
+matrix}\label{n-step-transition-probability-matrix}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{library}\NormalTok{(stochastic)}
+\NormalTok{x }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{0.2}\NormalTok{,}\FloatTok{0.8}\NormalTok{,}\FloatTok{0.4}\NormalTok{,}\FloatTok{0.6}\NormalTok{)}
+\FunctionTok{nstepmat}\NormalTok{(x, }\DecValTok{2}\NormalTok{, }\DecValTok{3}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "The one-step transition probability matrix is:"
+     [,1] [,2]
+[1,]  0.2  0.8
+[2,]  0.4  0.6
+[1] "The 3 -step transition probability matrix is:"
+      [,1]  [,2]
+[1,] 0.328 0.672
+[2,] 0.336 0.664
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{nstepmat}\NormalTok{(x, }\DecValTok{2}\NormalTok{, }\DecValTok{13}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] "The one-step transition probability matrix is:"
+     [,1] [,2]
+[1,]  0.2  0.8
+[2,]  0.4  0.6
+[1] "The 13 -step transition probability matrix is:"
+          [,1]      [,2]
+[1,] 0.3333333 0.6666667
+[2,] 0.3333333 0.6666667
+\end{verbatim}
+
+\subsection{Compute stationary
+probabilities}\label{compute-stationary-probabilities}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{mat }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\FloatTok{0.7}\NormalTok{, }\FloatTok{0.3}\NormalTok{), }\AttributeTok{byrow=}\ConstantTok{TRUE}\NormalTok{, }\AttributeTok{ncol=}\DecValTok{2}\NormalTok{)}
+\FunctionTok{stationary\_prob}\NormalTok{(}\AttributeTok{onestep=}\NormalTok{mat)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.5833333 0.4166667
+\end{verbatim}
+
+\subsection{Simulate a Markov Chain
+process}\label{simulate-a-markov-chain-process}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{init }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\FloatTok{0.1}\NormalTok{, }\FloatTok{0.9}\NormalTok{)}
+\NormalTok{mat }\OtherTok{\textless{}{-}} \FunctionTok{matrix}\NormalTok{(}\FunctionTok{c}\NormalTok{(}\FloatTok{0.5}\NormalTok{, }\FloatTok{0.5}\NormalTok{, }\FloatTok{0.7}\NormalTok{, }\FloatTok{0.3}\NormalTok{), }\AttributeTok{byrow=}\ConstantTok{TRUE}\NormalTok{, }\AttributeTok{ncol=}\DecValTok{2}\NormalTok{)}
+\FunctionTok{simmarkov}\NormalTok{(init, mat, }\DecValTok{100}\NormalTok{, }\FunctionTok{c}\NormalTok{(}\StringTok{"Rainy"}\NormalTok{, }\StringTok{"Sunny"}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+  [1] "Sunny" "Rainy" "Sunny" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy" "Rainy"
+ [10] "Sunny" "Rainy" "Sunny" "Rainy" "Rainy" "Rainy" "Sunny" "Rainy" "Sunny"
+ [19] "Rainy" "Rainy" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy"
+ [28] "Sunny" "Rainy" "Rainy" "Rainy" "Rainy" "Rainy" "Rainy" "Rainy" "Sunny"
+ [37] "Rainy" "Rainy" "Rainy" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy"
+ [46] "Rainy" "Rainy" "Sunny" "Rainy" "Rainy" "Rainy" "Rainy" "Rainy" "Sunny"
+ [55] "Rainy" "Rainy" "Sunny" "Rainy" "Rainy" "Rainy" "Rainy" "Rainy" "Sunny"
+ [64] "Rainy" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Sunny" "Rainy"
+ [73] "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy" "Sunny"
+ [82] "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Sunny" "Sunny" "Rainy" "Sunny"
+ [91] "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy" "Sunny" "Rainy" "Sunny"
+[100] "Rainy" "Sunny"
+\end{verbatim}
+
+\section{In-class illustration}\label{in-class-illustration}
+
+We are given sequences of emotional states for five individuals
+(person1--person5). Each sequence represents how a person's mood changed
+over time.
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\NormalTok{person1 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"happy"}\NormalTok{, }\StringTok{"calm"}\NormalTok{, }\StringTok{"neutral"}\NormalTok{, }\StringTok{"sad"}\NormalTok{, }\StringTok{"angry"}\NormalTok{, }\StringTok{"stressed"}\NormalTok{, }\StringTok{"happy"}\NormalTok{)}
+\NormalTok{person2 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"happy"}\NormalTok{, }\StringTok{"neutral"}\NormalTok{, }\StringTok{"calm"}\NormalTok{, }\StringTok{"sad"}\NormalTok{, }\StringTok{"angry"}\NormalTok{, }\StringTok{"happy"}\NormalTok{, }\StringTok{"stressed"}\NormalTok{)}
+\NormalTok{person3 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"calm"}\NormalTok{, }\StringTok{"happy"}\NormalTok{, }\StringTok{"neutral"}\NormalTok{, }\StringTok{"sad"}\NormalTok{, }\StringTok{"angry"}\NormalTok{, }\StringTok{"stressed"}\NormalTok{, }\StringTok{"happy"}\NormalTok{)}
+\NormalTok{person4 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"happy"}\NormalTok{, }\StringTok{"calm"}\NormalTok{, }\StringTok{"sad"}\NormalTok{, }\StringTok{"neutral"}\NormalTok{, }\StringTok{"angry"}\NormalTok{, }\StringTok{"stressed"}\NormalTok{, }\StringTok{"happy"}\NormalTok{)}
+\NormalTok{person5 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"happy"}\NormalTok{, }\StringTok{"calm"}\NormalTok{, }\StringTok{"sad"}\NormalTok{, }\StringTok{"angry"}\NormalTok{, }\StringTok{"neutral"}\NormalTok{, }\StringTok{"happy"}\NormalTok{, }\StringTok{"stressed"}\NormalTok{)}
+\NormalTok{person6 }\OtherTok{\textless{}{-}} \FunctionTok{c}\NormalTok{(}\StringTok{"happy"}\NormalTok{, }\StringTok{"calm"}\NormalTok{, }\StringTok{"neutral"}\NormalTok{, }\StringTok{"sad"}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+We want to use these sequences to:
+
+\begin{verbatim}
+Estimate a transition probability matrix
+
+Predict the next emotional state for person6
+
+Visualise the Markov chain
+\end{verbatim}
+
+\section{Question 1}\label{question-1}
+
+An insurance company offers four levels of discounts to policyholders
+based on their claim history:
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}ll@{}}
+\toprule\noalign{}
+Level & Discount \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 0\% \\
+2 & 20\% \\
+3 & 30\% \\
+4 & 40\% \\
+\end{longtable}
+}
+
+The following are the rules for shifting between the four levels:
+
+\begin{itemize}
+\item
+  A policyholder at Level 1 moves to Level 2 with probability 0.5, stays
+  at Level 1 with probability 0.5.
+\item
+  A policyholder at Level 2 moves to Level 1 with probability 0.2, moves
+  to Level 3 with probability 0.3, and stays at Level 2 with probability
+  0.5.
+\item
+  A policyholder at Level 3 moves to Level 2 with probability 0.3, moves
+  to Level 4 with probability 0.4, and stays at Level 3 with probability
+  0.3.
+\item
+  A policyholder at Level 4 moves to Level 3 with probability 0.2, and
+  stays at Level 4 with probability 0.8.
+\end{itemize}
+
+\textbf{Tasks}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Represent the system as a \textbf{Markov chain} using a transition
+  probability matrix in R.
+\item
+  Write an R function to \textbf{simulate the Markov chain} for 50 time
+  periods starting from Level 1.
+\item
+  Compute the \textbf{stationary distribution} of the Markov chain.
+\item
+  Plot the \textbf{simulated discount levels over time}.
+\item
+  Compute the \textbf{limiting (long-run) probabilities} of being in
+  each discount level.
+\end{enumerate}
+
+\section{Question 2}\label{question-2}
+
+Generating and Simulating a Lung Cancer Metastasis Markov Chain
+
+Read ``A Stochastic Markov Chain Model to Describe Lung Cancer Growth
+and Metastasis'' by Paul K. Newton et al.~(2012). Based on the model
+presented in the
+\href{https://pmc.ncbi.nlm.nih.gov/articles/PMC3338733/}{paper}:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Identify the key anatomical sites relevant for lung cancer metastasis
+  and represent them as states in a discrete-time Markov chain.
+\item
+  Using the descriptions and data from the paper, construct a transition
+  probability matrix that represents the likelihood of metastasis from
+  one site to another in one time step.
+\item
+  Write an R function to simulate the evolution of a single patient's
+  metastasis over \(n\) time steps, starting from the primary lung
+  tumor.
+\item
+  Use your function to simulate multiple patients (e.g., 1000) over a
+  fixed number of steps (e.g., 20) and summarize the proportion of
+  patients in each site at the final step.
+\item
+  Discuss how your simulation results relate to the biological
+  progression described in the paper.
+\end{enumerate}
+
+\bookmarksetup{startatroot}
+
+\chapter{Continuous Parameter Markov
+Chains}\label{continuous-parameter-markov-chains}
+
+Suppose that we have a continuous-time stochastic process
+
+\[
+\{N(t); t \geq 0\}
+\]
+
+taking values in the set of nonnegative integers.
+
+The process is called a \textbf{continuous-parameter Markov chain} if,
+for all \(0 \leq u < v\), \(w > 0\), and nonnegative integers \(i,j,k\),
+
+\[
+\begin{aligned}
+&P[N(v+w)=k \mid N(v)=j,N(u)=i]\\
+&\qquad = P[N(v+w)=k \mid N(v)=j].
+\end{aligned}
+\]
+
+This is known as the \textbf{Markov property}.
+
+\section{The Markov Property}\label{the-markov-property}
+
+In other words, a continuous-time Markov chain is a stochastic process
+in which the conditional distribution of the future, given the present
+and the past, depends only on the present state.
+
+\[
+\boxed{
+\text{Future} \perp\!\!\!\perp \text{Past}
+\mid \text{Present}
+}
+\]
+
+The future evolution of the process does not depend on how it arrived at
+its current state.
+
+\subsection{Homogeneous Markov Chains}\label{homogeneous-markov-chains}
+
+If
+
+\[
+P[N(v+w)=k \mid N(v)=j]
+\]
+
+is independent of the current time \(v\), the continuous-time Markov
+chain is said to have \textbf{stationary} or \textbf{homogeneous
+transition probabilities}.
+
+Otherwise, it is called a nonhomogeneous continuous-time Markov chain.
+
+\section{Discrete-Time versus Continuous-Time Markov
+Chains}\label{discrete-time-versus-continuous-time-markov-chains}
+
+\subsection{Discrete-Time Markov Chain
+(DTMC)}\label{discrete-time-markov-chain-dtmc}
+
+\begin{itemize}
+\tightlist
+\item
+  The process is observed at discrete time points.
+\item
+  Transitions occur at time points such as \(1,2,3,\ldots\).
+\item
+  The transition probabilities are described by a transition probability
+  matrix.
+\end{itemize}
+
+\subsection{Continuous-Time Markov Chain
+(CTMC)}\label{continuous-time-markov-chain-ctmc}
+
+\begin{itemize}
+\tightlist
+\item
+  The process evolves continuously over time.
+\item
+  Transitions can occur at any time \(t \geq 0\).
+\item
+  The time spent in a state is a random variable.
+\item
+  Transition probabilities are described as functions of elapsed time.
+\end{itemize}
+
+\section{Visualising the Difference}\label{visualising-the-difference}
+
+\subsection{Discrete-Time Markov
+Chain}\label{discrete-time-markov-chain}
+
+The process changes state at discrete time points.
+
+\[
+0 \longrightarrow 1 \longrightarrow 2
+\longrightarrow 3 \longrightarrow \cdots
+\]
+
+\subsection{Continuous-Time Markov
+Chain}\label{continuous-time-markov-chain}
+
+The process can change state at any instant. The time intervals between
+successive transitions are random.
+
+In-class visual demo: Unlike a discrete-time Markov chain, transitions
+in a continuous-time Markov chain do not necessarily occur at equally
+spaced time intervals. The process can also remain in a state for a
+random duration before changing to another state.
+
+\section{Transition Probabilities}\label{transition-probabilities}
+
+\subsection{Recap: Discrete-Time Markov
+Chains}\label{recap-discrete-time-markov-chains}
+
+For a discrete-time Markov chain, the \(n\)-step transition probability
+is
+
+\[
+p_{ij}^{(n)}
+=
+P[X_{n}=j \mid X_0=i].
+\]
+
+It represents the probability of moving from state \(i\) to state \(j\)
+in \(n\) steps.
+
+\subsection{Transition Probabilities of Continuous-Time Markov
+Chains}\label{transition-probabilities-of-continuous-time-markov-chains}
+
+For a continuous-time Markov chain, define
+
+\[
+p_{ij}(s,t)
+=
+P[N(t)=j \mid N(s)=i],
+\qquad 0 \leq s < t.
+\]
+
+This represents the probability that the process, starting in state
+\(i\) at time \(s\), will be in state \(j\) at time \(t\).
+
+\section{Homogeneous Transition
+Probabilities}\label{homogeneous-transition-probabilities}
+
+If the transition probabilities depend only on the length of the time
+interval \(t-s\), they are called \textbf{homogeneous transition
+probabilities}.
+
+In this case,
+
+\[
+p_{ij}(s,t)=p_{ij}(t-s).
+\]
+
+For convenience, we write
+
+\[
+p_{ij}(t)
+=
+P[N(s+t)=j \mid N(s)=i].
+\]
+
+Here, \(p_{ij}(t)\) represents the probability that the process,
+currently in state \(i\), will be in state \(j\) after an elapsed time
+of \(t\).
+
+Unless otherwise stated, we assume that the transition probabilities are
+homogeneous.
+
+\section{Poisson Process}\label{poisson-process}
+
+Let \(N(t)\) denote the total number of events that have occurred up to
+time \(t\).
+
+The stochastic process
+
+\[
+\{N(t);t\geq 0\}
+\]
+
+is called a \textbf{Poisson process with rate \(\lambda\)} if it
+satisfies the following conditions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \textbf{Initial condition:}
+
+  \[
+  N(0)=0.
+  \]
+\item
+  \textbf{Independent increments:}
+
+  The numbers of events occurring in disjoint time intervals are
+  independent.
+\item
+  \textbf{Small-interval probabilities:}
+
+  For any \(t \geq 0\), as \(h \rightarrow 0^+\),
+
+  \[
+  P[N(t+h)-N(t)=k]
+  =
+  \begin{cases}
+  \lambda h+o(h), & k=1,\\
+  o(h), & k\geq 2,\\
+  1-\lambda h+o(h), & k=0.
+  \end{cases}
+  \]
+\end{enumerate}
+
+Here, \(\lambda > 0\) is the average event rate per unit time.
+
+\section{Understanding the Small-Interval
+Probabilities}\label{understanding-the-small-interval-probabilities}
+
+For a sufficiently small time interval of length \(h\):
+
+\begin{itemize}
+\tightlist
+\item
+  The probability of exactly one event is approximately \(\lambda h\).
+\item
+  The probability of two or more events is negligible compared with
+  \(h\).
+\item
+  The probability of no event is approximately \(1-\lambda h\).
+\end{itemize}
+
+The notation \(o(h)\) represents a function whose magnitude approaches
+zero faster than \(h\).
+
+Mathematically,
+
+\[
+\lim_{h\rightarrow 0^+}\frac{o(h)}{h}=0.
+\]
+
+The third condition also implies that the process has stationary
+increments.
+
+\section{Theorem: A Poisson Process is a Markov
+Process}\label{theorem-a-poisson-process-is-a-markov-process}
+
+Suppose that
+
+\[
+\{N(t);t\geq 0\}
+\]
+
+is a Poisson process with rate \(\lambda\).
+
+Then, \(\{N(t);t\geq 0\}\) is a Markov process.
+
+\subsection{Explanation}\label{explanation}
+
+The number of events occurring in the future depends only on the number
+of events that have occurred up to the present time, and not on the
+earlier history of the process.
+
+This follows from the independent increments property of the Poisson
+process.
+
+\section{Theorem: Distribution of the Number of
+Events}\label{theorem-distribution-of-the-number-of-events}
+
+Suppose that
+
+\[
+\{N(t);t\geq 0\}
+\]
+
+is a Poisson process with rate \(\lambda\).
+
+Then, the number of events occurring in any interval of length \(t\)
+follows a Poisson distribution with parameter \(\lambda t\).
+
+That is, for all \(s,t\geq 0\) and \(n=0,1,2,\ldots\),
+
+\[
+\boxed{
+P[N(s+t)-N(s)=n]
+=
+\frac{e^{-\lambda t}(\lambda t)^n}{n!}
+}
+\]
+
+Therefore,
+
+\[
+N(s+t)-N(s)\sim \operatorname{Poisson}(\lambda t).
+\]
+
+\section{Transition Probabilities of a Poisson
+Process}\label{transition-probabilities-of-a-poisson-process}
+
+For a Poisson process with rate \(\lambda\), suppose the process is
+currently in state \(i\).
+
+The probability that the process will be in state \(j\) after time \(t\)
+is
+
+\[
+p_{ij}(t)
+=
+P[N(s+t)=j\mid N(s)=i].
+\]
+
+Using the independent increments property,
+
+\[
+\begin{aligned}
+p_{ij}(t)
+&=P[N(s+t)-N(s)=j-i]\\
+&=\frac{e^{-\lambda t}(\lambda t)^{j-i}}{(j-i)!},
+\qquad j\geq i.
+\end{aligned}
+\]
+
+Hence,
+
+\[
+\boxed{
+p_{ij}(t)=
+\begin{cases}
+\displaystyle
+\frac{e^{-\lambda t}(\lambda t)^{j-i}}{(j-i)!},
+& j\geq i,\\[10pt]
+0, & j<i.
+\end{cases}
+}
+\]
+
+\section{Example: Poisson Process}\label{example-poisson-process}
+
+Suppose that customers arrive at a service centre according to a Poisson
+process with an average arrival rate of 3 customers per hour.
+
+Let \(N(t)\) denote the number of customer arrivals in \(t\) hours.
+
+Find the probability that exactly 2 customers arrive during a one-hour
+period.
+
+\subsection{Solution}\label{solution}
+
+Given:
+
+\[
+\lambda=3,\qquad t=1,\qquad n=2.
+\]
+
+Using the Poisson probability formula,
+
+\[
+\begin{aligned}
+P[N(1)=2]
+&=\frac{e^{-3}(3)^2}{2!}\\
+&\approx 0.2240.
+\end{aligned}
+\]
+
+Therefore, the probability that exactly two customers arrive during one
+hour is approximately \(0.2240\).
+
+\section{Summary}\label{summary}
+
+In this lecture, we discussed:
+
+\begin{itemize}
+\tightlist
+\item
+  The Markov property in continuous-time stochastic processes.
+\item
+  The distinction between discrete-time and continuous-time Markov
+  chains.
+\item
+  Homogeneous and nonhomogeneous transition probabilities.
+\item
+  The definition and properties of a Poisson process.
+\item
+  The relationship between Poisson processes and Markov processes.
+\item
+  Transition probabilities of a Poisson process.
+\end{itemize}
+
+\section{Inter arrival Times of a Poisson
+Process}\label{inter-arrival-times-of-a-poisson-process}
+
+Consider a Poisson process with rate \(\lambda\), where \(\lambda > 0\).
+
+Let \(T_1\) denote the time elapsed until the first arrival. For
+\(n > 1\), let \(T_n\) denote the time elapsed between the \((n-1)\)th
+arrival and the \(n\)th arrival.
+
+The sequence
+
+\[
+T_1,T_2,T_3,\ldots
+\]
+
+is called the \textbf{sequence of interarrival times} of the Poisson
+process.
+
+For example:
+
+\begin{itemize}
+\tightlist
+\item
+  \(T_1\) is the time until the first arrival.
+\item
+  \(T_2\) is the time between the first and second arrivals.
+\item
+  \(T_3\) is the time between the second and third arrivals.
+\end{itemize}
+
+We now determine the probability distribution of these interarrival
+times.
+
+\section{Distribution of Interarrival
+Times}\label{distribution-of-interarrival-times}
+
+\textbf{Proposition}
+
+Let \(\{N(t),t\geq 0\}\) be a Poisson process with rate \(\lambda\).
+Then the interarrival times
+
+\[
+T_1,T_2,T_3,\ldots
+\]
+
+are independent and identically distributed random variables, each
+following an exponential distribution with rate parameter \(\lambda\).
+
+That is,
+
+\[
+T_n\sim \operatorname{Exponential}(\lambda),
+\qquad n=1,2,\ldots
+\]
+
+The probability density function of each interarrival time is
+
+\[
+f_T(t)=
+\begin{cases}
+\lambda e^{-\lambda t}, & t\geq 0,\\
+0, & \text{otherwise}.
+\end{cases}
+\]
+
+The corresponding cumulative distribution function is
+
+\[
+F_T(t)=P(T_n\leq t)=1-e^{-\lambda t},
+\qquad t\geq 0.
+\]
+
+Therefore,
+
+\[
+P(T_n>t)=e^{-\lambda t},
+\qquad t\geq 0.
+\]
+
+The mean and variance of an interarrival time are
+
+\[
+E(T_n)=\frac{1}{\lambda}
+\]
+
+and
+
+\[
+\operatorname{Var}(T_n)=\frac{1}{\lambda^2}.
+\]
+
+\textbf{Interpretation}
+
+The interarrival times are random, but their probability distributions
+are identical. The time between successive arrivals follows an
+exponential distribution, and successive interarrival times are
+independent.
+
+\section{The Memoryless Property of the Exponential
+Distribution}\label{the-memoryless-property-of-the-exponential-distribution}
+
+One of the most important properties of the exponential distribution is
+its \textbf{memoryless property}.
+
+If \(X\) follows an exponential distribution with rate parameter
+\(\lambda>0\), then
+
+\[
+P(X>a+x\mid X>a)=P(X>x),
+\]
+
+for all \(a,x\geq 0\).
+
+This means that the probability of waiting at least another \(x\) units
+of time, given that no event has occurred during the first \(a\) units
+of time, is the same as the probability of waiting at least \(x\) units
+of time from the beginning.
+
+In other words, the exponential distribution has no memory of how much
+time has already elapsed.
+
+\textbf{Proof:} In-class exercise.
+
+\vspace{4cm}
+
+\subsection{Example: Customer Arrivals at a Railway Reservation
+Counter}\label{example-customer-arrivals-at-a-railway-reservation-counter}
+
+The number of customers arriving at a railway reservation counter
+follows a Poisson process with rate
+
+\[
+\lambda=10\text{ customers per hour}.
+\]
+
+Answer the following questions.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Find the probability that exactly two customers arrive between 11:00
+  a.m. and 11:20 a.m.
+\item
+  Find the probability that exactly three customers arrive between 11:00
+  a.m. and 11:20 a.m. and exactly seven customers arrive between 11:20
+  a.m. and 12:00 noon.
+\end{enumerate}
+
+\textbf{Hint:} Use the stationary and independent increments properties
+of a Poisson process.
+
+\subsection{Example: Interarrival Times and the Memoryless
+Property}\label{example-interarrival-times-and-the-memoryless-property}
+
+Let \(\{N(t),t\geq 0\}\) be a Poisson process with rate
+
+\[
+\lambda=2.
+\]
+
+Let \(T_1,T_2,\ldots\) denote the corresponding interarrival times.
+
+Answer the following questions.
+
+\textbf{(i)} Find the probability that the first arrival occurs after
+time \(t=0.5\).
+
+\textbf{(ii)} Given that no arrivals have occurred before time \(t=1\),
+find
+
+\[
+P(T_1>3\mid T_1>1).
+\]
+
+\textbf{(iii)} Given that the third arrival occurs at time \(t=2\), find
+the probability that the fourth arrival occurs after time \(t=4\).
+
+\textbf{(iv)} Suppose that we start observing the process at time
+\(t=10\). Let \(T_1\) denote the time elapsed from the start of
+observation until the first subsequent arrival.
+
+Find the mean and variance of \(T_1\).
+
+\textbf{Hint:} Recall the independent increments and memoryless
+properties of a Poisson process.
+
+\section{Arrival Times (Waiting
+Times)}\label{arrival-times-waiting-times}
+
+\textbf{Waiting Time Until the \(n\)th Arrival}
+
+Let \(\{N(t),t\geq 0\}\) be a Poisson process with rate \(\lambda\).
+
+The interarrival times \(T_1,T_2,\ldots\) are independent and
+identically distributed random variables such that
+
+\[
+T_n\sim \operatorname{Exponential}(\lambda).
+\]
+
+Another quantity of interest is the \textbf{arrival time of the \(n\)th
+event}, also called the \textbf{waiting time until the \(n\)th event}.
+
+Let \(W_n\) denote the time at which the \(n\)th event occurs.
+
+The arrival times can be expressed in terms of the interarrival times as
+follows:
+
+\[
+\begin{aligned}
+W_1 &= T_1,\\
+W_2 &= T_1+T_2,\\
+W_3 &= T_1+T_2+T_3,\\
+&\ \vdots\\
+W_n &= T_1+T_2+\cdots+T_n.
+\end{aligned}
+\]
+
+Thus, the waiting time until the \(n\)th arrival is the sum of the first
+\(n\) interarrival times.
+
+\subsection{\texorpdfstring{Distribution of the Waiting Time Until the
+\(n\)th
+Arrival}{Distribution of the Waiting Time Until the nth Arrival}}\label{distribution-of-the-waiting-time-until-the-nth-arrival}
+
+Since the interarrival times are independent and identically distributed
+exponential random variables with rate parameter \(\lambda\), their sum
+follows a Gamma distribution.
+
+Therefore,
+
+\[
+W_n=T_1+T_2+\cdots+T_n
+\]
+
+has a Gamma distribution with shape parameter \(n\) and rate parameter
+\(\lambda\).
+
+That is,
+
+\[
+W_n\sim \operatorname{Gamma}(n,\lambda).
+\]
+
+The probability density function of \(W_n\) is
+
+\[
+f_{W_n}(w)=
+\begin{cases}
+\displaystyle
+\frac{\lambda^n w^{n-1}e^{-\lambda w}}{(n-1)!},
+& w\geq 0,\\[8pt]
+0, & \text{otherwise}.
+\end{cases}
+\]
+
+The mean and variance of the waiting time until the \(n\)th arrival are
+
+\[
+E(W_n)=\frac{n}{\lambda}
+\]
+
+and
+
+\[
+\operatorname{Var}(W_n)=\frac{n}{\lambda^2}.
+\]
+
+\textbf{Interpretation}
+
+As the number of arrivals increases, the expected waiting time increases
+proportionally to the number of arrivals.
+
+For example, if arrivals occur at an average rate of 10 per hour, the
+expected waiting time until the 10th arrival is one hour.
+
+\section{Example: Machine Failures in a Manufacturing
+Plant}\label{example-machine-failures-in-a-manufacturing-plant}
+
+Suppose that machine failures in a manufacturing plant occur according
+to a Poisson process with rate
+
+\[
+\lambda=4\text{ failures per day}.
+\]
+
+Answer the following questions.
+
+\textbf{(i)} What is the expected time until the 50th machine failure
+occurs?
+
+\textbf{(ii)} Using the Central Limit Theorem (CLT), approximate the
+probability that the elapsed time between the 50th and the 70th machine
+failures exceeds 6 days.
+
+\textbf{Hint:} Let \(T_n\) denote the interarrival time between the
+\((n-1)\)th and \(n\)th failures. Recall that the interarrival times are
+independent and identically distributed exponential random variables.
+
+\textbf{Solution}
+
+\textbf{(i)} The waiting time until the 50th failure is
+
+\[
+W_{50}=T_1+T_2+\cdots+T_{50}.
+\]
+
+Since each interarrival time has an exponential distribution with rate
+\(\lambda=4\),
+
+\[
+E(T_n)=\frac{1}{4}.
+\]
+
+Therefore,
+
+\[
+E(W_{50})=\frac{50}{4}
+=\boxed{12.5\text{ days}}.
+\]
+
+\textbf{(ii)} The elapsed time between the 50th and 70th failures is
+
+\[
+W_{70}-W_{50}
+=T_{51}+T_{52}+\cdots+T_{70}.
+\]
+
+There are 20 independent and identically distributed exponential random
+variables in this sum.
+
+Let
+
+\[
+S=W_{70}-W_{50}.
+\]
+
+Using the properties of the exponential distribution,
+
+\[
+E(S)=\frac{20}{4}=5
+\]
+
+and
+
+\[
+\operatorname{Var}(S)=\frac{20}{4^2}
+=1.25.
+\]
+
+Therefore, by the Central Limit Theorem,
+
+\[
+S\approx N(5,1.25).
+\]
+
+Hence,
+
+\[
+\begin{aligned}
+P(S>6)
+&\approx P\left(
+Z>\frac{6-5}{\sqrt{1.25}}
+\right)\\
+&=P(Z>0.8944)\\
+&=1-\Phi(0.8944)\\
+&\approx \boxed{0.1855}.
+\end{aligned}
+\]
+
+Thus, the approximate probability that the elapsed time between the 50th
+and 70th failures exceeds 6 days is \textbf{0.1855}.
+
+\textbf{Verification using R}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# CLT approximation}
+\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pnorm}\NormalTok{(}\DecValTok{6}\NormalTok{, }\AttributeTok{mean =} \DecValTok{5}\NormalTok{, }\AttributeTok{sd =} \FunctionTok{sqrt}\NormalTok{(}\FloatTok{1.25}\NormalTok{))}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.1855467
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\CommentTok{\# Exact probability using the Gamma distribution}
+\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{pgamma}\NormalTok{(}\DecValTok{6}\NormalTok{, }\AttributeTok{shape =} \DecValTok{20}\NormalTok{, }\AttributeTok{rate =} \DecValTok{4}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.1802605
+\end{verbatim}
+
+\section{Acknowledgements}\label{acknowledgements}
+
+The content of these lecture notes is mainly based on the following
+references:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Ross, S. M. \emph{Introduction to Probability Models}.
+\item
+  Pishro-Nik, H. (2014). \emph{Introduction to Probability, Statistics,
+  and Random Processes}. Kappa Research LLC.
+\end{enumerate}
+
+.
+
+\bookmarksetup{startatroot}
+
+\chapter{Extensions of the Poisson
+Process}\label{extensions-of-the-poisson-process}
+
+\section{Learning objectives}\label{learning-objectives}
+
+By the end of this chapter, students should be able to:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Explain the thinning and splitting properties of a Poisson process.
+\item
+  Apply the thinning property to calculate probabilities involving
+  independently classified events.
+\item
+  Define a compound Poisson process and identify situations where it is
+  appropriate.
+\item
+  Calculate the expectation and variance of a compound Poisson random
+  variable.
+\item
+  Explain the difference between homogeneous and non-homogeneous Poisson
+  processes.
+\item
+  Define a non-homogeneous Poisson process using its intensity function.
+\item
+  Calculate probabilities and expected numbers of events over specified
+  time intervals in a non-homogeneous Poisson process.
+\end{enumerate}
+
+\section{Thinning (Splitting) of a Poisson
+Process}\label{thinning-splitting-of-a-poisson-process}
+
+In many applications, events occurring according to a Poisson process
+can be classified into different categories.
+
+For example:
+
+\begin{itemize}
+\tightlist
+\item
+  Vehicles passing a toll gate can be classified as cars or motorcycles.
+\item
+  Incoming telephone calls can be classified as local or international
+  calls.
+\item
+  Items produced by a manufacturing process can be classified as
+  defective or non-defective.
+\item
+  Customers entering a supermarket can be classified according to their
+  payment method, such as cash or card.
+\end{itemize}
+
+Suppose that events occur according to a Poisson process with rate
+\(\lambda\). Each event is independently classified into one of two
+types:
+
+\begin{itemize}
+\tightlist
+\item
+  Type I, with probability \(p\).
+\item
+  Type II, with probability \(1-p\).
+\end{itemize}
+
+The process of separating the original Poisson process into two
+processes according to these classifications is called \textbf{thinning}
+or \textbf{splitting} of a Poisson process.
+
+We are interested in studying the two resulting counting processes
+separately.
+
+Let
+
+\[
+N_1(t)=\text{number of Type I events in }[0,t]
+\]
+
+and
+
+\[
+N_2(t)=\text{number of Type II events in }[0,t].
+\]
+
+Since every event belongs to exactly one of the two categories,
+
+\[
+N(t)=N_1(t)+N_2(t).
+\]
+
+\subsection{Thinning theorem}\label{thinning-theorem}
+
+\textbf{Proposition}
+
+Consider a Poisson process \(\{N(t):t\geq 0\}\) with rate \(\lambda\).
+
+Suppose that each event is independently classified as Type I with
+probability \(p\) and Type II with probability \(1-p\).
+
+Let \(N_1(t)\) and \(N_2(t)\) denote the numbers of Type I and Type II
+events, respectively, occurring during the interval \([0,t]\).
+
+Then:
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  \(\{N_1(t):t\geq 0\}\) is a Poisson process with rate \(\lambda p\).
+\item
+  \(\{N_2(t):t\geq 0\}\) is a Poisson process with rate
+  \(\lambda(1-p)\).
+\item
+  The two resulting Poisson processes are independent.
+\end{enumerate}
+
+Therefore, independently classifying the events of a Poisson process
+produces two independent Poisson processes with appropriately reduced
+rates.
+
+\textbf{Proof (in-class)}
+
+We first demonstrate that \(N_1(t)\) follows a Poisson distribution.
+
+Since the original number of events in \([0,t]\) follows a Poisson
+distribution,
+
+\[
+N(t)\sim \operatorname{Poisson}(\lambda t).
+\]
+
+Given that \(N(t)=n\), the number of Type I events follows a binomial
+distribution:
+
+\[
+N_1(t)\mid N(t)=n
+\sim \operatorname{Binomial}(n,p).
+\]
+
+Using the law of total probability,
+
+\[
+\begin{aligned}
+P[N_1(t)=k]
+&=\sum_{n=k}^{\infty}
+P[N_1(t)=k\mid N(t)=n]P[N(t)=n]\\
+&=\sum_{n=k}^{\infty}
+{n\choose k}p^k(1-p)^{n-k}
+\frac{e^{-\lambda t}(\lambda t)^n}{n!}.
+\end{aligned}
+\]
+
+Let \(j=n-k\). Then,
+
+\[
+\begin{aligned}
+P[N_1(t)=k]
+&=\frac{e^{-\lambda t}(\lambda tp)^k}{k!}
+\sum_{j=0}^{\infty}
+\frac{[\lambda t(1-p)]^j}{j!}\\
+&=\frac{e^{-\lambda t}(\lambda tp)^k}{k!}
+e^{\lambda t(1-p)}\\
+&=\frac{e^{-\lambda tp}(\lambda tp)^k}{k!}.
+\end{aligned}
+\]
+
+Hence,
+
+\[
+N_1(t)\sim\operatorname{Poisson}(\lambda pt).
+\]
+
+Similarly,
+
+\[
+N_2(t)\sim\operatorname{Poisson}(\lambda(1-p)t).
+\]
+
+To establish independence, consider the joint probability:
+
+\[
+\begin{aligned}
+&P[N_1(t)=i,N_2(t)=j]\\
+&=P[N(t)=i+j]
+{ i+j\choose i}p^i(1-p)^j\\
+&=\frac{e^{-\lambda t}(\lambda t)^{i+j}}{(i+j)!}
+\frac{(i+j)!}{i!j!}p^i(1-p)^j\\
+&=\frac{e^{-\lambda pt}(\lambda pt)^i}{i!}
+\frac{e^{-\lambda(1-p)t}
+[\lambda(1-p)t]^j}{j!}.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+&P[N_1(t)=i,N_2(t)=j]\\
+&=P[N_1(t)=i]P[N_2(t)=j].
+\end{aligned}
+\]
+
+Thus, the two counts are independent.
+
+The independent-increments property of the original process, together
+with the independent classification of events, ensures that both
+resulting processes have independent increments. Consequently, they are
+independent Poisson processes.
+
+This completes the proof.
+
+\subsection{Example: Electric vehicles arriving at a charging
+station}\label{example-electric-vehicles-arriving-at-a-charging-station}
+
+Vehicles arrive at a particular charging station according to a Poisson
+process at an average rate of 12 vehicles per hour. Suppose that 30\% of
+the vehicles are electric vehicles and that each vehicle is
+independently classified.
+
+Find the probability that at least 8 electric vehicles arrive during the
+next two hours.
+
+\textbf{Solution}
+
+Let \(N(t)\) denote the total number of vehicles arriving during time
+\(t\).
+
+The original arrival rate is
+
+\[
+\lambda=12\text{ vehicles per hour}.
+\]
+
+The probability that a vehicle is electric is
+
+\[
+p=0.30.
+\]
+
+By the thinning theorem, electric vehicles arrive according to a Poisson
+process with rate
+
+\[
+\lambda_1=\lambda p
+=12(0.30)=3.6.
+\]
+
+For a two-hour period, the Poisson parameter is
+
+\[
+\mu=\lambda_1t=3.6(2)=7.2.
+\]
+
+Let \(N_1(2)\) denote the number of electric vehicles arriving during
+the next two hours.
+
+Then,
+
+\[
+N_1(2)\sim\operatorname{Poisson}(7.2).
+\]
+
+We need to calculate
+
+\[
+P[N_1(2)\geq 8].
+\]
+
+Using the complement rule,
+
+\[
+\begin{aligned}
+P[N_1(2)\geq 8]
+&=1-P[N_1(2)\leq 7]\\
+&=1-\sum_{k=0}^{7}
+\frac{e^{-7.2}(7.2)^k}{k!}.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{P[N_1(2)\geq 8]\approx 0.4013}
+\]
+
+In R, the probability can be calculated using:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{ppois}\NormalTok{(}\DecValTok{7}\NormalTok{, }\AttributeTok{lambda =} \FloatTok{7.2}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.4310588
+\end{verbatim}
+
+\subsection{Example: New and existing customers at a
+bank}\label{example-new-and-existing-customers-at-a-bank}
+
+Customers arrive at a bank according to a Poisson process at a rate of
+12 customers per hour.
+
+Each customer is independently classified as either a new customer or an
+existing customer, with equal probabilities.
+
+Suppose that exactly 4 new customers arrive during a particular hour.
+
+Answer the following questions.
+
+\textbf{(i)} Find the probability that exactly 6 existing customers
+arrive during the same hour.
+
+\textbf{(ii)} Find the probability that at least 10 existing customers
+arrive during the same hour.
+
+\textbf{(iii)} Find the probability that at least 14 customers arrive in
+total, given that exactly 4 new customers have arrived.
+
+\textbf{Solution}
+
+The original arrival rate is
+
+\[
+\lambda=12.
+\]
+
+The probability of being a new customer is \(p=0.5\).
+
+Therefore, by the thinning theorem, the new and existing customer
+arrival processes are independent Poisson processes, each with rate
+
+\[
+\lambda_1=12(0.5)=6
+\]
+
+and
+
+\[
+\lambda_2=12(0.5)=6.
+\]
+
+Thus,
+
+\[
+N_1(1)\sim\operatorname{Poisson}(6)
+\]
+
+and
+
+\[
+N_2(1)\sim\operatorname{Poisson}(6).
+\]
+
+\textbf{(i) Probability of exactly 6 existing customers}
+
+We need
+
+\[
+P[N_2(1)=6].
+\]
+
+Hence,
+
+\[
+\begin{aligned}
+P[N_2(1)=6]
+&=\frac{e^{-6}6^6}{6!}\\
+&\approx 0.1606.
+\end{aligned}
+\]
+
+\textbf{(ii) Probability of at least 10 existing customers}
+
+We need
+
+\[
+P[N_2(1)\geq 10].
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+P[N_2(1)\geq 10]
+&=1-P[N_2(1)\leq 9]\\
+&=1-\sum_{k=0}^{9}
+\frac{e^{-6}6^k}{k!}\\
+&\approx 0.0839.
+\end{aligned}
+\]
+
+\textbf{(iii) Probability of at least 14 customers in total}
+
+We are given that exactly 4 new customers arrived.
+
+Therefore, at least 14 customers in total requires at least
+
+\[
+14-4=10
+\]
+
+existing customers.
+
+Since the two processes are independent,
+
+\[
+\begin{aligned}
+&P[N_1(1)+N_2(1)\geq14
+\mid N_1(1)=4]\\
+&=P[N_2(1)\geq10]\\
+&\approx 0.0839.
+\end{aligned}
+\]
+
+Notice that knowing the number of new customers does not change the
+distribution of existing customers because the two thinned processes are
+independent.
+
+\section{Extension: Splitting into more than two
+types}\label{extension-splitting-into-more-than-two-types}
+
+The thinning property can be extended to more than two categories.
+
+Suppose that each event is independently classified into one of \(r\)
+categories with probabilities
+
+\[
+p_1,p_2,\ldots,p_r,
+\]
+
+where
+
+\[
+\sum_{i=1}^{r}p_i=1.
+\]
+
+If the original process is a Poisson process with rate \(\lambda\), then
+the counting process for category \(i\) is a Poisson process with rate
+
+\[
+\boxed{\lambda_i=\lambda p_i.}
+\]
+
+Furthermore, the resulting \(r\) Poisson processes are mutually
+independent.
+
+\textbf{Example}
+
+Suppose customers arrive at a supermarket at a rate of 30 per hour.
+Customers independently choose one of three checkout methods:
+
+\begin{itemize}
+\tightlist
+\item
+  Cash: probability 0.2.
+\item
+  Card: probability 0.5.
+\item
+  Mobile payment: probability 0.3.
+\end{itemize}
+
+The corresponding arrival rates are:
+
+\[
+\begin{aligned}
+\lambda_{\text{cash}}&=30(0.2)=6,\\
+\lambda_{\text{card}}&=30(0.5)=15,\\
+\lambda_{\text{mobile}}&=30(0.3)=9.
+\end{aligned}
+\]
+
+Thus, the three customer streams are independent Poisson processes with
+rates 6, 15 and 9 customers per hour, respectively.
+
+\section{Compound Poisson Process}\label{compound-poisson-process}
+
+In an ordinary Poisson process, we count the number of events occurring
+within a specified time interval.
+
+However, in some applications, each event contributes a random amount to
+a total quantity.
+
+For example:
+
+\begin{itemize}
+\tightlist
+\item
+  Ships arrive at a port according to a Poisson process. Each ship
+  carries a random number of containers.
+\item
+  Customers enter a supermarket according to a Poisson process. Each
+  customer spends a random amount of money.
+\item
+  Insurance claims occur according to a Poisson process. Each claim has
+  a random claim amount.
+\item
+  Trucks arrive at a distribution centre according to a Poisson process.
+  Each truck carries a random quantity of goods.
+\end{itemize}
+
+In these situations, we are interested not only in the number of events
+but also in the cumulative contribution of all events.
+
+This leads to the concept of a \textbf{compound Poisson process}.
+
+\subsection{Definition}\label{definition-1}
+
+A stochastic process \(\{X(t):t\geq0\}\) is called a compound Poisson
+process if it can be represented as
+
+\[
+\boxed{
+X(t)=\sum_{i=1}^{N(t)}Y_i,\quad t\geq0
+}
+\]
+
+where:
+
+\begin{itemize}
+\tightlist
+\item
+  \(\{N(t):t\geq0\}\) is a Poisson process with rate \(\lambda\).
+\item
+  \(Y_1,Y_2,\ldots\) are independent and identically distributed random
+  variables.
+\item
+  The random variables \(Y_i\) are independent of the Poisson process
+  \(N(t)\).
+\end{itemize}
+
+The random variable \(Y_i\) represents the contribution associated with
+the \(i\)-th event.
+
+The sum is defined to be zero when \(N(t)=0\).
+
+For a fixed time \(t\), \(X(t)\) is called a compound Poisson random
+variable.
+
+\subsection{Examples of compound Poisson
+processes}\label{examples-of-compound-poisson-processes}
+
+\textbf{Example 1: Total revenue from supermarket customers}
+
+Suppose customers enter a supermarket according to a Poisson process
+with rate \(\lambda\) customers per hour.
+
+Let \(Y_i\) represent the amount of money spent by the \(i\)-th
+customer.
+
+Assume that the amounts spent by different customers are independent and
+identically distributed.
+
+Then,
+
+\[
+X(t)=\sum_{i=1}^{N(t)}Y_i
+\]
+
+represents the total revenue generated by customers during the first
+\(t\) hours.
+
+Here:
+
+\begin{itemize}
+\tightlist
+\item
+  \(N(t)\) is the number of customers.
+\item
+  \(Y_i\) is the amount spent by customer \(i\).
+\item
+  \(X(t)\) is the total revenue.
+\end{itemize}
+
+\textbf{Example 2: Containers arriving at a seaport}
+
+Suppose cargo ships arrive at a seaport according to a Poisson process.
+
+Let \(Y_i\) denote the number of containers carried by the \(i\)-th
+ship.
+
+Assume that the numbers of containers carried by different ships are
+independent and identically distributed.
+
+Then,
+
+\[
+X(t)=\sum_{i=1}^{N(t)}Y_i
+\]
+
+represents the total number of containers arriving at the seaport during
+the first \(t\) hours.
+
+\textbf{Example 3: Insurance claims}
+
+Suppose insurance claims are submitted according to a Poisson process
+with rate \(\lambda\) claims per month.
+
+Let \(Y_i\) represent the monetary value of the \(i\)-th insurance
+claim.
+
+Then,
+
+\[
+X(t)=\sum_{i=1}^{N(t)}Y_i
+\]
+
+represents the total claim amount accumulated during the first \(t\)
+months.
+
+This model is particularly useful in actuarial science and insurance
+risk modelling.
+
+\subsection{Relationship with the ordinary Poisson
+process}\label{relationship-with-the-ordinary-poisson-process}
+
+Consider the compound Poisson process
+
+\[
+X(t)=\sum_{i=1}^{N(t)}Y_i.
+\]
+
+If every event contributes exactly one unit, that is,
+
+\[
+Y_i=1,\quad i=1,2,\ldots,
+\]
+
+then
+
+\[
+\begin{aligned}
+X(t)
+&=\sum_{i=1}^{N(t)}1\\
+&=N(t).
+\end{aligned}
+\]
+
+Therefore, the ordinary Poisson process is a special case of the
+compound Poisson process.
+
+\subsection{Mean and variance of a compound Poisson
+process}\label{mean-and-variance-of-a-compound-poisson-process}
+
+Let
+
+\[
+X(t)=\sum_{i=1}^{N(t)}Y_i,
+\]
+
+where \(N(t)\) follows a Poisson distribution with parameter
+\(\lambda t\).
+
+Assume that the random variables \(Y_i\) are independent and identically
+distributed, independent of \(N(t)\), and have finite second moments.
+
+Then,
+
+\[
+\boxed{E[X(t)]=\lambda t E[Y_1]}
+\]
+
+and
+
+\[
+\boxed{Var[X(t)]=\lambda t E[Y_1^2].}
+\]
+
+\textbf{Proof}
+
+Using the law of conditional expectation,
+
+\[
+E[X(t)]
+=E[E[X(t)\mid N(t)]].
+\]
+
+Given that \(N(t)=n\),
+
+\[
+X(t)=Y_1+Y_2+\cdots+Y_n.
+\]
+
+Therefore,
+
+\[
+E[X(t)\mid N(t)=n]=nE[Y_1].
+\]
+
+Consequently,
+
+\[
+\begin{aligned}
+E[X(t)]
+&=E[N(t)E(Y_1)]\\
+&=E(Y_1)E[N(t)]\\
+&=\lambda t E(Y_1).
+\end{aligned}
+\]
+
+Hence,
+
+\[
+\boxed{E[X(t)]=\lambda t E[Y_1].}
+\]
+
+To obtain the variance, use the law of total variance:
+
+\[
+\begin{aligned}
+Var[X(t)]
+={}&E[Var(X(t)\mid N(t))]\\
+&+Var[E(X(t)\mid N(t))].
+\end{aligned}
+\]
+
+Given \(N(t)=n\), the variance is
+
+\[
+Var[X(t)\mid N(t)=n]=nVar(Y_1).
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+E[Var(X(t)\mid N(t))]
+&=Var(Y_1)E[N(t)]\\
+&=\lambda t Var(Y_1).
+\end{aligned}
+\]
+
+Also,
+
+\[
+\begin{aligned}
+Var[E(X(t)\mid N(t))]
+&=Var[N(t)E(Y_1)]\\
+&=[E(Y_1)]^2Var[N(t)]\\
+&=\lambda t[E(Y_1)]^2.
+\end{aligned}
+\]
+
+Combining these results,
+
+\[
+\begin{aligned}
+Var[X(t)]
+&=\lambda t Var(Y_1)
++\lambda t[E(Y_1)]^2\\
+&=\lambda t
+\left\{Var(Y_1)+[E(Y_1)]^2\right\}\\
+&=\lambda t E[Y_1^2].
+\end{aligned}
+\]
+
+Thus,
+
+\[
+\boxed{Var[X(t)]=\lambda t E[Y_1^2].}
+\]
+
+\subsection{Example: Containers arriving at a
+seaport}\label{example-containers-arriving-at-a-seaport}
+
+Cargo ships arrive at a seaport according to a Poisson process with an
+average rate of 3 ships per week.
+
+The number of containers carried by each ship is independent and follows
+the probability distribution below.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}cc@{}}
+\toprule\noalign{}
+Number of containers (\(Y\)) & Probability \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+10 & 0.2 \\
+20 & 0.5 \\
+30 & 0.3 \\
+\end{longtable}
+}
+
+Find the expected value and variance of the total number of containers
+arriving during a five-week period.
+
+\textbf{Solution}
+
+Let \(N(t)\) denote the number of ships arriving during \(t\) weeks.
+
+The arrival rate is
+
+\[
+\lambda=3\text{ ships per week}.
+\]
+
+The time period is
+
+\[
+t=5\text{ weeks}.
+\]
+
+Therefore,
+
+\[
+N(5)\sim\operatorname{Poisson}(15).
+\]
+
+Let \(Y\) denote the number of containers carried by a randomly selected
+ship.
+
+First, calculate the expected number of containers per ship:
+
+\[
+\begin{aligned}
+E(Y)
+&=\sum_y yP(Y=y)\\
+&=10(0.2)+20(0.5)+30(0.3)\\
+&=21.
+\end{aligned}
+\]
+
+Next, calculate the second moment:
+
+\[
+\begin{aligned}
+E(Y^2)
+&=\sum_y y^2P(Y=y)\\
+&=10^2(0.2)+20^2(0.5)+30^2(0.3)\\
+&=490.
+\end{aligned}
+\]
+
+\textbf{Expected total number of containers}
+
+Using the compound Poisson expectation formula,
+
+\[
+\begin{aligned}
+E[X(5)]
+&=\lambda t E(Y)\\
+&=3(5)(21)\\
+&=315.
+\end{aligned}
+\]
+
+Therefore, the expected number of containers arriving during five weeks
+is
+
+\[
+\boxed{E[X(5)]=315.}
+\]
+
+\textbf{Variance of the total number of containers}
+
+Using the compound Poisson variance formula,
+
+\[
+\begin{aligned}
+Var[X(5)]
+&=\lambda t E(Y^2)\\
+&=3(5)(490)\\
+&=7350.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{Var[X(5)]=7350.}
+\]
+
+Notice that the variance formula uses \(E(Y^2)\), not \(Var(Y)\).
+
+\subsection{Additional example: Insurance
+claims}\label{additional-example-insurance-claims}
+
+An insurance company receives claims according to a Poisson process at a
+rate of 4 claims per day.
+
+The amount of each claim, measured in thousands of rupees, has the
+following probability distribution.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}cc@{}}
+\toprule\noalign{}
+Claim amount (\(Y\)) & Probability \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+10 & 0.5 \\
+20 & 0.3 \\
+50 & 0.2 \\
+\end{longtable}
+}
+
+Assume that claim amounts are independent and identically distributed
+and independent of the claim arrival process.
+
+Find:
+
+\textbf{(i)} The expected total claim amount during a 10-day period.
+
+\textbf{(ii)} The variance of the total claim amount during the same
+period.
+
+\textbf{Solution}
+
+First,
+
+\[
+\begin{aligned}
+E(Y)
+&=10(0.5)+20(0.3)+50(0.2)\\
+&=21.
+\end{aligned}
+\]
+
+Next,
+
+\[
+\begin{aligned}
+E(Y^2)
+&=10^2(0.5)+20^2(0.3)+50^2(0.2)\\
+&=730.
+\end{aligned}
+\]
+
+The Poisson arrival rate is
+
+\[
+\lambda=4
+\]
+
+and the observation period is
+
+\[
+t=10.
+\]
+
+The expected total claim amount is
+
+\[
+\begin{aligned}
+E[X(10)]
+&=4(10)(21)\\
+&=840.
+\end{aligned}
+\]
+
+Since the amounts are measured in thousands of rupees,
+
+\[
+\boxed{E[X(10)]=\text{Rs. }840,000.}
+\]
+
+The variance is
+
+\[
+\begin{aligned}
+Var[X(10)]
+&=4(10)(730)\\
+&=29200.
+\end{aligned}
+\]
+
+Since the original amounts were measured in thousands of rupees, the
+variance is in squared thousands of rupees.
+
+\[
+\boxed{Var[X(10)]=29200\;(\text{thousand Rs.})^2.}
+\]
+
+\section{Non-homogeneous Poisson
+Process}\label{non-homogeneous-poisson-process}
+
+In a homogeneous Poisson process, the average rate of occurrence of
+events remains constant over time.
+
+However, in many real-world situations, the rate at which events occur
+changes over time.
+
+For example:
+
+\begin{itemize}
+\tightlist
+\item
+  Students arrive at a university cafeteria at a higher rate during
+  lunchtime than in the afternoon.
+\item
+  Passengers arrive at an airport at different rates depending on flight
+  departure schedules.
+\item
+  Emergency calls received by a hospital may increase during certain
+  periods of the day.
+\item
+  Customers arrive at a supermarket at a higher rate during evenings and
+  weekends.
+\item
+  Electricity demand changes throughout the day.
+\end{itemize}
+
+In such situations, assuming a constant arrival rate may not be
+appropriate.
+
+A \textbf{non-homogeneous Poisson process (NHPP)} allows the event
+arrival rate to vary over time.
+
+The main difference between the two processes is:
+
+\begin{itemize}
+\tightlist
+\item
+  \textbf{Homogeneous Poisson process:} The arrival rate is constant,
+  \(\lambda\).
+\item
+  \textbf{Non-homogeneous Poisson process:} The arrival rate is a
+  function of time, \(\lambda(t)\).
+\end{itemize}
+
+The function \(\lambda(t)\) is called the \textbf{intensity function} or
+\textbf{instantaneous rate function}.
+
+Unlike the homogeneous Poisson process, a non-homogeneous Poisson
+process does not generally have stationary increments.
+
+\subsection{Stationary increments}\label{stationary-increments}
+
+A counting process has stationary increments if the probability
+distribution of the number of events occurring in an interval depends
+only on the length of the interval and not on its starting point.
+
+For example, consider the intervals
+
+\[
+[1,2]\quad\text{and}\quad[5,6].
+\]
+
+Both intervals have length one.
+
+In a homogeneous Poisson process,
+
+\[
+N(2)-N(1)
+\]
+
+and
+
+\[
+N(6)-N(5)
+\]
+
+have the same probability distribution because the arrival rate is
+constant.
+
+More generally,
+
+\[
+N(t+s)-N(t)\sim\operatorname{Poisson}(\lambda s).
+\]
+
+Therefore, the distribution of the number of arrivals depends only on
+\(s\), the length of the interval.
+
+This property is called stationary increments.
+
+In a non-homogeneous Poisson process, the intensity function varies with
+time. Consequently, two intervals of equal length may have different
+expected numbers of arrivals.
+
+For example, the expected number of students arriving between 11:00 a.m.
+and 12:00 noon may be greater than the expected number arriving between
+3:00 p.m. and 4:00 p.m.
+
+Thus, a non-homogeneous Poisson process does not generally have
+stationary increments.
+
+However, it retains the independent-increments property.
+
+\subsection{Definition of a non-homogeneous Poisson
+process}\label{definition-of-a-non-homogeneous-poisson-process}
+
+A counting process \(\{N(t):t\geq0\}\) is called a non-homogeneous
+Poisson process with intensity function \(\lambda(t)\), where
+\(\lambda(t)\) is non-negative and locally integrable, if the following
+conditions hold.
+
+\textbf{Condition 1: Initial condition}
+
+\[
+N(0)=0.
+\]
+
+\textbf{Condition 2: Independent increments}
+
+The numbers of events occurring during disjoint time intervals are
+independent.
+
+\textbf{Condition 3: Behaviour over a small time interval}
+
+For a small time interval of length \(h\),
+
+\[
+P[N(t+h)-N(t)=1]
+=\lambda(t)h+o(h),
+\]
+
+\[
+P[N(t+h)-N(t)=0]
+=1-\lambda(t)h+o(h),
+\]
+
+and
+
+\[
+P[N(t+h)-N(t)\geq2]=o(h),
+\]
+
+where \(o(h)\) denotes a quantity that approaches zero faster than \(h\)
+as \(h\rightarrow0\).
+
+The intensity function \(\lambda(t)\) represents the instantaneous rate
+of event occurrence at time \(t\).
+
+In particular,
+
+\[
+\lambda(t)
+=
+\lim_{h\rightarrow0}
+\frac{P[N(t+h)-N(t)=1]}{h}.
+\]
+
+\subsection{The cumulative intensity
+function}\label{the-cumulative-intensity-function}
+
+For a non-homogeneous Poisson process, define the cumulative intensity
+function as
+
+\[
+\boxed{
+m(t)=\int_0^t\lambda(u)\,du.
+}
+\]
+
+The cumulative intensity function represents the expected number of
+events occurring during the interval \([0,t]\).
+
+Therefore,
+
+\[
+\boxed{E[N(t)]=m(t).}
+\]
+
+Unlike a homogeneous Poisson process, where the expected number of
+events is \(\lambda t\), the expected number of events in a
+non-homogeneous Poisson process is obtained by integrating the intensity
+function.
+
+\subsection{Distribution of the number of
+events}\label{distribution-of-the-number-of-events}
+
+\textbf{Theorem}
+
+Let \(\{N(t):t\geq0\}\) be a non-homogeneous Poisson process with
+intensity function \(\lambda(t)\).
+
+Then, for \(s\geq0\) and \(t\geq0\),
+
+\[
+\boxed{
+P[N(t+s)-N(t)=n]
+=
+\frac{e^{-[m(t+s)-m(t)]}
+[m(t+s)-m(t)]^n}{n!}
+}
+\]
+
+for \(n=0,1,2,\ldots\), where
+
+\[
+m(t)=\int_0^t\lambda(u)\,du.
+\]
+
+Equivalently,
+
+\[
+N(t+s)-N(t)
+\sim
+\operatorname{Poisson}
+\left(
+\int_t^{t+s}\lambda(u)\,du
+\right).
+\]
+
+Thus, the number of events occurring during an interval follows a
+Poisson distribution, but its parameter is determined by the integral of
+the intensity function over that interval.
+
+\textbf{Proof (in-class)}
+
+The result follows from the independent-increments property and the
+infinitesimal definition of a non-homogeneous Poisson process.
+
+Students are encouraged to derive the probability distribution using the
+cumulative intensity function.
+
+\subsection{Mean and variance of a non-homogeneous Poisson
+process}\label{mean-and-variance-of-a-non-homogeneous-poisson-process}
+
+Let
+
+\[
+N(t+s)-N(t)\sim\operatorname{Poisson}
+\left(
+\int_t^{t+s}\lambda(u)\,du
+\right).
+\]
+
+Since the mean and variance of a Poisson random variable are equal to
+its parameter,
+
+\[
+\boxed{
+E[N(t+s)-N(t)]
+=
+\int_t^{t+s}\lambda(u)\,du
+}
+\]
+
+and
+
+\[
+\boxed{
+Var[N(t+s)-N(t)]
+=
+\int_t^{t+s}\lambda(u)\,du.
+}
+\]
+
+Therefore, the expected number of events and the variance of the number
+of events over an interval are both equal to the integrated intensity
+over that interval.
+
+\subsection{Notation}\label{notation}
+
+For a homogeneous Poisson process,
+
+\[
+P_n(t)=P[N(t)=n].
+\]
+
+For a non-homogeneous Poisson process, it is useful to write
+
+\[
+P_{n,t}(s)=P[N(t+s)-N(t)=n].
+\]
+
+Here:
+
+\begin{itemize}
+\tightlist
+\item
+  \(n\) represents the number of events.
+\item
+  \(t\) represents the starting time of the interval.
+\item
+  \(s\) represents the length of the interval.
+\end{itemize}
+
+Therefore,
+
+\[
+P_{n,t}(s)
+=
+\frac{
+e^{-\int_t^{t+s}\lambda(u)\,du}
+\left[\int_t^{t+s}\lambda(u)\,du\right]^n
+}{n!}.
+\]
+
+The distribution depends on both the starting time and the length of the
+interval.
+
+\section{Applications of Non-homogeneous Poisson
+Processes}\label{applications-of-non-homogeneous-poisson-processes}
+
+\subsection{Buses arriving at a bus
+terminal}\label{buses-arriving-at-a-bus-terminal}
+
+Buses arrive at a particular bus terminal according to a non-homogeneous
+Poisson process.
+
+Let \(t\) denote the number of hours after 6:00 a.m.
+
+Suppose the average arrival rate is described as follows:
+
+\begin{itemize}
+\tightlist
+\item
+  From 6:00 a.m. to 9:00 a.m., the arrival rate increases linearly from
+  3 buses per hour to 9 buses per hour.
+\item
+  From 9:00 a.m. to 12:00 noon, the arrival rate remains constant at 9
+  buses per hour.
+\item
+  From 12:00 noon to 6:00 p.m., the arrival rate decreases linearly from
+  9 buses per hour to 3 buses per hour.
+\end{itemize}
+
+Assume that the numbers of buses arriving during disjoint time intervals
+are independent.
+
+Find:
+
+\textbf{(i)} The intensity function \(\lambda(t)\).
+
+\textbf{(ii)} The expected number of buses arriving between 7:00 a.m.
+and 8:00 a.m.
+
+\textbf{(iii)} The probability that no buses arrive between 7:00 a.m.
+and 8:00 a.m.
+
+\textbf{Solution}
+
+\textbf{(i) Intensity function}
+
+From 6:00 a.m. to 9:00 a.m., the rate increases linearly from 3 to 9
+over three hours.
+
+The slope is
+
+\[
+\frac{9-3}{3}=2.
+\]
+
+Therefore,
+
+\[
+\lambda(t)=3+2t,\quad 0\leq t<3.
+\]
+
+From 9:00 a.m. to 12:00 noon,
+
+\[
+\lambda(t)=9,\quad 3\leq t<6.
+\]
+
+From 12:00 noon to 6:00 p.m., the rate decreases linearly from 9 to 3
+over six hours.
+
+The slope is
+
+\[
+\frac{3-9}{6}=-1.
+\]
+
+Therefore,
+
+\[
+\lambda(t)=9-(t-6)=15-t,
+\quad 6\leq t\leq12.
+\]
+
+Combining these expressions,
+
+\[
+\boxed{
+\lambda(t)=
+\begin{cases}
+3+2t, & 0\leq t<3,\\
+9, & 3\leq t<6,\\
+15-t, & 6\leq t\leq12.
+\end{cases}
+}
+\]
+
+\textbf{(ii) Expected number of buses between 7:00 a.m. and 8:00 a.m.}
+
+Since \(t\) is measured from 6:00 a.m.,
+
+\[
+7{:}00\text{ a.m.}\longrightarrow t=1
+\]
+
+and
+
+\[
+8{:}00\text{ a.m.}\longrightarrow t=2.
+\]
+
+The expected number of arrivals is
+
+\[
+E[N(2)-N(1)]
+=
+\int_1^2(3+2u)\,du.
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+E[N(2)-N(1)]
+&=\left[3u+u^2\right]_1^2\\
+&=(6+4)-(3+1)\\
+&=6.
+\end{aligned}
+\]
+
+Hence,
+
+\[
+\boxed{E[N(2)-N(1)]=6.}
+\]
+
+\textbf{(iii) Probability that no buses arrive between 7:00 a.m. and
+8:00 a.m.}
+
+The number of arrivals follows a Poisson distribution with parameter 6.
+
+Therefore,
+
+\[
+N(2)-N(1)\sim\operatorname{Poisson}(6).
+\]
+
+The required probability is
+
+\[
+\begin{aligned}
+P[N(2)-N(1)=0]
+&=\frac{e^{-6}6^0}{0!}\\
+&=e^{-6}.
+\end{aligned}
+\]
+
+Hence,
+
+\[
+\boxed{P[N(2)-N(1)=0]\approx0.00248.}
+\]
+
+In R:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{exp}\NormalTok{(}\SpecialCharTok{{-}}\DecValTok{6}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.002478752
+\end{verbatim}
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\FunctionTok{dpois}\NormalTok{(}\DecValTok{0}\NormalTok{, }\AttributeTok{lambda =} \DecValTok{6}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.002478752
+\end{verbatim}
+
+\subsection{Students arriving at a university
+cafeteria}\label{students-arriving-at-a-university-cafeteria}
+
+Students arrive at a university cafeteria according to a non-homogeneous
+Poisson process.
+
+Let \(t\) represent the number of hours after 10:00 a.m.
+
+Suppose the arrival rate is
+
+\[
+\lambda(t)=
+\begin{cases}
+20+10t, & 0\leq t<2,\\
+40, & 2\leq t\leq4.
+\end{cases}
+\]
+
+The rate is measured in students per hour.
+
+Find:
+
+\textbf{(i)} The expected number of students arriving between 10:30 a.m.
+and 11:30 a.m.
+
+\textbf{(ii)} The probability that exactly 30 students arrive during
+this period.
+
+\textbf{(iii)} The variance of the number of students arriving during
+this period.
+
+\textbf{Solution}
+
+The time interval is
+
+\[
+10{:}30\text{ a.m.}\longrightarrow t=0.5
+\]
+
+and
+
+\[
+11{:}30\text{ a.m.}\longrightarrow t=1.5.
+\]
+
+Both times lie within the first part of the intensity function.
+
+\textbf{(i) Expected number of students}
+
+\[
+\begin{aligned}
+E[N(1.5)-N(0.5)]
+&=\int_{0.5}^{1.5}(20+10u)\,du\\
+&=\left[20u+5u^2\right]_{0.5}^{1.5}\\
+&=30.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{E[N(1.5)-N(0.5)]=30.}
+\]
+
+\textbf{(ii) Probability of exactly 30 students}
+
+The number of students follows a Poisson distribution with parameter 30.
+
+Thus,
+
+\[
+N(1.5)-N(0.5)\sim\operatorname{Poisson}(30).
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+&P[N(1.5)-N(0.5)=30]\\
+&=\frac{e^{-30}30^{30}}{30!}\\
+&\approx0.0726.
+\end{aligned}
+\]
+
+\textbf{(iii) Variance}
+
+The variance of a Poisson random variable equals its parameter.
+
+Therefore,
+
+\[
+\boxed{Var[N(1.5)-N(0.5)]=30.}
+\]
+
+\subsection{Emergency calls received by a
+hospital}\label{emergency-calls-received-by-a-hospital}
+
+The number of emergency calls received by a hospital varies throughout
+the day.
+
+Suppose that the calls follow a non-homogeneous Poisson process with the
+following intensity function, where \(t\) is measured in hours after
+6:00 a.m.:
+
+\[
+\lambda(t)=
+\begin{cases}
+4+2t, & 0\leq t<3,\\
+10, & 3\leq t<6,\\
+16-t, & 6\leq t\leq12.
+\end{cases}
+\]
+
+The intensity is measured in calls per hour.
+
+Find:
+
+\textbf{(i)} The expected number of emergency calls between 7:00 a.m.
+and 8:00 a.m.
+
+\textbf{(ii)} The probability that no emergency calls are received
+during this period.
+
+\textbf{(iii)} The probability that at least 5 emergency calls are
+received between 9:00 a.m. and 10:00 a.m.
+
+\textbf{Solution}
+
+\textbf{(i) Expected number of calls between 7:00 a.m. and 8:00 a.m.}
+
+The corresponding time interval is \([1,2]\).
+
+\[
+\begin{aligned}
+E[N(2)-N(1)]
+&=\int_1^2(4+2u)\,du\\
+&=\left[4u+u^2\right]_1^2\\
+&=7.
+\end{aligned}
+\]
+
+Therefore,
+
+\[
+\boxed{E[N(2)-N(1)]=7.}
+\]
+
+\textbf{(ii) Probability of no emergency calls}
+
+Since the number of calls follows a Poisson distribution with parameter
+7,
+
+\[
+\begin{aligned}
+P[N(2)-N(1)=0]
+&=e^{-7}\\
+&\approx0.000912.
+\end{aligned}
+\]
+
+\textbf{(iii) Probability of at least 5 calls between 9:00 a.m. and
+10:00 a.m.}
+
+The corresponding time interval is \([3,4]\).
+
+During this period, the intensity is constant at 10 calls per hour.
+
+Thus,
+
+\[
+N(4)-N(3)\sim\operatorname{Poisson}(10).
+\]
+
+Therefore,
+
+\[
+\begin{aligned}
+P[N(4)-N(3)\geq5]
+&=1-P[N(4)-N(3)\leq4]\\
+&=1-\sum_{k=0}^{4}
+\frac{e^{-10}10^k}{k!}\\
+&\approx0.9707.
+\end{aligned}
+\]
+
+In R:
+
+\begin{Shaded}
+\begin{Highlighting}[]
+\DecValTok{1} \SpecialCharTok{{-}} \FunctionTok{ppois}\NormalTok{(}\DecValTok{4}\NormalTok{, }\AttributeTok{lambda =} \DecValTok{10}\NormalTok{)}
+\end{Highlighting}
+\end{Shaded}
+
+\begin{verbatim}
+[1] 0.9707473
+\end{verbatim}
+
+\section{Summary}\label{summary-1}
+
+The three extensions of the ordinary Poisson process discussed in this
+chapter are useful for modelling different types of event data.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Process
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Main idea
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Important result
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Thinning & Classifying events independently into different categories &
+The resulting processes are independent Poisson processes \\
+Compound Poisson & Each event contributes a random amount &
+\(E[X(t)]=\lambda tE(Y)\) \\
+Non-homogeneous Poisson & The event arrival rate changes over time & The
+Poisson parameter is \(\int_a^b\lambda(u)\,du\) \\
+\end{longtable}
+}
+
+The following table summarises the key mathematical expressions.
+
+\textbf{Thinning}
+
+If the original process has rate \(\lambda\), then
+
+\[
+\lambda_1=\lambda p,\qquad
+\lambda_2=\lambda(1-p).
+\]
+
+\textbf{Compound Poisson process}
+
+\[
+X(t)=\sum_{i=1}^{N(t)}Y_i
+\]
+
+\[
+E[X(t)]=\lambda tE(Y)
+\]
+
+\[
+Var[X(t)]=\lambda tE(Y^2).
+\]
+
+\textbf{Non-homogeneous Poisson process}
+
+\[
+m(t)=\int_0^t\lambda(u)\,du
+\]
+
+\[
+N(b)-N(a)\sim
+\operatorname{Poisson}
+\left(\int_a^b\lambda(u)\,du\right).
+\]
+
+\section{Exercises}\label{exercises}
+
+\subsection{Thinning of a Poisson
+process}\label{thinning-of-a-poisson-process}
+
+Vehicles arrive at a highway toll gate according to a Poisson process at
+an average rate of 20 vehicles per minute. Suppose that 15\% of the
+vehicles are motorcycles and that each vehicle is independently
+classified.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Find the arrival rates of motorcycles and other vehicles.
+\item
+  Find the probability that exactly 4 motorcycles arrive during the next
+  minute.
+\item
+  Find the probability that at least 10 motorcycles arrive during the
+  next two minutes.
+\item
+  Find the expected number of other vehicles arriving during the next
+  five minutes.
+\end{enumerate}
+
+\subsection{Independent customer
+streams}\label{independent-customer-streams}
+
+Customers arrive at a supermarket at a rate of 15 per hour. Each
+customer independently chooses cash payment with probability 0.4 and
+card payment with probability 0.6.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Find the arrival rates of cash and card customers.
+\item
+  Find the probability that exactly 5 cash customers arrive during the
+  next hour.
+\item
+  Find the probability that no card customers arrive during the next 10
+  minutes.
+\item
+  Find the probability that exactly 5 cash customers and 8 card
+  customers arrive during the next hour.
+\end{enumerate}
+
+\subsection{Compound Poisson process}\label{compound-poisson-process-1}
+
+Delivery trucks arrive at a distribution centre according to a Poisson
+process at a rate of 4 trucks per day.
+
+The number of packages carried by each truck has the following
+distribution.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}cc@{}}
+\toprule\noalign{}
+Number of packages & Probability \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+20 & 0.3 \\
+40 & 0.5 \\
+60 & 0.2 \\
+\end{longtable}
+}
+
+Assume that the package quantities are independent and identically
+distributed.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Calculate the expected number of packages carried by a truck.
+\item
+  Calculate the second moment of the number of packages carried by a
+  truck.
+\item
+  Find the expected total number of packages arriving during a three-day
+  period.
+\item
+  Find the variance of the total number of packages arriving during the
+  same period.
+\end{enumerate}
+
+\subsection{Non-homogeneous Poisson
+process}\label{non-homogeneous-poisson-process-1}
+
+Customers arrive at a shopping mall according to a non-homogeneous
+Poisson process.
+
+Let \(t\) represent the number of hours after 8:00 a.m. Suppose that the
+intensity function is
+
+\[
+\lambda(t)=
+\begin{cases}
+5+3t, & 0\leq t<3,\\
+14, & 3\leq t<5,\\
+24-2t, & 5\leq t\leq8.
+\end{cases}
+\]
+
+The intensity is measured in customers per hour.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Find the expected number of customers arriving between 9:00 a.m. and
+  10:00 a.m.
+\item
+  Find the probability that no customers arrive during this period.
+\item
+  Find the expected number of customers arriving between 11:00 a.m. and
+  2:00 p.m.
+\item
+  Find the variance of the number of customers arriving during the
+  interval in question 3.
+\item
+  Explain why the number of customers arriving between 9:00 a.m. and
+  10:00 a.m. does not necessarily have the same distribution as the
+  number arriving between 3:00 p.m. and 4:00 p.m.
+\end{enumerate}
+
+\subsection{Application and
+interpretation}\label{application-and-interpretation}
+
+A hospital records emergency cases throughout the day. The arrival rate
+is lower during the early morning, increases during the morning and
+remains high during the afternoon.
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\tightlist
+\item
+  Explain why a homogeneous Poisson process may not be an appropriate
+  model.
+\item
+  Suggest a suitable form of an intensity function for modelling the
+  arrival rate.
+\item
+  Explain the meaning of the cumulative intensity function.
+\item
+  Describe how you would calculate the probability of receiving no
+  emergency cases during a specified one-hour period.
+\item
+  Explain the difference between independent increments and stationary
+  increments.
+\end{enumerate}
+
+\bookmarksetup{startatroot}
+
+\chapter{Birth Process, Death Process and Birth-Death
+Process.}\label{birth-process-death-process-and-birth-death-process.}
+
+\begin{itemize}
+\item
+  A birth-death process is a continuous-time Markov chain used to
+  describe the evolution of the system by counting the number of
+  individuals in the system over time.
+\item
+  In this dynamic system, each individual has the potential to either
+  give birth to a new individual or undergo a death event.
+\item
+  The rates of these birth and death events at any given time depends
+  upon the current number of existing individuals in the system.
+\end{itemize}
+
+\section{Applications of Birth-Death
+Process}\label{applications-of-birth-death-process}
+
+\begin{itemize}
+\item
+  Genetics, epidemiology: Study of infectious diseases, birth-death
+  processes can be employed to model the spread of infections within a
+  population
+\item
+  Ecology: model the birth and death rates of different species in a
+  habitat
+\item
+  Epidemiology: model number of infected individuals
+\end{itemize}
+
+\section{Definition: Transition
+Probability}\label{definition-transition-probability}
+
+Let \(N(t)\) be the number of individuals at arbitrary time \(t\) for
+\(t \geq 0\) and \(\{N(t): t \geq 0\}\) be the sequence of random
+variables which define a birth-death Markov chain with a birth rate
+\(\lambda_i\) and death rate \(\mu_i\) for state \(i\). Assume that an
+arbitrary community with \(r\) individuals, thus \(N(0) = r\) for some
+\(r > 0\).
+
+The stationary transition probability is defined as follows:
+
+\[P_{ij}(t) = P\{N(s+t) = j|N(s) = i\} \text{ for all } s \text{and } t>0\]
+
+\section{Instantaneous birth rate and instantaneous death
+rate}\label{instantaneous-birth-rate-and-instantaneous-death-rate}
+
+Consider a population of \(N(t)\) individuals. Suppose in next time
+interval \((t, t+h)\) probability of population increase of 1 (called a
+birth) is \(\lambda_ih + o(h)\) and probability of decrease of 1 (death)
+is \(\mu_ih + o(h)\). Here \(\lambda_i\) is called the instantaneous
+birth rate and \(\mu_i\) is called instantaneous death rate.
+
+Further, we have
+
+\[
+    q_{ij}= 
+\begin{cases}
+    0,& \text{if } |i-j|\geq 1\\
+    \lambda_i, & \text{if } j=i+1\\
+    \mu_{i},              & \text{if } j=i-1
+\end{cases}
+\]
+
+\section{Postulates}\label{postulates}
+
+Let \[P_{ij}(h) = P(N(t+h) = j|N(t) = i)\text{ for all }t \geq 0,\]
+
+Further, \(P_{ij}(t)\) satisfy,
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  \(P_{i, i+1}(h) = P(N(t+h) = i+1|N(t)=i) = \lambda_ih + o(h), i \geq 0\)
+\item
+  \(P_{i, i-1}(h)=P(N(t+h) = i-1|N(t)=i) = \mu_ih + o(h), i \geq 1\)
+\item
+  \(P_{i, i}(h)= P(N(t+h) = i|N(t)=i) = 1- (\lambda_i + \mu_i)h + o(h), i \geq 0\)
+\item
+  \(P(N(t+h) = i+m|N(t)=i) = o(h), |m| > 1\)
+\item
+  \(\mu_0 = 0, \lambda_0 > 0, \mu_i, \lambda_i > 0, i=1, 2, 3,,,,\)
+\end{enumerate}
+
+\section{Exercise}\label{exercise-2}
+
+Show that the birth process, death process and birth-death process are
+Markov processes
+
+\section{Special cases}\label{special-cases}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  When all \(\mu_i = 0\), called a pure birth process.
+\item
+  When all \(\lambda_i = 0\) called a pure death process
+\item
+  When \(\lambda_n = n\lambda\) and \(\mu_n = n\lambda\) is a linear
+  birth and death process.
+\item
+  When \(\lambda_n = \lambda\) and \(\mu_n = 0\) is called a Poisson
+  process.
+\end{enumerate}
+
+\section{Exercise}\label{exercise-3}
+
+Derive the distribution of length of stay (elapsed time between two
+consecutive occurrences ) for a birth, death and birth-death process.
+
+\subsection{Help 1: Important Facts About the Exponential
+Distribution}\label{help-1-important-facts-about-the-exponential-distribution}
+
+\subsubsection{Fact 1: Memoryless
+Property}\label{fact-1-memoryless-property}
+
+If \(T \sim \operatorname{Exp}(\lambda)\), then
+
+\[$
+P(T>t+s\mid T>t)=P(T>s).
+\]\$
+
+This property is called the \textbf{memoryless property}, also known as
+the \textbf{lack of aging property} or \textbf{lack of memory}.
+
+The exponential distribution is the only continuous probability
+distribution with the memoryless property.
+
+The geometric distribution is the only discrete probability distribution
+with the memoryless property.
+
+\textbf{Proof:} In-class discussion.
+
+\subsubsection{Fact 2: Distribution of the Minimum of Independent
+Exponential Random
+Variables}\label{fact-2-distribution-of-the-minimum-of-independent-exponential-random-variables}
+
+Suppose that \(T_i\sim\operatorname{Exp}(\lambda_i)\), for
+\(i=1,2,\ldots,n\), and that \(T_1,T_2,\ldots,T_n\) are independent.
+
+Then,
+
+\[$
+M=\min(T_1,T_2,\ldots,T_n)
+\]\$
+
+has an exponential distribution with parameter
+\(\sum_{i=1}^{n}\lambda_i\). That is,
+
+\[$
+M\sim\operatorname{Exp}\left(\sum_{i=1}^{n}\lambda_i\right).
+\]\$
+
+\textbf{Proof:} In-class discussion.
+
+\subsubsection{Fact 3: Probability That a Particular Exponential Random
+Variable Is the
+Minimum}\label{fact-3-probability-that-a-particular-exponential-random-variable-is-the-minimum}
+
+Suppose that \(T_i\sim\operatorname{Exp}(\lambda_i)\), for
+\(i=1,2,\ldots,n\), and that \(T_1,T_2,\ldots,T_n\) are independent.
+
+Then,
+
+\[$
+P\left[T_j=\min(T_1,T_2,\ldots,T_n)\right]
+=
+\frac{\lambda_j}{\sum_{i=1}^{n}\lambda_i}.
+\]\$
+
+\textbf{Proof:} In-class discussion.
+
+\subsubsection{Fact 4: Residual Lifetime
+Property}\label{fact-4-residual-lifetime-property}
+
+Suppose that \(T_1\sim\operatorname{Exp}(\lambda)\) and let
+
+\[$
+T_2=T_1-k,
+\]\$
+
+where \(k>0\). Consider the event \(T_1\geq k\).
+
+Then, for \(t\geq 0\),
+
+\[$
+P(T_2>t\mid T_1\geq k)=P(T_1>t).
+\]\$
+
+In other words, given that the exponential waiting time has already
+lasted at least \(k\) time units, the remaining waiting time has the
+same exponential distribution as the original waiting time.
+
+\textbf{Proof:} In-class discussion.
+
+\section{Help 2: Distribution of length of stay - Continuous parameter
+Markov chain
+processes}\label{help-2-distribution-of-length-of-stay---continuous-parameter-markov-chain-processes}
+
+Suppose that a continuous-time time-homogeneous Markov chain
+\(\{N(t): t \geq 0\}\) enters state \(i\) at some time, (say at time
+\(s \geq 0\))) and let \(T_i\) denote the amount of time that the
+process stays in state \(i\). Then, for any \(u > 0\)
+
+\[P[T_i \geq u] = P[N(t)=i; s < t < s+u|N(s)=i)]\] for any \(s \geq 0\).
+
+\section{Answer Discussion}\label{answer-discussion}
+
+We will go through the following answers. \textbf{We will review each
+answer critically rather than simply accepting.}
+
+\emph{Distribution of the Length of Stay in Birth, Death and
+Birth--Death Processes}
+
+The \textbf{length of stay (holding time)} in a state is the elapsed
+time between two consecutive occurrences of events that change the state
+of a stochastic process.
+
+We derive the distribution of the length of stay for three types of
+continuous-time stochastic processes.
+
+\subsection{1. Pure Birth Process}\label{pure-birth-process}
+
+Consider a pure birth process with birth rate \(\lambda_n\) when the
+process is in state \(n\).
+
+While the process is in state \(n\), the only possible event is a birth,
+which causes the process to move from state \(n\) to state \(n+1\).
+
+Let \(T_n\) denote the length of stay in state \(n\).
+
+For a small time interval \(h\),
+
+\[
+P(T_n>t+h\mid T_n>t)
+=1-\lambda_n h+o(h).
+\]
+
+Therefore,
+
+\[
+P(T_n>t+h)
+=P(T_n>t)(1-\lambda_n h+o(h)).
+\]
+
+Let \(S_n(t)=P(T_n>t)\). Then,
+
+\[
+S_n(t+h)-S_n(t)
+=-\lambda_n hS_n(t)+o(h).
+\]
+
+Dividing by \(h\) and taking the limit as \(h\to0\),
+
+\[
+\frac{dS_n(t)}{dt}=-\lambda_n S_n(t).
+\]
+
+Using the initial condition \(S_n(0)=1\), we obtain
+
+\[
+S_n(t)=e^{-\lambda_n t}.
+\]
+
+Hence, the cumulative distribution function is
+
+\[
+F_{T_n}(t)=1-e^{-\lambda_n t}, \qquad t\geq0.
+\]
+
+Differentiating, the probability density function is
+
+\[
+f_{T_n}(t)=\lambda_n e^{-\lambda_n t},
+\qquad t\geq0.
+\]
+
+Thus,
+
+\[
+\boxed{T_n\sim \operatorname{Exponential}(\lambda_n).}
+\]
+
+The expected length of stay is
+
+\[
+E(T_n)=\frac{1}{\lambda_n}.
+\]
+
+\subsection{2. Pure Death Process}\label{pure-death-process}
+
+Consider a pure death process with death rate \(\mu_n\) when the process
+is in state \(n\).
+
+While the process is in state \(n\), the only possible event is a death,
+which causes the process to move from state \(n\) to state \(n-1\).
+
+Let \(T_n\) denote the length of stay in state \(n\).
+
+For a small time interval \(h\),
+
+\[
+P(T_n>t+h\mid T_n>t)
+=1-\mu_n h+o(h).
+\]
+
+Following the same argument as for the pure birth process,
+
+\[
+\frac{dS_n(t)}{dt}=-\mu_n S_n(t),
+\]
+
+where \(S_n(t)=P(T_n>t)\), with \(S_n(0)=1\).
+
+Solving this differential equation gives
+
+\[
+S_n(t)=e^{-\mu_n t}.
+\]
+
+Therefore, the cumulative distribution function is
+
+\[
+F_{T_n}(t)=1-e^{-\mu_n t},
+\qquad t\geq0.
+\]
+
+Differentiating, the probability density function is
+
+\[
+f_{T_n}(t)=\mu_n e^{-\mu_n t},
+\qquad t\geq0.
+\]
+
+Thus,
+
+\[
+\boxed{T_n\sim \operatorname{Exponential}(\mu_n).}
+\]
+
+The expected length of stay is
+
+\[
+E(T_n)=\frac{1}{\mu_n}.
+\]
+
+\subsection{3. Birth--Death Process}\label{birthdeath-process}
+
+Consider a birth--death process with:
+
+\begin{itemize}
+\tightlist
+\item
+  Birth rate \(\lambda_n\) when the process is in state \(n\).
+\item
+  Death rate \(\mu_n\) when the process is in state \(n\).
+\end{itemize}
+
+While the process is in state \(n\), either a birth or a death can
+occur.
+
+Let \(T_n\) denote the length of stay in state \(n\).
+
+For a small time interval \(h\),
+
+\[
+P(\text{birth in }h)=\lambda_n h+o(h),
+\]
+
+and
+
+\[
+P(\text{death in }h)=\mu_n h+o(h).
+\]
+
+Since a birth and a death are mutually exclusive events over this small
+interval,
+
+\[
+\begin{aligned}
+P(T_n>t+h\mid T_n>t)
+&=1-(\lambda_n+\mu_n)h+o(h).
+\end{aligned}
+\]
+
+Hence,
+
+\[
+S_n(t+h)
+=S_n(t)\left[1-(\lambda_n+\mu_n)h+o(h)\right].
+\]
+
+Taking the limit as \(h\to0\), we obtain
+
+\[
+\frac{dS_n(t)}{dt}
+=-(\lambda_n+\mu_n)S_n(t).
+\]
+
+Using \(S_n(0)=1\), the solution is
+
+\[
+S_n(t)=e^{-(\lambda_n+\mu_n)t}.
+\]
+
+Therefore, the cumulative distribution function is
+
+\[
+F_{T_n}(t)
+=1-e^{-(\lambda_n+\mu_n)t},
+\qquad t\geq0.
+\]
+
+Differentiating, we obtain the probability density function:
+
+\[
+f_{T_n}(t)
+=(\lambda_n+\mu_n)e^{-(\lambda_n+\mu_n)t},
+\qquad t\geq0.
+\]
+
+Thus,
+
+\[
+\boxed{
+T_n\sim\operatorname{Exponential}(\lambda_n+\mu_n).
+}
+\]
+
+The expected length of stay is
+
+\[
+\boxed{
+E(T_n)=\frac{1}{\lambda_n+\mu_n}.
+}
+\]
+
+\section{4. Summary}\label{summary-2}
+
+The distribution of the length of stay in state \(n\) is summarised
+below.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}
+  >{\centering\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3846}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3077}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Process
+\end{minipage} & \begin{minipage}[b]{\linewidth}\centering
+Total event rate
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Distribution of holding time
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Pure birth & \(\lambda_n\) & \(\operatorname{Exp}(\lambda_n)\) \\
+Pure death & \(\mu_n\) & \(\operatorname{Exp}(\mu_n)\) \\
+Birth--death & \(\lambda_n+\mu_n\) &
+\(\operatorname{Exp}(\lambda_n+\mu_n)\) \\
+\end{longtable}
+}
+
+\subsection{Important observations}\label{important-observations}
+
+The length of stay in state \(n\) follows an exponential distribution
+with parameter equal to the total rate of events that cause the process
+to leave that state.
+
+In a birth--death process, the probability that the next transition is a
+birth is
+
+\[
+P(\text{birth next}\mid X(t)=n)
+=\frac{\lambda_n}{\lambda_n+\mu_n}.
+\]
+
+Similarly, the probability that the next transition is a death is
+
+\[
+P(\text{death next}\mid X(t)=n)
+=\frac{\mu_n}{\lambda_n+\mu_n}.
+\]
+
+These probabilities describe the \textbf{type of the next transition},
+whereas the exponential distribution describes \textbf{when the next
+transition occurs}.
+
+\bookmarksetup{startatroot}
+
+\chapter{Transition Probabilities and Instantaneous Transition
+Rates}\label{transition-probabilities-and-instantaneous-transition-rates}
+
+A common difficulty when studying continuous-time Markov chains is
+understanding the difference between transition probabilities over a
+specified time interval and instantaneous transition rates. The
+distinction is subtle but fundamental.
+
+In a continuous-time Markov chain (CTMC), the process evolves
+continuously over time and can move from one state to another at any
+instant. To describe the behaviour of such a process, it is important to
+distinguish between the probability of a transition occurring over a
+specified time interval and the instantaneous rate at which the
+transition occurs.
+
+\section{Transition Probabilities}\label{transition-probabilities-1}
+
+Let \(\{X(t), t \geq 0\}\) be a continuous-time Markov chain with state
+space \(S\). The transition probability from state \(i\) to state \(j\)
+over a time interval of length \(h\) is defined as
+
+\[
+P_{ij}(h) = P(X(t+h)=j \mid X(t)=i).
+\]
+
+This represents the probability that the process will be in state \(j\)
+at time \(t+h\), given that it is currently in state \(i\) at time
+\(t\).
+
+For example, consider a machine that can be either operational or
+failed. If the machine is currently operational, the transition
+probability over the next hour describes the probability that it will be
+failed at the end of that hour.
+
+\subsection{Instantaneous Transition
+Rates}\label{instantaneous-transition-rates}
+
+In continuous-time stochastic processes, the probability of a transition
+occurring at one exact instant is zero under the usual continuous-time
+jump-process models. Therefore, instead of considering the probability
+of a transition at an exact instant, we examine the probability of a
+transition occurring within a very small time interval.
+
+For two distinct states \(i\) and \(j\), the instantaneous transition
+rate from state \(i\) to state \(j\) is defined as
+
+\[
+q_{ij} =
+\lim_{h \to 0}
+\frac{P(X(t+h)=j \mid X(t)=i)}{h},
+\qquad i \neq j.
+\]
+
+The instantaneous transition rate measures how rapidly transitions from
+state \(i\) to state \(j\) occur, given that the process is currently in
+state \(i\).
+
+For a sufficiently small time interval \(h\), the transition probability
+can be approximated by
+
+\[
+P_{ij}(h) = q_{ij}h + o(h),
+\qquad i \neq j,
+\]
+
+where \(o(h)\) represents terms that become negligible relative to \(h\)
+as \(h\) approaches zero.
+
+Thus, the probability of a transition over a very small time interval is
+approximately equal to the instantaneous transition rate multiplied by
+the length of the interval.
+
+\subsection{Probability of Remaining in the Same
+State}\label{probability-of-remaining-in-the-same-state}
+
+The process may also remain in its current state during a small time
+interval. The probability of remaining in state \(i\) is
+
+\[
+P_{ii}(h) = 1 + q_{ii}h + o(h),
+\]
+
+where
+
+\[
+q_{ii} = -\sum_{j \neq i}q_{ij}.
+\]
+
+The diagonal element \(q_{ii}\) is therefore the negative of the total
+instantaneous rate of leaving state \(i\).
+
+Consequently,
+
+\[
+P_{ii}(h)
+=
+1-\left(\sum_{j \neq i}q_{ij}\right)h+o(h).
+\]
+
+\subsection{Numerical Example: Machine
+Failure}\label{numerical-example-machine-failure}
+
+Consider a machine that is initially operational. Suppose the
+instantaneous failure rate is \(0.2\) per hour. Let \(h\) denote a small
+time interval measured in hours.
+
+For a sufficiently small interval,
+
+\[
+P(\text{machine fails within }h)
+\approx 0.2h.
+\]
+
+The following table illustrates how the approximate probability of
+failure changes as the time interval becomes smaller.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}rr@{}}
+\toprule\noalign{}
+Time interval \(h\) (hours) & Approximate probability of failure \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 0.2 \\
+0.1 & 0.02 \\
+0.01 & 0.002 \\
+0.001 & 0.0002 \\
+\end{longtable}
+}
+
+As the time interval decreases, the probability of failure also
+decreases. However, the ratio of the probability of failure to the time
+interval approaches the instantaneous failure rate:
+
+\[
+\begin{aligned}
+q
+&= \lim_{h \to 0}
+\frac{P(\text{failure within }h)}{h}\\
+&= 0.2 \text{ per hour}.
+\end{aligned}
+\]
+
+\textbf{Note:} The probabilities in the table are first-order
+approximations. They are not exact probabilities for finite time
+intervals. Under an exponential holding-time model with a constant
+failure rate of \(0.2\), the exact probability of failure within \(h\)
+hours is
+
+\[
+P(T \leq h)=1-e^{-0.2h}.
+\]
+
+\subsection{Transition Probabilities versus Instantaneous Transition
+Rates}\label{transition-probabilities-versus-instantaneous-transition-rates}
+
+The distinction between transition probabilities and instantaneous
+transition rates is summarised below.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}
+  >{\raggedright\arraybackslash}p{(\linewidth - 4\tabcolsep) * \real{0.3333}}@{}}
+\toprule\noalign{}
+\begin{minipage}[b]{\linewidth}\raggedright
+Feature
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Transition probability
+\end{minipage} & \begin{minipage}[b]{\linewidth}\raggedright
+Instantaneous transition rate
+\end{minipage} \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Notation & \(P_{ij}(h)\) & \(q_{ij}\) \\
+Meaning & Probability of moving from state \(i\) to state \(j\) over a
+time interval & Rate at which transitions from state \(i\) to state
+\(j\) occur \\
+Time interval & Specified time interval & Infinitesimally small time
+interval \\
+Mathematical range & Between 0 and 1 & Non-negative for \(i \neq j\) \\
+Units & Dimensionless & Inverse time \\
+Interpretation & Likelihood of a transition & Speed of transition \\
+\end{longtable}
+}
+
+\textbf{It is important to recognise that an instantaneous transition
+rate is not a probability.} It describes the rate at which transitions
+occur and is obtained as the limiting ratio of a transition probability
+to the length of a time interval.
+
+These instantaneous transition rates form the elements of the
+\textbf{infinitesimal generator matrix}, which is used to describe the
+evolution of a continuous-time Markov chain.
+
+\section{Summary: The Difference Between Transition Probabilities and
+Instantaneous Transition
+Rates}\label{summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates}
+
+\subsection{1. The Main Problem}\label{the-main-problem}
+
+Suppose a continuous-time Markov chain is currently in state \(i\). We
+want to understand the probability that the process moves to state
+\(j\).
+
+There are two different questions.
+
+\textbf{Question 1: Transition probability}
+
+What is the probability that the process will be in state \(j\) after a
+time interval of length \(h\)?
+
+\[
+P_{ij}(h) = P(X(t+h)=j \mid X(t)=i).
+\]
+
+This is a probability over a specified time interval.
+
+\textbf{Question 2: Instantaneous transition rate}
+
+How quickly does the process move from state \(i\) to state \(j\) at
+time \(t\)?
+
+\[
+q_{ij} =
+\lim_{h\rightarrow 0}
+\frac{P(X(t+h)=j\mid X(t)=i)}{h},
+\qquad i\neq j.
+\]
+
+This is a rate, not a probability.
+
+\subsection{2. Why Do We Need Instantaneous Transition
+Rates?}\label{why-do-we-need-instantaneous-transition-rates}
+
+Consider a machine that is currently operating. The machine may fail at
+any time.
+
+Suppose its failure rate is \(\lambda=0.2\) per hour.
+
+We cannot meaningfully ask for the probability of failure at one exact
+instant because, in a continuous-time model, the probability of a
+transition at an exact instant is zero.
+
+Instead, we consider a very small time interval \(h\).
+
+For sufficiently small \(h\),
+
+\[
+P(X(t+h)=1\mid X(t)=0)
+=0.2h+o(h).
+\]
+
+This means that the probability of failure during a short interval is
+approximately proportional to the length of that interval.
+
+\subsection{3. Numerical Illustration}\label{numerical-illustration}
+
+Suppose the failure rate is 0.2 per hour.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}cc@{}}
+\toprule\noalign{}
+Time interval \(h\) (hours) & Approximate probability of failure \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+1 & 0.2 \\
+0.1 & 0.02 \\
+0.01 & 0.002 \\
+0.001 & 0.0002 \\
+\end{longtable}
+}
+
+These values use the first-order approximation
+\(P(\text{failure})\approx\lambda h\), not the exact exponential
+waiting-time probabilities.
+
+As the time interval becomes smaller, the probability of a transition
+also becomes smaller.
+
+However, the ratio of the transition probability to the interval length
+approaches a constant:
+
+\[
+\lim_{h\to0}\frac{0.2h+o(h)}{h}=0.2.
+\]
+
+This limiting value is the instantaneous transition rate.
+
+\subsection{4. The Mathematical
+Relationship}\label{the-mathematical-relationship}
+
+For a CTMC, the transition probabilities satisfy
+
+\[
+P_{ij}(h)=
+\begin{cases}
+q_{ij}h+o(h), & i\neq j,\\[6pt]
+1+q_{ii}h+o(h), & i=j.
+\end{cases}
+\]
+
+Here:
+
+\begin{itemize}
+\tightlist
+\item
+  \(P_{ij}(h)\) is a probability.
+\item
+  \(q_{ij}\) is an instantaneous transition rate.
+\item
+  \(o(h)\) represents terms that become negligible relative to \(h\) as
+  \(h\to0\).
+\end{itemize}
+
+The important distinction is that the instantaneous transition rate is
+obtained by taking a limit of the transition probability divided by the
+interval length.
+
+\bookmarksetup{startatroot}
+
+\chapter{Applications}\label{applications}
+
+\section{Computer Science}\label{computer-science}
+
+\subsection{PageRank Algorithm}\label{pagerank-algorithm}
+
+\begin{itemize}
+\item
+  \emph{Eirinaki, M., Vazirgiannis, M., \& Kapogiannis, D. (2005,
+  November). Web path recommendations based on page ranking and markov
+  models. In Proceedings of the 7th annual ACM international workshop on
+  Web information and data management (pp.~2-9).}
+
+  Extracted ``Markov models have been widely used for modelling
+  \textbf{users' navigational behaviour} in the Web graph, using the
+  transitional probabilities between web pages, as recorded in the web
+  logs. \textbf{The recorded users' navigation is used to extract
+  popular web paths and predict current users' next steps}. Such purely
+  usage-based probabilistic models, however, present certain
+  shortcomings. Since the prediction of users' navigational behaviour is
+  based solely on the usage data, structural properties of the Web graph
+  are ignored.''
+\end{itemize}
+
+\subsection{Machine Learning}\label{machine-learning}
+
+\begin{itemize}
+\tightlist
+\item
+  Hidden Markov Models (HMMs) are widely used in speech recognition and
+  natural language processing.
+\end{itemize}
+
+\subsection{Monte Carlo Markov Chain (MCMC)
+Applications}\label{monte-carlo-markov-chain-mcmc-applications}
+
+Randomized Algorithms -- Monte Carlo Markov Chain (MCMC) methods are
+used in simulations and Bayesian inference.
+
+Markov Chain Monte Carlo (MCMC) is a class of algorithms used to sample
+from complex probability distributions when direct sampling is
+difficult. It combines Markov chains with Monte Carlo methods to
+generate samples that approximate a target distribution.
+
+\textbf{How MCMC Works}
+
+\begin{quote}
+Markov Chain Property
+\end{quote}
+
+The process moves from one state to another based on a transition rule,
+where the next state depends only on the current state (not past
+states).
+
+\begin{quote}
+Monte Carlo Sampling
+\end{quote}
+
+Random samples are generated to approximate integrals, expectations, or
+probabilities in Bayesian inference and statistical modeling.
+
+\begin{quote}
+Convergence to Target Distribution
+\end{quote}
+
+Over many iterations, the chain reaches a steady-state (stationary
+distribution) that represents the desired probability distribution.
+
+\textbf{Popular MCMC Algorithms}
+
+\begin{enumerate}
+\def\labelenumi{\arabic{enumi}.}
+\item
+  Metropolis-Hastings Algorithm
+\item
+  Gibbs Sampling
+\item
+  Hamiltonian Monte Carlo (HMC)
+\end{enumerate}
+
+\textbf{Applications of MCMC}
+
+Bayesian Statistics → Posterior inference in Bayesian models.
+
+Machine Learning → Parameter estimation in probabilistic models.
+
+Physics \& Chemistry → Simulating molecular dynamics and statistical
+mechanics.
+
+Finance → Risk assessment and portfolio optimization.
+
+Genetics \& Epidemiology → Evolutionary models and disease spread
+prediction
+
+\section{Biology}\label{biology}
+
+\subsection{Population Genetics -- Evolutionary changes in gene
+frequencies are modeled with Markov
+chains.}\label{population-genetics-evolutionary-changes-in-gene-frequencies-are-modeled-with-markov-chains.}
+
+\subsection{Ecological Modelling}\label{ecological-modelling}
+
+\emph{Balzter, H. (2000). Markov chain models for vegetation dynamics.
+Ecological modelling, 126(2-3), 139-154.}
+
+Extracted ``The aim of this paper is to assess the applicability of
+Markov chain models to \textbf{predict vegetation changes} using several
+different data sets, both from the scientific literature and own
+observations. It is anticipated that the results and the insights in
+model behaviour will also be useful for large-scale landscape ecosystem
+models by using Markov chains as submodels.''
+
+\subsection{Epidemiology -- Predicting disease spread using Markov
+models in SIR
+models.}\label{epidemiology-predicting-disease-spread-using-markov-models-in-sir-models.}
+
+Teaching in the Time of the COVID-19 Pandemic: dynamic Markov models in
+epidemiology
+
+\begin{itemize}
+\item
+  Susceptible Infected Recovered (SIR)
+\item
+  Susceptible Exposed Infected Recovered (SEIR)
+\end{itemize}
+
+\subsubsection{Dynamic Markov Models
+(DMMs)}\label{dynamic-markov-models-dmms}
+
+DMMs refer to Markov models where transition probabilities change over
+time, making them more flexible than standard homogeneous Markov chains.
+These models are useful in scenarios where the system evolves
+dynamically, such as in financial markets, weather forecasting, and
+biological processes.
+
+Another application of DMM
+
+Guo, X., Liu, Y., Tan, K., Mao, W., Jin, M., \& Lu, H. (2021). Dynamic
+Markov Model: Password Guessing Using Probability Adjustment Method.
+Applied Sciences, 11(10), 4607. https://doi.org/10.3390/app11104607
+
+Extracted
+
+``Password attack technology is mainly used for recovering
+passwords\ldots{}''
+
+\subsubsection{Susceptible-Infected-Recovered (SIR)
+models}\label{susceptible-infected-recovered-sir-models}
+
+These model assumes people can be in 3 states:
+
+1 Susceptible: people have no immunity to the disease. These people can
+become infected by coming into contact with an infected person.
+
+2 Infected: people have the disease and they can spread it.
+
+3 Recovered people survive the disease and have immunity.
+
+\begin{itemize}
+\item
+  These are states as we saw before but in these models they are
+  referred as \textbf{compartments}. For this reason models like these
+  are called compartmental disease models. However, there is not much
+  agreement on names, but you can think of these models as dynamic
+  Markov models that come in two flavors, deterministic and stochastic.
+\item
+  They are ``dynamic'' because people move from one compartment (state)
+  to the other at different rates over time. In other words, the
+  transition probabilities are not fixed, they change over time.
+\item
+  The transition probabilities are themselves a function of other
+  parameters in the model (which we will cover soon).
+\end{itemize}
+
+The SIR model description is extracted from
+\href{https://clas.ucdenver.edu/marcelo-perraillon/sites/default/files/attached-files/lecture_12_inf_model.pdf}{here}.
+
+\section{Economics}\label{economics}
+
+\subsection{Consumer Behavior Modeling -- Predicting how consumers
+switch between different
+brands.}\label{consumer-behavior-modeling-predicting-how-consumers-switch-between-different-brands.}
+
+\begin{itemize}
+\tightlist
+\item
+  \emph{Sharma, V., \& Sonwalkar, J. (2016). Predicting the Switching
+  Intention of Cell-Phone Brands: Application of Markov Chain Models.
+  Journal of Management Research and Analysis, 3(2), 95-100.}
+\end{itemize}
+
+\pandocbounded{\includegraphics[keepaspectratio]{ch6.1.png}}
+
+The above image is extracted from the paper ``Sharma, V., \& Sonwalkar,
+J. (2016). Predicting the Switching Intention of Cell-Phone Brands:
+Application of Markov Chain Models. Journal of Management Research and
+Analysis, 3(2), 95-100.''
+
+\bookmarksetup{startatroot}
+
+\chapter{Applications of Stochastic
+Processes}\label{applications-of-stochastic-processes-1}
+
+Stochastic processes are used in many fields to model systems that
+evolve over time under uncertainty. The following examples illustrate
+applications in economics, finance, insurance and other disciplines.
+
+\section{1. Economics}\label{economics-1}
+
+\subsection{Macroeconomic Modelling}\label{macroeconomic-modelling}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling fluctuations in economic variables such as GDP, inflation
+  and unemployment over time.
+\item
+  Analysing business cycles, including transitions between periods of
+  economic expansion and recession.
+\item
+  Modelling changes in interest rates and economic growth under
+  uncertainty.
+\end{itemize}
+
+\textbf{Example:} Model an economy as moving between three states:
+expansion, recession and recovery, using a Markov chain.
+
+\subsection{Income Distribution and
+Mobility}\label{income-distribution-and-mobility}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling movements of individuals between income classes (low, middle
+  and high income).
+\item
+  Studying the probability that an individual moves from one income
+  category to another over time.
+\item
+  Analysing long-term income mobility and inequality.
+\end{itemize}
+
+\textbf{Example:} Use a Markov chain to model the movement of households
+between different income groups over successive years.
+
+\section{2. Finance}\label{finance}
+
+\subsection{Stock Price Modelling}\label{stock-price-modelling}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling the random fluctuations of stock prices over time.
+\item
+  Predicting the possible future behaviour of asset prices under
+  uncertainty.
+\item
+  Modelling stock price movements using geometric Brownian motion.
+\end{itemize}
+
+\textbf{Example:} The Black--Scholes model assumes that the stock price
+follows a geometric Brownian motion.
+
+\subsection{Credit Rating Transitions}\label{credit-rating-transitions}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling changes in the credit ratings of companies over time.
+\item
+  Estimating the probability that a company moves from one credit rating
+  category to another.
+\item
+  Estimating the probability of default.
+\end{itemize}
+
+\textbf{Example:} Use a Markov chain to model transitions between credit
+rating categories such as AAA, AA, A, BBB and default.
+
+\subsection{Financial Risk and Market
+Crashes}\label{financial-risk-and-market-crashes}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling the occurrence of extreme financial events.
+\item
+  Analysing the arrival of financial crises or large market movements.
+\item
+  Estimating the probability of transitions between normal, volatile and
+  crisis market conditions.
+\end{itemize}
+
+\textbf{Example:} Model financial market conditions using a
+continuous-time Markov chain with states representing normal, volatile
+and crisis periods.
+
+\section{3. Insurance and Actuarial
+Science}\label{insurance-and-actuarial-science}
+
+\subsection{Insurance Claim Modelling}\label{insurance-claim-modelling}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling the number of insurance claims received over a given period.
+\item
+  Estimating the frequency of claims and the time between consecutive
+  claims.
+\item
+  Modelling aggregate claim amounts.
+\end{itemize}
+
+\textbf{Example:} Use a Poisson process to model the number of motor
+insurance claims received by an insurance company during a year.
+
+\subsection{Mortality and Life
+Insurance}\label{mortality-and-life-insurance}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling the lifetime of individuals and the occurrence of deaths
+  within a population.
+\item
+  Estimating survival probabilities and mortality rates.
+\item
+  Modelling transitions between different health states.
+\end{itemize}
+
+\textbf{Example:} Use a continuous-time Markov chain to model
+transitions between healthy, ill and deceased states.
+
+\subsection{Policyholder Behaviour}\label{policyholder-behaviour}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling changes in policyholder status over time.
+\item
+  Studying policy cancellations, renewals and claims.
+\item
+  Estimating the probability that a policyholder moves between active,
+  lapsed and terminated policy states.
+\end{itemize}
+
+\textbf{Example:} Use a continuous-time Markov chain to model
+transitions between active policy, lapsed policy and terminated policy
+states.
+
+\section{4. Other Applications}\label{other-applications}
+
+\subsection{Queueing Systems}\label{queueing-systems}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling customer arrivals and service times.
+\item
+  Estimating waiting times and queue lengths.
+\item
+  Analysing congestion in banks, hospitals and service centres.
+\end{itemize}
+
+\textbf{Example:} Model customer arrivals at a bank using a Poisson
+process and the number of customers in the system using a birth--death
+process.
+
+\subsection{Epidemiology}\label{epidemiology}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling the spread of infectious diseases over time.
+\item
+  Studying transitions between susceptible, infected and recovered
+  individuals.
+\item
+  Predicting disease outbreaks and epidemic patterns.
+\end{itemize}
+
+\textbf{Example:} Use a continuous-time Markov chain or a stochastic SIR
+model to study the spread of dengue.
+
+\subsection{Population Dynamics}\label{population-dynamics}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling population growth, births and deaths.
+\item
+  Studying changes in population size over time.
+\item
+  Analysing the extinction and survival of species.
+\end{itemize}
+
+\textbf{Example:} Use a birth--death process to model the growth of a
+wildlife population.
+
+\subsection{Reliability Engineering}\label{reliability-engineering}
+
+\begin{itemize}
+\tightlist
+\item
+  Modelling the occurrence of equipment failures.
+\item
+  Estimating the time until a machine or system fails.
+\item
+  Studying repair processes and system availability.
+\end{itemize}
+
+\textbf{Example:} Model equipment failures using a Poisson process and
+transitions between working and failed states using a continuous-time
+Markov chain.
+
+\section{Summary}\label{summary-3}
+
+The following table summarises some applications of stochastic processes
+and the corresponding models.
+
+{\def\LTcaptype{none} % do not increment counter
+\begin{longtable}[]{@{}lll@{}}
+\toprule\noalign{}
+Application & Stochastic process & Example \\
+\midrule\noalign{}
+\endhead
+\bottomrule\noalign{}
+\endlastfoot
+Business cycles & Markov chain & Expansion and recession \\
+Income mobility & Markov chain & Movement between income groups \\
+Stock prices & Geometric Brownian motion & Stock price fluctuations \\
+Credit ratings & Markov chain & Credit rating transitions \\
+Insurance claims & Poisson process & Number of claims \\
+Mortality & Survival process / CTMC & Time until death \\
+Policyholder behaviour & CTMC & Active and lapsed policies \\
+Queueing systems & Birth--death process & Customers in a bank \\
+Disease modelling & CTMC / stochastic SIR & Dengue transmission \\
+Population dynamics & Birth--death process & Wildlife population \\
+Reliability & Poisson process / CTMC & Equipment failures \\
+\end{longtable}
+}
+
+\textbf{Important:} Not every stochastic process application is a Markov
+chain. For example, stock price modelling using geometric Brownian
+motion, insurance claim arrivals using a Poisson process, and population
+growth using a birth--death process illustrate different stochastic
+process models. This distinction highlights the broad scope of
+stochastic processes and their applications.
+
+\bookmarksetup{startatroot}
+
+\chapter{Summary}\label{summary-4}
+
+In summary, this book has no content whatsoever.
+
+\bookmarksetup{startatroot}
+
+\chapter*{References}\label{references}
+\addcontentsline{toc}{chapter}{References}
+
+\markboth{References}{References}
+
+\protect\phantomsection\label{refs}
+
+
+
+
+\end{document}

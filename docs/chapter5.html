@@ -221,8 +221,21 @@ window.Quarto = {
   <li><a href="#postulates" id="toc-postulates" class="nav-link" data-scroll-target="#postulates"><span class="header-section-number">6.4</span> Postulates</a></li>
   <li><a href="#exercise" id="toc-exercise" class="nav-link" data-scroll-target="#exercise"><span class="header-section-number">6.5</span> Exercise</a></li>
   <li><a href="#special-cases" id="toc-special-cases" class="nav-link" data-scroll-target="#special-cases"><span class="header-section-number">6.6</span> Special cases</a></li>
-  <li><a href="#exercise-1" id="toc-exercise-1" class="nav-link" data-scroll-target="#exercise-1"><span class="header-section-number">6.7</span> Exercise</a></li>
-  <li><a href="#instanttaneous-probability-transition-probability-probability-mass-function" id="toc-instanttaneous-probability-transition-probability-probability-mass-function" class="nav-link" data-scroll-target="#instanttaneous-probability-transition-probability-probability-mass-function"><span class="header-section-number">6.8</span> Instanttaneous Probability, Transition Probability, Probability Mass Function</a></li>
+  <li><a href="#exercise-1" id="toc-exercise-1" class="nav-link" data-scroll-target="#exercise-1"><span class="header-section-number">6.7</span> Exercise</a>
+  <ul class="collapse">
+  <li><a href="#help-1-important-facts-about-the-exponential-distribution" id="toc-help-1-important-facts-about-the-exponential-distribution" class="nav-link" data-scroll-target="#help-1-important-facts-about-the-exponential-distribution"><span class="header-section-number">6.7.1</span> Help 1: Important Facts About the Exponential Distribution</a></li>
+  </ul></li>
+  <li><a href="#help-2-distribution-of-length-of-stay---continuous-parameter-markov-chain-processes" id="toc-help-2-distribution-of-length-of-stay---continuous-parameter-markov-chain-processes" class="nav-link" data-scroll-target="#help-2-distribution-of-length-of-stay---continuous-parameter-markov-chain-processes"><span class="header-section-number">6.8</span> Help 2: Distribution of length of stay - Continuous parameter Markov chain processes</a></li>
+  <li><a href="#answer-discussion" id="toc-answer-discussion" class="nav-link" data-scroll-target="#answer-discussion"><span class="header-section-number">6.9</span> Answer Discussion</a>
+  <ul class="collapse">
+  <li><a href="#pure-birth-process" id="toc-pure-birth-process" class="nav-link" data-scroll-target="#pure-birth-process"><span class="header-section-number">6.9.1</span> 1. Pure Birth Process</a></li>
+  <li><a href="#pure-death-process" id="toc-pure-death-process" class="nav-link" data-scroll-target="#pure-death-process"><span class="header-section-number">6.9.2</span> 2. Pure Death Process</a></li>
+  <li><a href="#birthdeath-process" id="toc-birthdeath-process" class="nav-link" data-scroll-target="#birthdeath-process"><span class="header-section-number">6.9.3</span> 3. Birth–Death Process</a></li>
+  </ul></li>
+  <li><a href="#summary" id="toc-summary" class="nav-link" data-scroll-target="#summary"><span class="header-section-number">6.10</span> 4. Summary</a>
+  <ul class="collapse">
+  <li><a href="#important-observations" id="toc-important-observations" class="nav-link" data-scroll-target="#important-observations"><span class="header-section-number">6.10.1</span> Important observations</a></li>
+  </ul></li>
   </ul>
 </nav>
     </div>
@@ -309,28 +322,269 @@ window.Quarto = {
 <section id="exercise-1" class="level2" data-number="6.7">
 <h2 data-number="6.7" class="anchored" data-anchor-id="exercise-1"><span class="header-section-number">6.7</span> Exercise</h2>
 <p>Derive the distribution of length of stay (elapsed time between two consecutive occurrences ) for a birth, death and birth-death process.</p>
-<blockquote class="blockquote">
-<p>Help 1</p>
-</blockquote>
-<p><strong>Important facts about the exponential distribution</strong></p>
-<p>Fact 1:…………………………….</p>
-<p>Fact 2:…………………………….</p>
-<p>Fact 3:…………………………….</p>
-<p>Fact 4:…………………………….</p>
-<blockquote class="blockquote">
-<p>Help 2</p>
-</blockquote>
-<p><strong>Distribution of length of stay - Continuous parameter Markov chain processes</strong></p>
+<section id="help-1-important-facts-about-the-exponential-distribution" class="level3" data-number="6.7.1">
+<h3 data-number="6.7.1" class="anchored" data-anchor-id="help-1-important-facts-about-the-exponential-distribution"><span class="header-section-number">6.7.1</span> Help 1: Important Facts About the Exponential Distribution</h3>
+<section id="fact-1-memoryless-property" class="level4" data-number="6.7.1.1">
+<h4 data-number="6.7.1.1" class="anchored" data-anchor-id="fact-1-memoryless-property"><span class="header-section-number">6.7.1.1</span> Fact 1: Memoryless Property</h4>
+<p>If <span class="math inline">\(T \sim \operatorname{Exp}(\lambda)\)</span>, then</p>
+<p><span class="math display">\[$
+P(T&gt;t+s\mid T&gt;t)=P(T&gt;s).
+\]</span>$</p>
+<p>This property is called the <strong>memoryless property</strong>, also known as the <strong>lack of aging property</strong> or <strong>lack of memory</strong>.</p>
+<p>The exponential distribution is the only continuous probability distribution with the memoryless property.</p>
+<p>The geometric distribution is the only discrete probability distribution with the memoryless property.</p>
+<p><strong>Proof:</strong> In-class discussion.</p>
+</section>
+<section id="fact-2-distribution-of-the-minimum-of-independent-exponential-random-variables" class="level4" data-number="6.7.1.2">
+<h4 data-number="6.7.1.2" class="anchored" data-anchor-id="fact-2-distribution-of-the-minimum-of-independent-exponential-random-variables"><span class="header-section-number">6.7.1.2</span> Fact 2: Distribution of the Minimum of Independent Exponential Random Variables</h4>
+<p>Suppose that <span class="math inline">\(T_i\sim\operatorname{Exp}(\lambda_i)\)</span>, for <span class="math inline">\(i=1,2,\ldots,n\)</span>, and that <span class="math inline">\(T_1,T_2,\ldots,T_n\)</span> are independent.</p>
+<p>Then,</p>
+<p><span class="math display">\[$
+M=\min(T_1,T_2,\ldots,T_n)
+\]</span>$</p>
+<p>has an exponential distribution with parameter <span class="math inline">\(\sum_{i=1}^{n}\lambda_i\)</span>. That is,</p>
+<p><span class="math display">\[$
+M\sim\operatorname{Exp}\left(\sum_{i=1}^{n}\lambda_i\right).
+\]</span>$</p>
+<p><strong>Proof:</strong> In-class discussion.</p>
+</section>
+<section id="fact-3-probability-that-a-particular-exponential-random-variable-is-the-minimum" class="level4" data-number="6.7.1.3">
+<h4 data-number="6.7.1.3" class="anchored" data-anchor-id="fact-3-probability-that-a-particular-exponential-random-variable-is-the-minimum"><span class="header-section-number">6.7.1.3</span> Fact 3: Probability That a Particular Exponential Random Variable Is the Minimum</h4>
+<p>Suppose that <span class="math inline">\(T_i\sim\operatorname{Exp}(\lambda_i)\)</span>, for <span class="math inline">\(i=1,2,\ldots,n\)</span>, and that <span class="math inline">\(T_1,T_2,\ldots,T_n\)</span> are independent.</p>
+<p>Then,</p>
+<p><span class="math display">\[$
+P\left[T_j=\min(T_1,T_2,\ldots,T_n)\right]
+=
+\frac{\lambda_j}{\sum_{i=1}^{n}\lambda_i}.
+\]</span>$</p>
+<p><strong>Proof:</strong> In-class discussion.</p>
+</section>
+<section id="fact-4-residual-lifetime-property" class="level4" data-number="6.7.1.4">
+<h4 data-number="6.7.1.4" class="anchored" data-anchor-id="fact-4-residual-lifetime-property"><span class="header-section-number">6.7.1.4</span> Fact 4: Residual Lifetime Property</h4>
+<p>Suppose that <span class="math inline">\(T_1\sim\operatorname{Exp}(\lambda)\)</span> and let</p>
+<p><span class="math display">\[$
+T_2=T_1-k,
+\]</span>$</p>
+<p>where <span class="math inline">\(k&gt;0\)</span>. Consider the event <span class="math inline">\(T_1\geq k\)</span>.</p>
+<p>Then, for <span class="math inline">\(t\geq 0\)</span>,</p>
+<p><span class="math display">\[$
+P(T_2&gt;t\mid T_1\geq k)=P(T_1&gt;t).
+\]</span>$</p>
+<p>In other words, given that the exponential waiting time has already lasted at least <span class="math inline">\(k\)</span> time units, the remaining waiting time has the same exponential distribution as the original waiting time.</p>
+<p><strong>Proof:</strong> In-class discussion.</p>
+</section>
+</section>
+</section>
+<section id="help-2-distribution-of-length-of-stay---continuous-parameter-markov-chain-processes" class="level2" data-number="6.8">
+<h2 data-number="6.8" class="anchored" data-anchor-id="help-2-distribution-of-length-of-stay---continuous-parameter-markov-chain-processes"><span class="header-section-number">6.8</span> Help 2: Distribution of length of stay - Continuous parameter Markov chain processes</h2>
 <p>Suppose that a continuous-time time-homogeneous Markov chain <span class="math inline">\(\{N(t): t \geq 0\}\)</span> enters state <span class="math inline">\(i\)</span> at some time, (say at time <span class="math inline">\(s \geq 0\)</span>)) and let <span class="math inline">\(T_i\)</span> denote the amount of time that the process stays in state <span class="math inline">\(i\)</span>. Then, for any <span class="math inline">\(u &gt; 0\)</span></p>
 <p><span class="math display">\[P[T_i \geq u] = P[N(t)=i; s &lt; t &lt; s+u|N(s)=i)]\]</span> for any <span class="math inline">\(s \geq 0\)</span>.</p>
 </section>
-<section id="instanttaneous-probability-transition-probability-probability-mass-function" class="level2" data-number="6.8">
-<h2 data-number="6.8" class="anchored" data-anchor-id="instanttaneous-probability-transition-probability-probability-mass-function"><span class="header-section-number">6.8</span> Instanttaneous Probability, Transition Probability, Probability Mass Function</h2>
+<section id="answer-discussion" class="level2" data-number="6.9">
+<h2 data-number="6.9" class="anchored" data-anchor-id="answer-discussion"><span class="header-section-number">6.9</span> Answer Discussion</h2>
+<p>We will go through the following answers. <strong>We will review each answer critically rather than simply accepting.</strong></p>
+<p><em>Distribution of the Length of Stay in Birth, Death and Birth–Death Processes</em></p>
+<p>The <strong>length of stay (holding time)</strong> in a state is the elapsed time between two consecutive occurrences of events that change the state of a stochastic process.</p>
+<p>We derive the distribution of the length of stay for three types of continuous-time stochastic processes.</p>
+<section id="pure-birth-process" class="level3" data-number="6.9.1">
+<h3 data-number="6.9.1" class="anchored" data-anchor-id="pure-birth-process"><span class="header-section-number">6.9.1</span> 1. Pure Birth Process</h3>
+<p>Consider a pure birth process with birth rate <span class="math inline">\(\lambda_n\)</span> when the process is in state <span class="math inline">\(n\)</span>.</p>
+<p>While the process is in state <span class="math inline">\(n\)</span>, the only possible event is a birth, which causes the process to move from state <span class="math inline">\(n\)</span> to state <span class="math inline">\(n+1\)</span>.</p>
+<p>Let <span class="math inline">\(T_n\)</span> denote the length of stay in state <span class="math inline">\(n\)</span>.</p>
+<p>For a small time interval <span class="math inline">\(h\)</span>,</p>
+<p><span class="math display">\[
+P(T_n&gt;t+h\mid T_n&gt;t)
+=1-\lambda_n h+o(h).
+\]</span></p>
+<p>Therefore,</p>
+<p><span class="math display">\[
+P(T_n&gt;t+h)
+=P(T_n&gt;t)(1-\lambda_n h+o(h)).
+\]</span></p>
+<p>Let <span class="math inline">\(S_n(t)=P(T_n&gt;t)\)</span>. Then,</p>
+<p><span class="math display">\[
+S_n(t+h)-S_n(t)
+=-\lambda_n hS_n(t)+o(h).
+\]</span></p>
+<p>Dividing by <span class="math inline">\(h\)</span> and taking the limit as <span class="math inline">\(h\to0\)</span>,</p>
+<p><span class="math display">\[
+\frac{dS_n(t)}{dt}=-\lambda_n S_n(t).
+\]</span></p>
+<p>Using the initial condition <span class="math inline">\(S_n(0)=1\)</span>, we obtain</p>
+<p><span class="math display">\[
+S_n(t)=e^{-\lambda_n t}.
+\]</span></p>
+<p>Hence, the cumulative distribution function is</p>
+<p><span class="math display">\[
+F_{T_n}(t)=1-e^{-\lambda_n t}, \qquad t\geq0.
+\]</span></p>
+<p>Differentiating, the probability density function is</p>
+<p><span class="math display">\[
+f_{T_n}(t)=\lambda_n e^{-\lambda_n t},
+\qquad t\geq0.
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\boxed{T_n\sim \operatorname{Exponential}(\lambda_n).}
+\]</span></p>
+<p>The expected length of stay is</p>
+<p><span class="math display">\[
+E(T_n)=\frac{1}{\lambda_n}.
+\]</span></p>
+</section>
+<section id="pure-death-process" class="level3" data-number="6.9.2">
+<h3 data-number="6.9.2" class="anchored" data-anchor-id="pure-death-process"><span class="header-section-number">6.9.2</span> 2. Pure Death Process</h3>
+<p>Consider a pure death process with death rate <span class="math inline">\(\mu_n\)</span> when the process is in state <span class="math inline">\(n\)</span>.</p>
+<p>While the process is in state <span class="math inline">\(n\)</span>, the only possible event is a death, which causes the process to move from state <span class="math inline">\(n\)</span> to state <span class="math inline">\(n-1\)</span>.</p>
+<p>Let <span class="math inline">\(T_n\)</span> denote the length of stay in state <span class="math inline">\(n\)</span>.</p>
+<p>For a small time interval <span class="math inline">\(h\)</span>,</p>
+<p><span class="math display">\[
+P(T_n&gt;t+h\mid T_n&gt;t)
+=1-\mu_n h+o(h).
+\]</span></p>
+<p>Following the same argument as for the pure birth process,</p>
+<p><span class="math display">\[
+\frac{dS_n(t)}{dt}=-\mu_n S_n(t),
+\]</span></p>
+<p>where <span class="math inline">\(S_n(t)=P(T_n&gt;t)\)</span>, with <span class="math inline">\(S_n(0)=1\)</span>.</p>
+<p>Solving this differential equation gives</p>
+<p><span class="math display">\[
+S_n(t)=e^{-\mu_n t}.
+\]</span></p>
+<p>Therefore, the cumulative distribution function is</p>
+<p><span class="math display">\[
+F_{T_n}(t)=1-e^{-\mu_n t},
+\qquad t\geq0.
+\]</span></p>
+<p>Differentiating, the probability density function is</p>
+<p><span class="math display">\[
+f_{T_n}(t)=\mu_n e^{-\mu_n t},
+\qquad t\geq0.
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\boxed{T_n\sim \operatorname{Exponential}(\mu_n).}
+\]</span></p>
+<p>The expected length of stay is</p>
+<p><span class="math display">\[
+E(T_n)=\frac{1}{\mu_n}.
+\]</span></p>
+</section>
+<section id="birthdeath-process" class="level3" data-number="6.9.3">
+<h3 data-number="6.9.3" class="anchored" data-anchor-id="birthdeath-process"><span class="header-section-number">6.9.3</span> 3. Birth–Death Process</h3>
+<p>Consider a birth–death process with:</p>
 <ul>
-<li>In-class discussion</li>
+<li>Birth rate <span class="math inline">\(\lambda_n\)</span> when the process is in state <span class="math inline">\(n\)</span>.</li>
+<li>Death rate <span class="math inline">\(\mu_n\)</span> when the process is in state <span class="math inline">\(n\)</span>.</li>
 </ul>
+<p>While the process is in state <span class="math inline">\(n\)</span>, either a birth or a death can occur.</p>
+<p>Let <span class="math inline">\(T_n\)</span> denote the length of stay in state <span class="math inline">\(n\)</span>.</p>
+<p>For a small time interval <span class="math inline">\(h\)</span>,</p>
+<p><span class="math display">\[
+P(\text{birth in }h)=\lambda_n h+o(h),
+\]</span></p>
+<p>and</p>
+<p><span class="math display">\[
+P(\text{death in }h)=\mu_n h+o(h).
+\]</span></p>
+<p>Since a birth and a death are mutually exclusive events over this small interval,</p>
+<p><span class="math display">\[
+\begin{aligned}
+P(T_n&gt;t+h\mid T_n&gt;t)
+&amp;=1-(\lambda_n+\mu_n)h+o(h).
+\end{aligned}
+\]</span></p>
+<p>Hence,</p>
+<p><span class="math display">\[
+S_n(t+h)
+=S_n(t)\left[1-(\lambda_n+\mu_n)h+o(h)\right].
+\]</span></p>
+<p>Taking the limit as <span class="math inline">\(h\to0\)</span>, we obtain</p>
+<p><span class="math display">\[
+\frac{dS_n(t)}{dt}
+=-(\lambda_n+\mu_n)S_n(t).
+\]</span></p>
+<p>Using <span class="math inline">\(S_n(0)=1\)</span>, the solution is</p>
+<p><span class="math display">\[
+S_n(t)=e^{-(\lambda_n+\mu_n)t}.
+\]</span></p>
+<p>Therefore, the cumulative distribution function is</p>
+<p><span class="math display">\[
+F_{T_n}(t)
+=1-e^{-(\lambda_n+\mu_n)t},
+\qquad t\geq0.
+\]</span></p>
+<p>Differentiating, we obtain the probability density function:</p>
+<p><span class="math display">\[
+f_{T_n}(t)
+=(\lambda_n+\mu_n)e^{-(\lambda_n+\mu_n)t},
+\qquad t\geq0.
+\]</span></p>
+<p>Thus,</p>
+<p><span class="math display">\[
+\boxed{
+T_n\sim\operatorname{Exponential}(\lambda_n+\mu_n).
+}
+\]</span></p>
+<p>The expected length of stay is</p>
+<p><span class="math display">\[
+\boxed{
+E(T_n)=\frac{1}{\lambda_n+\mu_n}.
+}
+\]</span></p>
+</section>
+</section>
+<section id="summary" class="level2" data-number="6.10">
+<h2 data-number="6.10" class="anchored" data-anchor-id="summary"><span class="header-section-number">6.10</span> 4. Summary</h2>
+<p>The distribution of the length of stay in state <span class="math inline">\(n\)</span> is summarised below.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 30%">
+<col style="width: 38%">
+<col style="width: 30%">
+</colgroup>
+<thead>
+<tr class="header">
+<th style="text-align: left;">Process</th>
+<th style="text-align: center;">Total event rate</th>
+<th style="text-align: left;">Distribution of holding time</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td style="text-align: left;">Pure birth</td>
+<td style="text-align: center;"><span class="math inline">\(\lambda_n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Exp}(\lambda_n)\)</span></td>
+</tr>
+<tr class="even">
+<td style="text-align: left;">Pure death</td>
+<td style="text-align: center;"><span class="math inline">\(\mu_n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Exp}(\mu_n)\)</span></td>
+</tr>
+<tr class="odd">
+<td style="text-align: left;">Birth–death</td>
+<td style="text-align: center;"><span class="math inline">\(\lambda_n+\mu_n\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\operatorname{Exp}(\lambda_n+\mu_n)\)</span></td>
+</tr>
+</tbody>
+</table>
+<section id="important-observations" class="level3" data-number="6.10.1">
+<h3 data-number="6.10.1" class="anchored" data-anchor-id="important-observations"><span class="header-section-number">6.10.1</span> Important observations</h3>
+<p>The length of stay in state <span class="math inline">\(n\)</span> follows an exponential distribution with parameter equal to the total rate of events that cause the process to leave that state.</p>
+<p>In a birth–death process, the probability that the next transition is a birth is</p>
+<p><span class="math display">\[
+P(\text{birth next}\mid X(t)=n)
+=\frac{\lambda_n}{\lambda_n+\mu_n}.
+\]</span></p>
+<p>Similarly, the probability that the next transition is a death is</p>
+<p><span class="math display">\[
+P(\text{death next}\mid X(t)=n)
+=\frac{\mu_n}{\lambda_n+\mu_n}.
+\]</span></p>
+<p>These probabilities describe the <strong>type of the next transition</strong>, whereas the exponential distribution describes <strong>when the next transition occurs</strong>.</p>
 
 
+</section>
 </section>
 
 </main> <!-- /main -->

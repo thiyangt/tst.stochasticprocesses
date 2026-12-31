@@ -129,23 +129,130 @@ The SIR model description is extracted from [here](https://clas.ucdenver.edu/mar
 
 The above image is extracted from the paper "Sharma, V., & Sonwalkar, J. (2016). Predicting the Switching Intention of Cell-Phone Brands: Application of Markov Chain Models. Journal of Management Research and Analysis, 3(2), 95-100."
 
-### Macroeconomic Modeling – Analyzing business cycles and economic growth using Markov processes.
+# Applications of Stochastic Processes
 
-### Income Distribution – Modeling income mobility across different economic classes.
+Stochastic processes are used in many fields to model systems that evolve over time under uncertainty. The following examples illustrate applications in economics, finance, insurance and other disciplines.
 
-## Finance
+## 1. Economics
 
-### Stock Price Modeling – The Markov property is fundamental in models like the Black-Scholes model.
+### Macroeconomic Modelling
 
+- Modelling fluctuations in economic variables such as GDP, inflation and unemployment over time.
+- Analysing business cycles, including transitions between periods of economic expansion and recession.
+- Modelling changes in interest rates and economic growth under uncertainty.
 
-### Credit Ratings – Credit rating transitions of companies are often modeled using Markov chains.
+**Example:** Model an economy as moving between three states: expansion, recession and recovery, using a Markov chain.
 
-### Risk Management – Estimating probabilities of financial crises based on economic indicators.
+### Income Distribution and Mobility
 
-## Insurance
+- Modelling movements of individuals between income classes (low, middle and high income).
+- Studying the probability that an individual moves from one income category to another over time.
+- Analysing long-term income mobility and inequality.
 
-### Actuarial Science – Predicting claim occurrences and policyholder behavior.
+**Example:** Use a Markov chain to model the movement of households between different income groups over successive years.
 
-### Risk Analysis – Assessing life insurance risks with Markovian mortality models.
+## 2. Finance
 
-### Policyholder Behavior – Modeling lapse rates and claims under different conditions.
+### Stock Price Modelling
+
+- Modelling the random fluctuations of stock prices over time.
+- Predicting the possible future behaviour of asset prices under uncertainty.
+- Modelling stock price movements using geometric Brownian motion.
+
+**Example:** The Black--Scholes model assumes that the stock price follows a geometric Brownian motion.
+
+### Credit Rating Transitions
+
+- Modelling changes in the credit ratings of companies over time.
+- Estimating the probability that a company moves from one credit rating category to another.
+- Estimating the probability of default.
+
+**Example:** Use a Markov chain to model transitions between credit rating categories such as AAA, AA, A, BBB and default.
+
+### Financial Risk and Market Crashes
+
+- Modelling the occurrence of extreme financial events.
+- Analysing the arrival of financial crises or large market movements.
+- Estimating the probability of transitions between normal, volatile and crisis market conditions.
+
+**Example:** Model financial market conditions using a continuous-time Markov chain with states representing normal, volatile and crisis periods.
+
+## 3. Insurance and Actuarial Science
+
+### Insurance Claim Modelling
+
+- Modelling the number of insurance claims received over a given period.
+- Estimating the frequency of claims and the time between consecutive claims.
+- Modelling aggregate claim amounts.
+
+**Example:** Use a Poisson process to model the number of motor insurance claims received by an insurance company during a year.
+
+### Mortality and Life Insurance
+
+- Modelling the lifetime of individuals and the occurrence of deaths within a population.
+- Estimating survival probabilities and mortality rates.
+- Modelling transitions between different health states.
+
+**Example:** Use a continuous-time Markov chain to model transitions between healthy, ill and deceased states.
+
+### Policyholder Behaviour
+
+- Modelling changes in policyholder status over time.
+- Studying policy cancellations, renewals and claims.
+- Estimating the probability that a policyholder moves between active, lapsed and terminated policy states.
+
+**Example:** Use a continuous-time Markov chain to model transitions between active policy, lapsed policy and terminated policy states.
+
+## 4. Other Applications
+
+### Queueing Systems
+
+- Modelling customer arrivals and service times.
+- Estimating waiting times and queue lengths.
+- Analysing congestion in banks, hospitals and service centres.
+
+**Example:** Model customer arrivals at a bank using a Poisson process and the number of customers in the system using a birth--death process.
+
+### Epidemiology
+
+- Modelling the spread of infectious diseases over time.
+- Studying transitions between susceptible, infected and recovered individuals.
+- Predicting disease outbreaks and epidemic patterns.
+
+**Example:** Use a continuous-time Markov chain or a stochastic SIR model to study the spread of dengue.
+
+### Population Dynamics
+
+- Modelling population growth, births and deaths.
+- Studying changes in population size over time.
+- Analysing the extinction and survival of species.
+
+**Example:** Use a birth--death process to model the growth of a wildlife population.
+
+### Reliability Engineering
+
+- Modelling the occurrence of equipment failures.
+- Estimating the time until a machine or system fails.
+- Studying repair processes and system availability.
+
+**Example:** Model equipment failures using a Poisson process and transitions between working and failed states using a continuous-time Markov chain.
+
+## Summary
+
+The following table summarises some applications of stochastic processes and the corresponding models.
+
+| Application | Stochastic process | Example |
+|:---|:---|:---|
+| Business cycles | Markov chain | Expansion and recession |
+| Income mobility | Markov chain | Movement between income groups |
+| Stock prices | Geometric Brownian motion | Stock price fluctuations |
+| Credit ratings | Markov chain | Credit rating transitions |
+| Insurance claims | Poisson process | Number of claims |
+| Mortality | Survival process / CTMC | Time until death |
+| Policyholder behaviour | CTMC | Active and lapsed policies |
+| Queueing systems | Birth--death process | Customers in a bank |
+| Disease modelling | CTMC / stochastic SIR | Dengue transmission |
+| Population dynamics | Birth--death process | Wildlife population |
+| Reliability | Poisson process / CTMC | Equipment failures |
+
+**Important:** Not every stochastic process application is a Markov chain. For example, stock price modelling using geometric Brownian motion, insurance claim arrivals using a Poisson process, and population growth using a birth--death process illustrate different stochastic process models. This distinction highlights the broad scope of stochastic processes and their applications.

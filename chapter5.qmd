@@ -77,28 +77,326 @@ Show that the birth process, death process and birth-death process  are  Markov 
 
 Derive the distribution of length of stay (elapsed time between two consecutive occurrences ) for a birth, death and birth-death process.
 
-> Help 1
 
-**Important facts about the exponential distribution**
+### Help 1: Important Facts About the Exponential Distribution
 
-Fact 1:..................................
+#### Fact 1: Memoryless Property
 
-Fact 2:..................................
+If $T \sim \operatorname{Exp}(\lambda)$, then
 
-Fact 3:..................................
+$$$
+P(T>t+s\mid T>t)=P(T>s).
+$$$
 
-Fact 4:..................................
+This property is called the **memoryless property**, also known as the **lack of aging property** or **lack of memory**.
+
+The exponential distribution is the only continuous probability distribution with the memoryless property.
+
+The geometric distribution is the only discrete probability distribution with the memoryless property.
+
+**Proof:** In-class discussion.
+
+#### Fact 2: Distribution of the Minimum of Independent Exponential Random Variables
+
+Suppose that $T_i\sim\operatorname{Exp}(\lambda_i)$, for $i=1,2,\ldots,n$, and that $T_1,T_2,\ldots,T_n$ are independent.
+
+Then,
+
+$$$
+M=\min(T_1,T_2,\ldots,T_n)
+$$$
+
+has an exponential distribution with parameter $\sum_{i=1}^{n}\lambda_i$. That is,
+
+$$$
+M\sim\operatorname{Exp}\left(\sum_{i=1}^{n}\lambda_i\right).
+$$$
+
+**Proof:** In-class discussion.
+
+#### Fact 3: Probability That a Particular Exponential Random Variable Is the Minimum
+
+Suppose that $T_i\sim\operatorname{Exp}(\lambda_i)$, for $i=1,2,\ldots,n$, and that $T_1,T_2,\ldots,T_n$ are independent.
+
+Then,
+
+$$$
+P\left[T_j=\min(T_1,T_2,\ldots,T_n)\right]
+=
+\frac{\lambda_j}{\sum_{i=1}^{n}\lambda_i}.
+$$$
+
+**Proof:** In-class discussion.
+
+#### Fact 4: Residual Lifetime Property
+
+Suppose that $T_1\sim\operatorname{Exp}(\lambda)$ and let
+
+$$$
+T_2=T_1-k,
+$$$
+
+where $k>0$. Consider the event $T_1\geq k$.
+
+Then, for $t\geq 0$,
+
+$$$
+P(T_2>t\mid T_1\geq k)=P(T_1>t).
+$$$
+
+In other words, given that the exponential waiting time has already lasted at least $k$ time units, the remaining waiting time has the same exponential distribution as the original waiting time.
+
+**Proof:** In-class discussion.
 
 
-> Help 2
-
-**Distribution of length of stay - Continuous parameter Markov chain processes**
+## Help 2: Distribution of length of stay - Continuous parameter Markov chain processes
 
 
 Suppose that a continuous-time time-homogeneous Markov chain $\{N(t): t \geq 0\}$ enters state $i$ at some time, (say at time $s \geq 0$)) and let $T_i$ denote the amount of time that the process stays in state $i$. Then, for any $u > 0$
 
 $$P[T_i \geq u] = P[N(t)=i; s < t < s+u|N(s)=i)]$$ for any $s \geq 0$.
 
-## Instanttaneous Probability, Transition Probability, Probability Mass Function
+## Answer Discussion
 
-- In-class discussion
+We will go through the following answers. **We will review each answer critically rather than simply accepting.**
+
+*Distribution of the Length of Stay in Birth, Death and Birth–Death Processes*
+
+The **length of stay (holding time)** in a state is the elapsed time between two consecutive occurrences of events that change the state of a stochastic process.
+
+We derive the distribution of the length of stay for three types of continuous-time stochastic processes.
+
+### 1. Pure Birth Process
+
+Consider a pure birth process with birth rate $\lambda_n$ when the process is in state $n$.
+
+While the process is in state $n$, the only possible event is a birth, which causes the process to move from state $n$ to state $n+1$.
+
+Let $T_n$ denote the length of stay in state $n$.
+
+For a small time interval $h$,
+
+$$
+P(T_n>t+h\mid T_n>t)
+=1-\lambda_n h+o(h).
+$$
+
+Therefore,
+
+$$
+P(T_n>t+h)
+=P(T_n>t)(1-\lambda_n h+o(h)).
+$$
+
+Let $S_n(t)=P(T_n>t)$. Then,
+
+$$
+S_n(t+h)-S_n(t)
+=-\lambda_n hS_n(t)+o(h).
+$$
+
+Dividing by $h$ and taking the limit as $h\to0$,
+
+$$
+\frac{dS_n(t)}{dt}=-\lambda_n S_n(t).
+$$
+
+Using the initial condition $S_n(0)=1$, we obtain
+
+$$
+S_n(t)=e^{-\lambda_n t}.
+$$
+
+Hence, the cumulative distribution function is
+
+$$
+F_{T_n}(t)=1-e^{-\lambda_n t}, \qquad t\geq0.
+$$
+
+Differentiating, the probability density function is
+
+$$
+f_{T_n}(t)=\lambda_n e^{-\lambda_n t},
+\qquad t\geq0.
+$$
+
+Thus,
+
+$$
+\boxed{T_n\sim \operatorname{Exponential}(\lambda_n).}
+$$
+
+The expected length of stay is
+
+$$
+E(T_n)=\frac{1}{\lambda_n}.
+$$
+
+### 2. Pure Death Process
+
+Consider a pure death process with death rate $\mu_n$ when the process is in state $n$.
+
+While the process is in state $n$, the only possible event is a death, which causes the process to move from state $n$ to state $n-1$.
+
+Let $T_n$ denote the length of stay in state $n$.
+
+For a small time interval $h$,
+
+$$
+P(T_n>t+h\mid T_n>t)
+=1-\mu_n h+o(h).
+$$
+
+Following the same argument as for the pure birth process,
+
+$$
+\frac{dS_n(t)}{dt}=-\mu_n S_n(t),
+$$
+
+where $S_n(t)=P(T_n>t)$, with $S_n(0)=1$.
+
+Solving this differential equation gives
+
+$$
+S_n(t)=e^{-\mu_n t}.
+$$
+
+Therefore, the cumulative distribution function is
+
+$$
+F_{T_n}(t)=1-e^{-\mu_n t},
+\qquad t\geq0.
+$$
+
+Differentiating, the probability density function is
+
+$$
+f_{T_n}(t)=\mu_n e^{-\mu_n t},
+\qquad t\geq0.
+$$
+
+Thus,
+
+$$
+\boxed{T_n\sim \operatorname{Exponential}(\mu_n).}
+$$
+
+The expected length of stay is
+
+$$
+E(T_n)=\frac{1}{\mu_n}.
+$$
+
+### 3. Birth–Death Process
+
+Consider a birth–death process with:
+
+- Birth rate $\lambda_n$ when the process is in state $n$.
+- Death rate $\mu_n$ when the process is in state $n$.
+
+While the process is in state $n$, either a birth or a death can occur.
+
+Let $T_n$ denote the length of stay in state $n$.
+
+For a small time interval $h$,
+
+$$
+P(\text{birth in }h)=\lambda_n h+o(h),
+$$
+
+and
+
+$$
+P(\text{death in }h)=\mu_n h+o(h).
+$$
+
+Since a birth and a death are mutually exclusive events over this small interval,
+
+$$
+\begin{aligned}
+P(T_n>t+h\mid T_n>t)
+&=1-(\lambda_n+\mu_n)h+o(h).
+\end{aligned}
+$$
+
+Hence,
+
+$$
+S_n(t+h)
+=S_n(t)\left[1-(\lambda_n+\mu_n)h+o(h)\right].
+$$
+
+Taking the limit as $h\to0$, we obtain
+
+$$
+\frac{dS_n(t)}{dt}
+=-(\lambda_n+\mu_n)S_n(t).
+$$
+
+Using $S_n(0)=1$, the solution is
+
+$$
+S_n(t)=e^{-(\lambda_n+\mu_n)t}.
+$$
+
+Therefore, the cumulative distribution function is
+
+$$
+F_{T_n}(t)
+=1-e^{-(\lambda_n+\mu_n)t},
+\qquad t\geq0.
+$$
+
+Differentiating, we obtain the probability density function:
+
+$$
+f_{T_n}(t)
+=(\lambda_n+\mu_n)e^{-(\lambda_n+\mu_n)t},
+\qquad t\geq0.
+$$
+
+Thus,
+
+$$
+\boxed{
+T_n\sim\operatorname{Exponential}(\lambda_n+\mu_n).
+}
+$$
+
+The expected length of stay is
+
+$$
+\boxed{
+E(T_n)=\frac{1}{\lambda_n+\mu_n}.
+}
+$$
+
+## 4. Summary
+
+The distribution of the length of stay in state $n$ is summarised below.
+
+| Process | Total event rate | Distribution of holding time |
+|:---|:---:|:---|
+| Pure birth | $\lambda_n$ | $\operatorname{Exp}(\lambda_n)$ |
+| Pure death | $\mu_n$ | $\operatorname{Exp}(\mu_n)$ |
+| Birth–death | $\lambda_n+\mu_n$ | $\operatorname{Exp}(\lambda_n+\mu_n)$ |
+
+### Important observations
+
+The length of stay in state $n$ follows an exponential distribution with parameter equal to the total rate of events that cause the process to leave that state.
+
+In a birth–death process, the probability that the next transition is a birth is
+
+$$
+P(\text{birth next}\mid X(t)=n)
+=\frac{\lambda_n}{\lambda_n+\mu_n}.
+$$
+
+Similarly, the probability that the next transition is a death is
+
+$$
+P(\text{death next}\mid X(t)=n)
+=\frac{\mu_n}{\lambda_n+\mu_n}.
+$$
+
+These probabilities describe the **type of the next transition**, whereas the exponential distribution describes **when the next transition occurs**.
