@@ -90,21 +90,61 @@
     ]
   },
   {
-    "objectID": "intro.html#sample-path-trajectory-of-a-stochastic-process",
-    "href": "intro.html#sample-path-trajectory-of-a-stochastic-process",
+    "objectID": "intro.html#classification-of-stochastic-processes",
+    "href": "intro.html#classification-of-stochastic-processes",
     "title": "1  Introduction",
-    "section": "1.8 Sample path (trajectory) of a stochastic process",
-    "text": "1.8 Sample path (trajectory) of a stochastic process\nThe function \\(t \\rightarrow X_t(\\omega)\\) (\\(t \\rightarrow X(t)(\\omega)\\)) is called a sample path of the stochastic process. For each\nExample:",
+    "section": "1.8 Classification of Stochastic Processes",
+    "text": "1.8 Classification of Stochastic Processes\nA stochastic process can be classified according to two characteristics:\n\nParameter space: Whether the parameter (usually time) is discrete or continuous.\nState space: Whether the values taken by the stochastic process are discrete or continuous.\n\nBased on these two characteristics, stochastic processes can be classified into four categories.\n\n\n\nParameter space (Time)\nState space\nType of stochastic process\n\n\n\n\nDiscrete\nDiscrete\nDiscrete-time, discrete-state\n\n\nDiscrete\nContinuous\nDiscrete-time, continuous-state\n\n\nContinuous\nDiscrete\nContinuous-time, discrete-state\n\n\nContinuous\nContinuous\nContinuous-time, continuous-state",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
     ]
   },
   {
-    "objectID": "intro.html#types-of-stochastic-processes",
-    "href": "intro.html#types-of-stochastic-processes",
+    "objectID": "intro.html#discrete-time-discrete-state-stochastic-processes",
+    "href": "intro.html#discrete-time-discrete-state-stochastic-processes",
     "title": "1  Introduction",
-    "section": "1.9 Types of Stochastic Processes",
-    "text": "1.9 Types of Stochastic Processes\nDepending on the parameter space and state space we can define four type of stochastic processes.\n1. Discrete-Parameter Discrete-State Space Stochastic Processes:\n\nParameter Space: Discrete\nState Space: Discrete\nExamples: Assessment of crop condition during routine field inspections in agriculture is categorized as: healthy, pest-infested, diseased, damaged. These field inspections are typically conducted at regular intervals, such as once a week\n\n2. Continuous-Parameter Discrete-State Space Stochastic Processes:\n\nParameter Space: Continuous\nState Space: Discrete\nExamples:\n\n3. Discrete-Parameter Continous-State Space Stochastic Processes:\n\nParameter Space: Discrete\nState Space: Continuous\nExamples:\n\n4. Continuous-Parameter Continuous-State Space Stochastic Processes:\n\nParameter Space: Continuous\nState Space: Continuous\nExamples:",
+    "section": "1.9 1. Discrete-Time, Discrete-State Stochastic Processes",
+    "text": "1.9 1. Discrete-Time, Discrete-State Stochastic Processes\nA stochastic process is classified as a discrete-time, discrete-state stochastic process when both its parameter space and state space are discrete.\nThe process is observed at distinct time points, and it can take values from a finite or countably infinite set.\nMathematically, the process can be represented as\n\\[\n\\{X_n;n=0,1,2,\\ldots\\},\n\\]\nwhere the parameter space is discrete and the state space may be represented by\n\\[\nS=\\{0,1,2,\\ldots\\}.\n\\]\nExample: Number of defective products\nConsider a manufacturing company that records the number of defective products identified during a daily quality inspection.\nLet \\(X_n\\) denote the number of defective products identified on day \\(n\\).\n\nThe parameter space consists of discrete time points (days).\nThe state space consists of nonnegative integers.\n\nTherefore, this is a discrete-time, discrete-state stochastic process.\nOther examples include:\n\nNumber of customers in a shop recorded at the end of each hour.\nNumber of rainy days in each month.\nNumber of students absent from a lecture recorded daily.\nAssessment of crop condition during routine field inspections in agriculture is categorized as: healthy, pest-infested, diseased, damaged. These field inspections are typically conducted at regular intervals, such as once a week",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "intro.html#discrete-time-continuous-state-stochastic-processes",
+    "href": "intro.html#discrete-time-continuous-state-stochastic-processes",
+    "title": "1  Introduction",
+    "section": "1.10 2. Discrete-Time, Continuous-State Stochastic Processes",
+    "text": "1.10 2. Discrete-Time, Continuous-State Stochastic Processes\nA stochastic process is classified as a discrete-time, continuous-state stochastic process when the parameter space is discrete but the state space is continuous.\nThe process is observed at distinct time points, but the values it takes can be any real number within a specified range.\nMathematically, the process can be represented as\n\\[\n\\{X_n;n=0,1,2,\\ldots\\},\n\\]\nwhere the state space is a subset of the real numbers, typically\n\\[\nS\\subseteq\\mathbb{R}.\n\\]\nExample: Daily temperature measurements\nConsider a meteorological station that records the average air temperature at the end of each day.\nLet \\(X_n\\) denote the average temperature recorded on day \\(n\\).\n\nThe parameter space consists of discrete time points (days).\nThe state space consists of continuous numerical values, such as \\(25.4^\\circ C\\), \\(26.1^\\circ C\\), and \\(27.8^\\circ C\\).\n\nTherefore, this is a discrete-time, continuous-state stochastic process.\nOther examples include:\n\nDaily rainfall measurements.\nMonthly average exchange rates.\nWeekly average stock prices.\nAnnual measurements of crop yield per hectare.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "intro.html#continuous-time-discrete-state-stochastic-processes",
+    "href": "intro.html#continuous-time-discrete-state-stochastic-processes",
+    "title": "1  Introduction",
+    "section": "1.11 3. Continuous-Time, Discrete-State Stochastic Processes",
+    "text": "1.11 3. Continuous-Time, Discrete-State Stochastic Processes\nA stochastic process is classified as a continuous-time, discrete-state stochastic process when the parameter space is continuous but the state space is discrete.\nThe process evolves continuously over time and takes values from a finite or countably infinite set.\nMathematically, the process can be represented as\n\\[\n\\{X(t);t\\geq 0\\},\n\\]\nwhere the state space may be\n\\[\nS=\\{0,1,2,\\ldots\\}.\n\\]\nExample: Number of customer arrivals\nConsider a bank where customers arrive at different times throughout the day.\nLet \\(N(t)\\) denote the total number of customers who have arrived at the bank by time \\(t\\).\n\nThe parameter space is continuous because customers can arrive at any instant of time.\nThe state space is discrete because the number of arrivals can only be a nonnegative integer.\n\nTherefore, this is a continuous-time, discrete-state stochastic process.\nA Poisson process is an important example of this type of stochastic process.\nOther examples include:\n\nNumber of telephone calls received by a call centre over time.\nNumber of patients arriving at a hospital emergency unit.\nNumber of customers waiting in a service queue.\nNumber of machine failures occurring over time.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "intro.html#continuous-time-continuous-state-stochastic-processes",
+    "href": "intro.html#continuous-time-continuous-state-stochastic-processes",
+    "title": "1  Introduction",
+    "section": "1.12 4. Continuous-Time, Continuous-State Stochastic Processes",
+    "text": "1.12 4. Continuous-Time, Continuous-State Stochastic Processes\nA stochastic process is classified as a continuous-time, continuous-state stochastic process when both its parameter space and state space are continuous.\nThe process evolves continuously over time and can take any real value within its state space.\nMathematically, the process can be represented as\n\\[\n\\{X(t);t\\geq 0\\},\n\\]\nwhere\n\\[\nS\\subseteq\\mathbb{R}.\n\\]\nExample: Brownian motion\nBrownian motion is a continuous-time, continuous-state stochastic process used to describe random movements over time.\nLet \\(W(t)\\) represent the position of a particle undergoing Brownian motion at time \\(t\\).\n\nThe parameter space is continuous because the process is defined for every \\(t\\geq 0\\).\nThe state space is continuous because the position can take any real value.\n\nTherefore, Brownian motion is a continuous-time, continuous-state stochastic process.\nOther examples include:\n\nContinuous-time models of stock price movements.\nFluctuations in the temperature of a chemical reactor.\nContinuous-time models of water levels in a reservoir.\nRandom fluctuations in the concentration of a chemical substance.\n\nSummary\nThe four categories of stochastic processes can be distinguished by examining whether their parameter space and state space are discrete or continuous.\n\n\n\n\n\n\n\n\n\nType\nParameter space\nState space\nExample\n\n\n\n\nDiscrete-time, discrete-state\nDiscrete\nDiscrete\nDaily number of defective products\n\n\nDiscrete-time, continuous-state\nDiscrete\nContinuous\nDaily average temperature\n\n\nContinuous-time, discrete-state\nContinuous\nDiscrete\nNumber of customer arrivals\n\n\nContinuous-time, continuous-state\nContinuous\nContinuous\nBrownian motion\n\n\n\nImportant: The distinction between discrete and continuous time is different from the distinction between discrete and continuous state space. A process may have a continuous parameter space but a discrete state space, or a discrete parameter space but a continuous state space.",
+    "crumbs": [
+      "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
+    ]
+  },
+  {
+    "objectID": "intro.html#sample-path-trajectory-of-a-stochastic-process",
+    "href": "intro.html#sample-path-trajectory-of-a-stochastic-process",
+    "title": "1  Introduction",
+    "section": "1.13 Sample Path (Trajectory) of a Stochastic Process",
+    "text": "1.13 Sample Path (Trajectory) of a Stochastic Process\nA sample path, also known as a trajectory, is the realisation of a stochastic process over time for a particular outcome of the underlying random experiment.\nLet \\(\\{X_t;t\\in T\\}\\) be a stochastic process defined on a probability space \\((\\Omega,\\mathcal{F},P)\\).\nFor a fixed outcome \\(\\omega\\in\\Omega\\), the function\n\\[\nt\\longrightarrow X_t(\\omega)\n\\]\nis called a sample path or trajectory of the stochastic process.\nIn other words, for each fixed outcome \\(\\omega\\), we obtain a function of time that describes how the process evolves over time.\nDifferent outcomes \\(\\omega\\) generally produce different sample paths.\n\n1.13.1 Example: Daily Temperature\nSuppose that \\(X_t\\) represents the temperature (in degrees Celsius) recorded at a weather station at time \\(t\\), where \\(t=1,2,\\ldots,5\\) represents five consecutive days.\nConsider the following three possible sample paths:\n\n\n\nDay (\\(t\\))\nSample path 1\nSample path 2\nSample path 3\n\n\n\n\n1\n25.2\n26.1\n24.8\n\n\n2\n26.4\n25.7\n25.5\n\n\n3\n27.1\n26.8\n26.2\n\n\n4\n25.9\n27.2\n25.7\n\n\n5\n26.7\n26.3\n27.0\n\n\n\nEach column represents one possible realisation of the stochastic process.\nFor example, the first sample path is\n\\[\nX_1(\\omega_1)=25.2,\\quad\nX_2(\\omega_1)=26.4,\\quad\n\\ldots,\\quad\nX_5(\\omega_1)=26.7.\n\\]\nSimilarly, the second and third columns represent sample paths corresponding to different outcomes.\nImportant distinction:\n\nA stochastic process describes the collection of random variables over time.\nA sample path describes one particular realisation of that process over time.\n\nThus, a stochastic process can generate many possible sample paths.\n\n\n1.13.2 Sample Paths of a Poisson Process\nConsider a Poisson process \\(\\{N(t);t\\geq 0\\}\\) representing the number of customers arriving at a bank over time.\nDifferent realisations of the arrival process produce different sample paths. Each sample path is a non-decreasing step function because the number of arrivals can increase by one at an arrival time but cannot decrease.\nFor a Poisson process, the sample path starts at zero:\n\\[\nN(0)=0.\n\\]\nThe process remains constant between successive arrivals and increases whenever a new arrival occurs. We will learn more about this later.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
     ]
@@ -113,8 +153,8 @@
     "objectID": "intro.html#stochastic-proceses-vs-time-series",
     "href": "intro.html#stochastic-proceses-vs-time-series",
     "title": "1  Introduction",
-    "section": "1.10 Stochastic proceses vs Time series",
-    "text": "1.10 Stochastic proceses vs Time series\nFigure Figure 1.1 shows a weekly dengue cases in Sri Lanka from 2006 - Week 52 to 2023 - Week 8. The data are available in the denguedatahub package in R (dengudatahub?). The first few rows of the dataset is shown below.\n\n\n\n\n\nyear\nweek\nstart.date\nend.date\ndistrict\ncases\n\n\n\n\n2006\n52\n12/23/2006\n12/29/2006\nColombo\n71\n\n\n2007\n1\n12/30/2006\n1/5/2007\nColombo\n40\n\n\n2007\n2\n1/6/2007\n1/12/2007\nColombo\n43\n\n\n2007\n3\n1/13/2007\n1/19/2007\nColombo\n38\n\n\n2007\n4\n1/20/2007\n1/26/2007\nColombo\n52\n\n\n2007\n5\n1/27/2007\n2/2/2007\nColombo\n69\n\n\n\n\n\nLet’s define the set of random variables as follows:\n\\(X_0\\) - Cases of dengue during the fifty second week of 2006\n\\(X_1\\) - Cases of dengue during the first week of 2007\n\\(X_2\\) - Cases of dengue during the second week of 2007\n.\n.\n.\nDo you consider Figure 1.1 as a visual representation of the above Stochastic Process?\n\n\n\n\n\n\n\n\nFigure 1.1: Weekly dengue cases in Sri Lanka from 2007 to 2023 August\n\n\n\n\n\nThe answer is “No”. Figure 1.1 is not a visual representation of the stochastic process. It is a realization of the above stochastic process. According to the data set in the fifty second week of 2006, there were 76 cases were reported. This is the observed value of the random variable \\(X_0\\). Similarly, the observed value of the random variable \\(X_1\\) is 40. Hence, Figure 1.1 represents the set of observed values of the the stochastic process. This is called a time series. “In other words, time series is a realization of a stochastic process. When we say a time series is a realization, we mean that it represents a specific outcome or path or trajectory of a stochastic process. A realization is essentially a particular observed sequence of values that the process can take. Therefore, when we say a time series is a realization of a stochastic process, we are highlighting that the observed sequence of data points in a time series is one possible outcome of a random process that unfolds over time. The stochastic nature implies that, even though the underlying process has certain statistical properties, the specific values observed at any given point in time are not predetermined and can exhibit variability.",
+    "section": "1.14 Stochastic proceses vs Time series",
+    "text": "1.14 Stochastic proceses vs Time series\nFigure Figure 1.1 shows a weekly dengue cases in Sri Lanka from 2006 - Week 52 to 2023 - Week 8. The data are available in the denguedatahub package in R (dengudatahub?). The first few rows of the dataset is shown below.\n\n\n\n\n\nyear\nweek\nstart.date\nend.date\ndistrict\ncases\n\n\n\n\n2006\n52\n12/23/2006\n12/29/2006\nColombo\n71\n\n\n2007\n1\n12/30/2006\n1/5/2007\nColombo\n40\n\n\n2007\n2\n1/6/2007\n1/12/2007\nColombo\n43\n\n\n2007\n3\n1/13/2007\n1/19/2007\nColombo\n38\n\n\n2007\n4\n1/20/2007\n1/26/2007\nColombo\n52\n\n\n2007\n5\n1/27/2007\n2/2/2007\nColombo\n69\n\n\n\n\n\nLet’s define the set of random variables as follows:\n\\(X_0\\) - Cases of dengue during the fifty second week of 2006\n\\(X_1\\) - Cases of dengue during the first week of 2007\n\\(X_2\\) - Cases of dengue during the second week of 2007\n.\n.\n.\nDo you consider Figure 1.1 as a visual representation of the above Stochastic Process?\n\n\n\n\n\n\n\n\nFigure 1.1: Weekly dengue cases in Sri Lanka from 2007 to 2023 August\n\n\n\n\n\nThe answer is “No”. Figure 1.1 is not a visual representation of the stochastic process. It is a realization of the above stochastic process. According to the data set in the fifty second week of 2006, there were 76 cases were reported. This is the observed value of the random variable \\(X_0\\). Similarly, the observed value of the random variable \\(X_1\\) is 40. Hence, Figure 1.1 represents the set of observed values of the the stochastic process. This is called a time series. “In other words, time series is a realization of a stochastic process. When we say a time series is a realization, we mean that it represents a specific outcome or path or trajectory of a stochastic process. A realization is essentially a particular observed sequence of values that the process can take. Therefore, when we say a time series is a realization of a stochastic process, we are highlighting that the observed sequence of data points in a time series is one possible outcome of a random process that unfolds over time. The stochastic nature implies that, even though the underlying process has certain statistical properties, the specific values observed at any given point in time are not predetermined and can exhibit variability.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
     ]
@@ -123,8 +163,8 @@
     "objectID": "intro.html#stochastic-process-vs-a-deterministic-process",
     "href": "intro.html#stochastic-process-vs-a-deterministic-process",
     "title": "1  Introduction",
-    "section": "1.11 Stochastic process vs a deterministic process",
-    "text": "1.11 Stochastic process vs a deterministic process\nConsider the following data generating process and its visual representation. Let’s define the set of random variables as follows:\n\\(X_0\\) - value at time \\(t=1\\)\n\\(X_1\\) - value at time \\(t=2\\)\n\\(X_2\\) - value at time \\(t=3\\)\n.\n.\n.\nDo you consider Figure 1.2 as a realization of a stochastic process?\n\nt &lt;- 1:100\nxt &lt;- sin(2*pi*t)\ndf &lt;- data.frame(xt=xt, t=t)\nggplot(data=df, aes(x=t, y=xt)) + \n  geom_point() + \n  geom_line()\n\n\n\n\n\n\n\nFigure 1.2: Visual representation of data\n\n\n\n\n\nThe answer is “No”. The reason is when you observe the above R-code you can see the values are generated based on the function \\(\\sin(2 \\pi t)\\). Hence, there is no randomness associated with he random variables. This type of process is called a deterministic process.",
+    "section": "1.15 Stochastic process vs a deterministic process",
+    "text": "1.15 Stochastic process vs a deterministic process\nConsider the following data generating process and its visual representation. Let’s define the set of random variables as follows:\n\\(X_0\\) - value at time \\(t=1\\)\n\\(X_1\\) - value at time \\(t=2\\)\n\\(X_2\\) - value at time \\(t=3\\)\n.\n.\n.\nDo you consider Figure 1.2 as a realization of a stochastic process?\n\nt &lt;- 1:100\nxt &lt;- sin(2*pi*t)\ndf &lt;- data.frame(xt=xt, t=t)\nggplot(data=df, aes(x=t, y=xt)) + \n  geom_point() + \n  geom_line()\n\n\n\n\n\n\n\nFigure 1.2: Visual representation of data\n\n\n\n\n\nThe answer is “No”. The reason is when you observe the above R-code you can see the values are generated based on the function \\(\\sin(2 \\pi t)\\). Hence, there is no randomness associated with he random variables. This type of process is called a deterministic process.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
     ]
@@ -133,8 +173,8 @@
     "objectID": "intro.html#applications-of-stochastic-processes",
     "href": "intro.html#applications-of-stochastic-processes",
     "title": "1  Introduction",
-    "section": "1.12 Applications of stochastic processes",
-    "text": "1.12 Applications of stochastic processes\nStudent Assignment: Applications of Stochastic Processes\nTitle: Exploring Stochastic Processes in Real-World Applications\nObjective:\nTo identify how stochastic processes are used to model real-world phenomena, understand the role of randomness and time, and explain the practical importance of stochastic modelling.\nAssignment instructions:\nSelect one real-world application where stochastic processes are used. Investigate the application and prepare a short report explaining how stochastic processes help understand or model the phenomenon.\nSuggested application areas:\n\nPublic health Modelling: the spread of dengue or COVID-19\nWeather and climate: Daily rainfall or temperature patterns\nFinance: Stock price movements\nEcology: Animal movement and migration\nPopulation studies: Population growth and birth–death processes\nBusiness: Customer arrivals and waiting times\nEngineering: Reliability and system failures\nComputer science: Internet traffic and network congestion\nTransportation: Vehicle arrivals and traffic flow\nInsurance: Modelling insurance claims\n\nQuestions to address\n\nIntroduction: Describe the real-world phenomenon you selected.\nRandomness: Why is this phenomenon considered random?\nTime: How does the phenomenon evolve over time?\nStochastic process: What stochastic process or model is suitable for describing the phenomenon? For example, Markov chain, Poisson process, random walk or Brownian motion.\nApplication: How is the stochastic process used in practice?\nDecision-making: What insights can be obtained using this model?\nLimitations: What are the limitations of using a stochastic process to represent this phenomenon?",
+    "section": "1.16 Applications of stochastic processes",
+    "text": "1.16 Applications of stochastic processes\nStudent Assignment: Applications of Stochastic Processes\nTitle: Exploring Stochastic Processes in Real-World Applications\nObjective:\nTo identify how stochastic processes are used to model real-world phenomena, understand the role of randomness and time, and explain the practical importance of stochastic modelling.\nAssignment instructions:\nSelect one real-world application where stochastic processes are used. Investigate the application and prepare a short report explaining how stochastic processes help understand or model the phenomenon.\nSuggested application areas:\n\nPublic health Modelling: the spread of dengue or COVID-19\nWeather and climate: Daily rainfall or temperature patterns\nFinance: Stock price movements\nEcology: Animal movement and migration\nPopulation studies: Population growth and birth–death processes\nBusiness: Customer arrivals and waiting times\nEngineering: Reliability and system failures\nComputer science: Internet traffic and network congestion\nTransportation: Vehicle arrivals and traffic flow\nInsurance: Modelling insurance claims\n\nQuestions to address\n\nIntroduction: Describe the real-world phenomenon you selected.\nRandomness: Why is this phenomenon considered random?\nTime: How does the phenomenon evolve over time?\nStochastic process: What stochastic process or model is suitable for describing the phenomenon? For example, Markov chain, Poisson process, random walk or Brownian motion.\nApplication: How is the stochastic process used in practice?\nDecision-making: What insights can be obtained using this model?\nLimitations: What are the limitations of using a stochastic process to represent this phenomenon?",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
     ]
@@ -143,8 +183,8 @@
     "objectID": "intro.html#a-brief-history-of-stochastic-processes",
     "href": "intro.html#a-brief-history-of-stochastic-processes",
     "title": "1  Introduction",
-    "section": "1.13 A Brief History of Stochastic Processes",
-    "text": "1.13 A Brief History of Stochastic Processes\nThe development of stochastic processes is closely connected to the history of probability theory, mathematics, physics, biology and economics.\nHere is a chronological account of some important milestones.\n1654 – Foundations of probability theory\nBlaise Pascal and Pierre de Fermat developed foundational ideas in probability through their correspondence on gambling problems. These developments helped establish the mathematical foundations needed for studying random phenomena.\n1713 – The law of large numbers\nJacob Bernoulli published Ars Conjectandi, which presented an early formal version of the law of large numbers. This established an important connection between probability and long-run behaviour.\n1900 – Random processes in finance\nLouis Bachelier introduced a mathematical model of stock price movements in his doctoral thesis Théorie de la spéculation. His work anticipated important ideas in the theory of Brownian motion and mathematical finance.\n1906 – Markov chains\nAndrey Markov developed the mathematical theory of dependent random sequences. His work introduced what are now known as Markov chains, where the future state depends on the current state rather than the entire past history.\n1920s – Mathematical foundations of Brownian motion\nNorbert Wiener developed a rigorous mathematical construction of Brownian motion, leading to the Wiener process, a fundamental continuous-time stochastic process.\n1933 – Axiomatic foundations of probability\nAndrey Kolmogorov published Grundbegriffe der Wahrscheinlichkeitsrechnung (Foundations of the Theory of Probability). His axiomatic formulation provided a rigorous mathematical foundation for modern probability theory and stochastic processes.\n1940s–1950s – Modern stochastic process theory\nJoseph L. Doob made major contributions to the rigorous mathematical theory of stochastic processes, including martingales, conditional expectation and the foundations of modern probability.\n**1940s onwards – Stochastic calculus88\nKiyosi Itô developed stochastic calculus, particularly the Itô integral and Itô’s formula. These tools became fundamental in mathematical finance, physics and stochastic differential equations.",
+    "section": "1.17 A Brief History of Stochastic Processes",
+    "text": "1.17 A Brief History of Stochastic Processes\nThe development of stochastic processes is closely connected to the history of probability theory, mathematics, physics, biology and economics.\nHere is a chronological account of some important milestones.\n1654 – Foundations of probability theory\nBlaise Pascal and Pierre de Fermat developed foundational ideas in probability through their correspondence on gambling problems. These developments helped establish the mathematical foundations needed for studying random phenomena.\n1713 – The law of large numbers\nJacob Bernoulli published Ars Conjectandi, which presented an early formal version of the law of large numbers. This established an important connection between probability and long-run behaviour.\n1900 – Random processes in finance\nLouis Bachelier introduced a mathematical model of stock price movements in his doctoral thesis Théorie de la spéculation. His work anticipated important ideas in the theory of Brownian motion and mathematical finance.\n1906 – Markov chains\nAndrey Markov developed the mathematical theory of dependent random sequences. His work introduced what are now known as Markov chains, where the future state depends on the current state rather than the entire past history.\n1920s – Mathematical foundations of Brownian motion\nNorbert Wiener developed a rigorous mathematical construction of Brownian motion, leading to the Wiener process, a fundamental continuous-time stochastic process.\n1933 – Axiomatic foundations of probability\nAndrey Kolmogorov published Grundbegriffe der Wahrscheinlichkeitsrechnung (Foundations of the Theory of Probability). His axiomatic formulation provided a rigorous mathematical foundation for modern probability theory and stochastic processes.\n1940s–1950s – Modern stochastic process theory\nJoseph L. Doob made major contributions to the rigorous mathematical theory of stochastic processes, including martingales, conditional expectation and the foundations of modern probability.\n**1940s onwards – Stochastic calculus88\nKiyosi Itô developed stochastic calculus, particularly the Itô integral and Itô’s formula. These tools became fundamental in mathematical finance, physics and stochastic differential equations.",
     "crumbs": [
       "<span class='chapter-number'>1</span>  <span class='chapter-title'>Introduction</span>"
     ]
@@ -484,7 +524,7 @@
     "href": "practical1.html#package",
     "title": "3  Practical",
     "section": "",
-    "text": "3.1.1 n-step transition probability matrix\n\nlibrary(stochastic)\nx &lt;- c(0.2,0.8,0.4,0.6)\nnstepmat(x, 2, 3)\n\n[1] \"The one-step transition probability matrix is:\"\n     [,1] [,2]\n[1,]  0.2  0.8\n[2,]  0.4  0.6\n[1] \"The 3 -step transition probability matrix is:\"\n      [,1]  [,2]\n[1,] 0.328 0.672\n[2,] 0.336 0.664\n\n\n\nnstepmat(x, 2, 13)\n\n[1] \"The one-step transition probability matrix is:\"\n     [,1] [,2]\n[1,]  0.2  0.8\n[2,]  0.4  0.6\n[1] \"The 13 -step transition probability matrix is:\"\n          [,1]      [,2]\n[1,] 0.3333333 0.6666667\n[2,] 0.3333333 0.6666667\n\n\n\n\n3.1.2 Compute stationary probabilities\n\nmat &lt;- matrix(c(0.5, 0.5, 0.7, 0.3), byrow=TRUE, ncol=2)\nstationary_prob(onestep=mat)\n\n[1] 0.5833333 0.4166667\n\n\n\n\n3.1.3 Simulate a Markov Chain process\n\ninit &lt;- c(0.1, 0.9)\nmat &lt;- matrix(c(0.5, 0.5, 0.7, 0.3), byrow=TRUE, ncol=2)\nsimmarkov(init, mat, 100, c(\"Rainy\", \"Sunny\"))\n\n  [1] \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Sunny\"\n [10] \"Rainy\" \"Rainy\" \"Sunny\" \"Sunny\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\"\n [19] \"Rainy\" \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\"\n [28] \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\" \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\"\n [37] \"Sunny\" \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\"\n [46] \"Rainy\" \"Rainy\" \"Sunny\" \"Sunny\" \"Rainy\" \"Sunny\" \"Sunny\" \"Rainy\" \"Sunny\"\n [55] \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\"\n [64] \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\"\n [73] \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Sunny\" \"Sunny\"\n [82] \"Rainy\" \"Rainy\" \"Sunny\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\"\n [91] \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\"\n[100] \"Rainy\" \"Rainy\"",
+    "text": "3.1.1 n-step transition probability matrix\n\nlibrary(stochastic)\nx &lt;- c(0.2,0.8,0.4,0.6)\nnstepmat(x, 2, 3)\n\n[1] \"The one-step transition probability matrix is:\"\n     [,1] [,2]\n[1,]  0.2  0.8\n[2,]  0.4  0.6\n[1] \"The 3 -step transition probability matrix is:\"\n      [,1]  [,2]\n[1,] 0.328 0.672\n[2,] 0.336 0.664\n\n\n\nnstepmat(x, 2, 13)\n\n[1] \"The one-step transition probability matrix is:\"\n     [,1] [,2]\n[1,]  0.2  0.8\n[2,]  0.4  0.6\n[1] \"The 13 -step transition probability matrix is:\"\n          [,1]      [,2]\n[1,] 0.3333333 0.6666667\n[2,] 0.3333333 0.6666667\n\n\n\n\n3.1.2 Compute stationary probabilities\n\nmat &lt;- matrix(c(0.5, 0.5, 0.7, 0.3), byrow=TRUE, ncol=2)\nstationary_prob(onestep=mat)\n\n[1] 0.5833333 0.4166667\n\n\n\n\n3.1.3 Simulate a Markov Chain process\n\ninit &lt;- c(0.1, 0.9)\nmat &lt;- matrix(c(0.5, 0.5, 0.7, 0.3), byrow=TRUE, ncol=2)\nsimmarkov(init, mat, 100, c(\"Rainy\", \"Sunny\"))\n\n  [1] \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\" \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\" \"Sunny\"\n [10] \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\" \"Sunny\" \"Sunny\" \"Sunny\"\n [19] \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Sunny\" \"Rainy\"\n [28] \"Sunny\" \"Sunny\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\"\n [37] \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Sunny\" \"Rainy\" \"Rainy\"\n [46] \"Sunny\" \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\"\n [55] \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Sunny\"\n [64] \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\"\n [73] \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\"\n [82] \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\" \"Rainy\" \"Rainy\" \"Sunny\" \"Rainy\"\n [91] \"Sunny\" \"Rainy\" \"Sunny\" \"Rainy\" \"Sunny\" \"Sunny\" \"Sunny\" \"Rainy\" \"Sunny\"\n[100] \"Sunny\" \"Rainy\"",
     "crumbs": [
       "<span class='chapter-number'>3</span>  <span class='chapter-title'>Practical</span>"
     ]
@@ -520,193 +560,383 @@
     ]
   },
   {
+    "objectID": "chapter3.html",
+    "href": "chapter3.html",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "",
+    "text": "4.1 The Markov Property\nSuppose that we have a continuous-time stochastic process\n\\[\n\\{N(t); t \\geq 0\\}\n\\]\ntaking values in the set of nonnegative integers.\nThe process is called a continuous-parameter Markov chain if, for all \\(0 \\leq u &lt; v\\), \\(w &gt; 0\\), and nonnegative integers \\(i,j,k\\),\n\\[\n\\begin{aligned}\n&P[N(v+w)=k \\mid N(v)=j,N(u)=i]\\\\\n&\\qquad = P[N(v+w)=k \\mid N(v)=j].\n\\end{aligned}\n\\]\nThis is known as the Markov property.\nIn other words, a continuous-time Markov chain is a stochastic process in which the conditional distribution of the future, given the present and the past, depends only on the present state.\n\\[\n\\boxed{\n\\text{Future} \\perp\\!\\!\\!\\perp \\text{Past}\n\\mid \\text{Present}\n}\n\\]\nThe future evolution of the process does not depend on how it arrived at its current state.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#the-markov-property",
+    "href": "chapter3.html#the-markov-property",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "",
+    "text": "4.1.1 Homogeneous Markov Chains\nIf\n\\[\nP[N(v+w)=k \\mid N(v)=j]\n\\]\nis independent of the current time \\(v\\), the continuous-time Markov chain is said to have stationary or homogeneous transition probabilities.\nOtherwise, it is called a nonhomogeneous continuous-time Markov chain.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#discrete-time-versus-continuous-time-markov-chains",
+    "href": "chapter3.html#discrete-time-versus-continuous-time-markov-chains",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.2 Discrete-Time versus Continuous-Time Markov Chains",
+    "text": "4.2 Discrete-Time versus Continuous-Time Markov Chains\n\n4.2.1 Discrete-Time Markov Chain (DTMC)\n\nThe process is observed at discrete time points.\nTransitions occur at time points such as \\(1,2,3,\\ldots\\).\nThe transition probabilities are described by a transition probability matrix.\n\n\n\n4.2.2 Continuous-Time Markov Chain (CTMC)\n\nThe process evolves continuously over time.\nTransitions can occur at any time \\(t \\geq 0\\).\nThe time spent in a state is a random variable.\nTransition probabilities are described as functions of elapsed time.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#visualising-the-difference",
+    "href": "chapter3.html#visualising-the-difference",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.3 Visualising the Difference",
+    "text": "4.3 Visualising the Difference\n\n4.3.1 Discrete-Time Markov Chain\nThe process changes state at discrete time points.\n\\[\n0 \\longrightarrow 1 \\longrightarrow 2\n\\longrightarrow 3 \\longrightarrow \\cdots\n\\]\n\n\n4.3.2 Continuous-Time Markov Chain\nThe process can change state at any instant. The time intervals between successive transitions are random.\nIn-class visual demo: Unlike a discrete-time Markov chain, transitions in a continuous-time Markov chain do not necessarily occur at equally spaced time intervals. The process can also remain in a state for a random duration before changing to another state.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#transition-probabilities",
+    "href": "chapter3.html#transition-probabilities",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.4 Transition Probabilities",
+    "text": "4.4 Transition Probabilities\n\n4.4.1 Recap: Discrete-Time Markov Chains\nFor a discrete-time Markov chain, the \\(n\\)-step transition probability is\n\\[\np_{ij}^{(n)}\n=\nP[X_{n}=j \\mid X_0=i].\n\\]\nIt represents the probability of moving from state \\(i\\) to state \\(j\\) in \\(n\\) steps.\n\n\n4.4.2 Transition Probabilities of Continuous-Time Markov Chains\nFor a continuous-time Markov chain, define\n\\[\np_{ij}(s,t)\n=\nP[N(t)=j \\mid N(s)=i],\n\\qquad 0 \\leq s &lt; t.\n\\]\nThis represents the probability that the process, starting in state \\(i\\) at time \\(s\\), will be in state \\(j\\) at time \\(t\\).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#homogeneous-transition-probabilities",
+    "href": "chapter3.html#homogeneous-transition-probabilities",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.5 Homogeneous Transition Probabilities",
+    "text": "4.5 Homogeneous Transition Probabilities\nIf the transition probabilities depend only on the length of the time interval \\(t-s\\), they are called homogeneous transition probabilities.\nIn this case,\n\\[\np_{ij}(s,t)=p_{ij}(t-s).\n\\]\nFor convenience, we write\n\\[\np_{ij}(t)\n=\nP[N(s+t)=j \\mid N(s)=i].\n\\]\nHere, \\(p_{ij}(t)\\) represents the probability that the process, currently in state \\(i\\), will be in state \\(j\\) after an elapsed time of \\(t\\).\nUnless otherwise stated, we assume that the transition probabilities are homogeneous.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#poisson-process",
+    "href": "chapter3.html#poisson-process",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.6 Poisson Process",
+    "text": "4.6 Poisson Process\nLet \\(N(t)\\) denote the total number of events that have occurred up to time \\(t\\).\nThe stochastic process\n\\[\n\\{N(t);t\\geq 0\\}\n\\]\nis called a Poisson process with rate \\(\\lambda\\) if it satisfies the following conditions.\n\nInitial condition:\n\\[\nN(0)=0.\n\\]\nIndependent increments:\nThe numbers of events occurring in disjoint time intervals are independent.\nSmall-interval probabilities:\nFor any \\(t \\geq 0\\), as \\(h \\rightarrow 0^+\\),\n\\[\nP[N(t+h)-N(t)=k]\n=\n\\begin{cases}\n\\lambda h+o(h), & k=1,\\\\\no(h), & k\\geq 2,\\\\\n1-\\lambda h+o(h), & k=0.\n\\end{cases}\n\\]\n\nHere, \\(\\lambda &gt; 0\\) is the average event rate per unit time.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#understanding-the-small-interval-probabilities",
+    "href": "chapter3.html#understanding-the-small-interval-probabilities",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.7 Understanding the Small-Interval Probabilities",
+    "text": "4.7 Understanding the Small-Interval Probabilities\nFor a sufficiently small time interval of length \\(h\\):\n\nThe probability of exactly one event is approximately \\(\\lambda h\\).\nThe probability of two or more events is negligible compared with \\(h\\).\nThe probability of no event is approximately \\(1-\\lambda h\\).\n\nThe notation \\(o(h)\\) represents a function whose magnitude approaches zero faster than \\(h\\).\nMathematically,\n\\[\n\\lim_{h\\rightarrow 0^+}\\frac{o(h)}{h}=0.\n\\]\nThe third condition also implies that the process has stationary increments.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#theorem-a-poisson-process-is-a-markov-process",
+    "href": "chapter3.html#theorem-a-poisson-process-is-a-markov-process",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.8 Theorem: A Poisson Process is a Markov Process",
+    "text": "4.8 Theorem: A Poisson Process is a Markov Process\nSuppose that\n\\[\n\\{N(t);t\\geq 0\\}\n\\]\nis a Poisson process with rate \\(\\lambda\\).\nThen, \\(\\{N(t);t\\geq 0\\}\\) is a Markov process.\n\n4.8.1 Explanation\nThe number of events occurring in the future depends only on the number of events that have occurred up to the present time, and not on the earlier history of the process.\nThis follows from the independent increments property of the Poisson process.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#theorem-distribution-of-the-number-of-events",
+    "href": "chapter3.html#theorem-distribution-of-the-number-of-events",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.9 Theorem: Distribution of the Number of Events",
+    "text": "4.9 Theorem: Distribution of the Number of Events\nSuppose that\n\\[\n\\{N(t);t\\geq 0\\}\n\\]\nis a Poisson process with rate \\(\\lambda\\).\nThen, the number of events occurring in any interval of length \\(t\\) follows a Poisson distribution with parameter \\(\\lambda t\\).\nThat is, for all \\(s,t\\geq 0\\) and \\(n=0,1,2,\\ldots\\),\n\\[\n\\boxed{\nP[N(s+t)-N(s)=n]\n=\n\\frac{e^{-\\lambda t}(\\lambda t)^n}{n!}\n}\n\\]\nTherefore,\n\\[\nN(s+t)-N(s)\\sim \\operatorname{Poisson}(\\lambda t).\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#transition-probabilities-of-a-poisson-process",
+    "href": "chapter3.html#transition-probabilities-of-a-poisson-process",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.10 Transition Probabilities of a Poisson Process",
+    "text": "4.10 Transition Probabilities of a Poisson Process\nFor a Poisson process with rate \\(\\lambda\\), suppose the process is currently in state \\(i\\).\nThe probability that the process will be in state \\(j\\) after time \\(t\\) is\n\\[\np_{ij}(t)\n=\nP[N(s+t)=j\\mid N(s)=i].\n\\]\nUsing the independent increments property,\n\\[\n\\begin{aligned}\np_{ij}(t)\n&=P[N(s+t)-N(s)=j-i]\\\\\n&=\\frac{e^{-\\lambda t}(\\lambda t)^{j-i}}{(j-i)!},\n\\qquad j\\geq i.\n\\end{aligned}\n\\]\nHence,\n\\[\n\\boxed{\np_{ij}(t)=\n\\begin{cases}\n\\displaystyle\n\\frac{e^{-\\lambda t}(\\lambda t)^{j-i}}{(j-i)!},\n& j\\geq i,\\\\[10pt]\n0, & j&lt;i.\n\\end{cases}\n}\n\\]",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#example-poisson-process",
+    "href": "chapter3.html#example-poisson-process",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.11 Example: Poisson Process",
+    "text": "4.11 Example: Poisson Process\nSuppose that customers arrive at a service centre according to a Poisson process with an average arrival rate of 3 customers per hour.\nLet \\(N(t)\\) denote the number of customer arrivals in \\(t\\) hours.\nFind the probability that exactly 2 customers arrive during a one-hour period.\n\n4.11.1 Solution\nGiven:\n\\[\n\\lambda=3,\\qquad t=1,\\qquad n=2.\n\\]\nUsing the Poisson probability formula,\n\\[\n\\begin{aligned}\nP[N(1)=2]\n&=\\frac{e^{-3}(3)^2}{2!}\\\\\n&\\approx 0.2240.\n\\end{aligned}\n\\]\nTherefore, the probability that exactly two customers arrive during one hour is approximately \\(0.2240\\).",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#summary",
+    "href": "chapter3.html#summary",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.12 Summary",
+    "text": "4.12 Summary\nIn this lecture, we discussed:\n\nThe Markov property in continuous-time stochastic processes.\nThe distinction between discrete-time and continuous-time Markov chains.\nHomogeneous and nonhomogeneous transition probabilities.\nThe definition and properties of a Poisson process.\nThe relationship between Poisson processes and Markov processes.\nTransition probabilities of a Poisson process.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#inter-arrival-times-of-a-poisson-process",
+    "href": "chapter3.html#inter-arrival-times-of-a-poisson-process",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.13 Inter arrival Times of a Poisson Process",
+    "text": "4.13 Inter arrival Times of a Poisson Process\nConsider a Poisson process with rate \\(\\lambda\\), where \\(\\lambda &gt; 0\\).\nLet \\(T_1\\) denote the time elapsed until the first arrival. For \\(n &gt; 1\\), let \\(T_n\\) denote the time elapsed between the \\((n-1)\\)th arrival and the \\(n\\)th arrival.\nThe sequence\n\\[\nT_1,T_2,T_3,\\ldots\n\\]\nis called the sequence of interarrival times of the Poisson process.\nFor example:\n\n\\(T_1\\) is the time until the first arrival.\n\\(T_2\\) is the time between the first and second arrivals.\n\\(T_3\\) is the time between the second and third arrivals.\n\nWe now determine the probability distribution of these interarrival times.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#distribution-of-interarrival-times",
+    "href": "chapter3.html#distribution-of-interarrival-times",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.14 Distribution of Interarrival Times",
+    "text": "4.14 Distribution of Interarrival Times\nProposition\nLet \\(\\{N(t),t\\geq 0\\}\\) be a Poisson process with rate \\(\\lambda\\). Then the interarrival times\n\\[\nT_1,T_2,T_3,\\ldots\n\\]\nare independent and identically distributed random variables, each following an exponential distribution with rate parameter \\(\\lambda\\).\nThat is,\n\\[\nT_n\\sim \\operatorname{Exponential}(\\lambda),\n\\qquad n=1,2,\\ldots\n\\]\nThe probability density function of each interarrival time is\n\\[\nf_T(t)=\n\\begin{cases}\n\\lambda e^{-\\lambda t}, & t\\geq 0,\\\\\n0, & \\text{otherwise}.\n\\end{cases}\n\\]\nThe corresponding cumulative distribution function is\n\\[\nF_T(t)=P(T_n\\leq t)=1-e^{-\\lambda t},\n\\qquad t\\geq 0.\n\\]\nTherefore,\n\\[\nP(T_n&gt;t)=e^{-\\lambda t},\n\\qquad t\\geq 0.\n\\]\nThe mean and variance of an interarrival time are\n\\[\nE(T_n)=\\frac{1}{\\lambda}\n\\]\nand\n\\[\n\\operatorname{Var}(T_n)=\\frac{1}{\\lambda^2}.\n\\]\nInterpretation\nThe interarrival times are random, but their probability distributions are identical. The time between successive arrivals follows an exponential distribution, and successive interarrival times are independent.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#the-memoryless-property-of-the-exponential-distribution",
+    "href": "chapter3.html#the-memoryless-property-of-the-exponential-distribution",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.15 The Memoryless Property of the Exponential Distribution",
+    "text": "4.15 The Memoryless Property of the Exponential Distribution\nOne of the most important properties of the exponential distribution is its memoryless property.\nIf \\(X\\) follows an exponential distribution with rate parameter \\(\\lambda&gt;0\\), then\n\\[\nP(X&gt;a+x\\mid X&gt;a)=P(X&gt;x),\n\\]\nfor all \\(a,x\\geq 0\\).\nThis means that the probability of waiting at least another \\(x\\) units of time, given that no event has occurred during the first \\(a\\) units of time, is the same as the probability of waiting at least \\(x\\) units of time from the beginning.\nIn other words, the exponential distribution has no memory of how much time has already elapsed.\nProof: In-class exercise.\n\n4.15.1 Example: Customer Arrivals at a Railway Reservation Counter\nThe number of customers arriving at a railway reservation counter follows a Poisson process with rate\n\\[\n\\lambda=10\\text{ customers per hour}.\n\\]\nAnswer the following questions.\n\nFind the probability that exactly two customers arrive between 11:00 a.m. and 11:20 a.m.\nFind the probability that exactly three customers arrive between 11:00 a.m. and 11:20 a.m. and exactly seven customers arrive between 11:20 a.m. and 12:00 noon.\n\nHint: Use the stationary and independent increments properties of a Poisson process.\n\n\n4.15.2 Example: Interarrival Times and the Memoryless Property\nLet \\(\\{N(t),t\\geq 0\\}\\) be a Poisson process with rate\n\\[\n\\lambda=2.\n\\]\nLet \\(T_1,T_2,\\ldots\\) denote the corresponding interarrival times.\nAnswer the following questions.\n(i) Find the probability that the first arrival occurs after time \\(t=0.5\\).\n(ii) Given that no arrivals have occurred before time \\(t=1\\), find\n\\[\nP(T_1&gt;3\\mid T_1&gt;1).\n\\]\n(iii) Given that the third arrival occurs at time \\(t=2\\), find the probability that the fourth arrival occurs after time \\(t=4\\).\n(iv) Suppose that we start observing the process at time \\(t=10\\). Let \\(T_1\\) denote the time elapsed from the start of observation until the first subsequent arrival.\nFind the mean and variance of \\(T_1\\).\nHint: Recall the independent increments and memoryless properties of a Poisson process.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#arrival-times-waiting-times",
+    "href": "chapter3.html#arrival-times-waiting-times",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.16 Arrival Times (Waiting Times)",
+    "text": "4.16 Arrival Times (Waiting Times)\nWaiting Time Until the \\(n\\)th Arrival\nLet \\(\\{N(t),t\\geq 0\\}\\) be a Poisson process with rate \\(\\lambda\\).\nThe interarrival times \\(T_1,T_2,\\ldots\\) are independent and identically distributed random variables such that\n\\[\nT_n\\sim \\operatorname{Exponential}(\\lambda).\n\\]\nAnother quantity of interest is the arrival time of the \\(n\\)th event, also called the waiting time until the \\(n\\)th event.\nLet \\(W_n\\) denote the time at which the \\(n\\)th event occurs.\nThe arrival times can be expressed in terms of the interarrival times as follows:\n\\[\n\\begin{aligned}\nW_1 &= T_1,\\\\\nW_2 &= T_1+T_2,\\\\\nW_3 &= T_1+T_2+T_3,\\\\\n&\\ \\vdots\\\\\nW_n &= T_1+T_2+\\cdots+T_n.\n\\end{aligned}\n\\]\nThus, the waiting time until the \\(n\\)th arrival is the sum of the first \\(n\\) interarrival times.\n\n4.16.1 Distribution of the Waiting Time Until the \\(n\\)th Arrival\nSince the interarrival times are independent and identically distributed exponential random variables with rate parameter \\(\\lambda\\), their sum follows a Gamma distribution.\nTherefore,\n\\[\nW_n=T_1+T_2+\\cdots+T_n\n\\]\nhas a Gamma distribution with shape parameter \\(n\\) and rate parameter \\(\\lambda\\).\nThat is,\n\\[\nW_n\\sim \\operatorname{Gamma}(n,\\lambda).\n\\]\nThe probability density function of \\(W_n\\) is\n\\[\nf_{W_n}(w)=\n\\begin{cases}\n\\displaystyle\n\\frac{\\lambda^n w^{n-1}e^{-\\lambda w}}{(n-1)!},\n& w\\geq 0,\\\\[8pt]\n0, & \\text{otherwise}.\n\\end{cases}\n\\]\nThe mean and variance of the waiting time until the \\(n\\)th arrival are\n\\[\nE(W_n)=\\frac{n}{\\lambda}\n\\]\nand\n\\[\n\\operatorname{Var}(W_n)=\\frac{n}{\\lambda^2}.\n\\]\nInterpretation\nAs the number of arrivals increases, the expected waiting time increases proportionally to the number of arrivals.\nFor example, if arrivals occur at an average rate of 10 per hour, the expected waiting time until the 10th arrival is one hour.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#example-machine-failures-in-a-manufacturing-plant",
+    "href": "chapter3.html#example-machine-failures-in-a-manufacturing-plant",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.17 Example: Machine Failures in a Manufacturing Plant",
+    "text": "4.17 Example: Machine Failures in a Manufacturing Plant\nSuppose that machine failures in a manufacturing plant occur according to a Poisson process with rate\n\\[\n\\lambda=4\\text{ failures per day}.\n\\]\nAnswer the following questions.\n(i) What is the expected time until the 50th machine failure occurs?\n(ii) Using the Central Limit Theorem (CLT), approximate the probability that the elapsed time between the 50th and the 70th machine failures exceeds 6 days.\nHint: Let \\(T_n\\) denote the interarrival time between the \\((n-1)\\)th and \\(n\\)th failures. Recall that the interarrival times are independent and identically distributed exponential random variables.\nSolution\n(i) The waiting time until the 50th failure is\n\\[\nW_{50}=T_1+T_2+\\cdots+T_{50}.\n\\]\nSince each interarrival time has an exponential distribution with rate \\(\\lambda=4\\),\n\\[\nE(T_n)=\\frac{1}{4}.\n\\]\nTherefore,\n\\[\nE(W_{50})=\\frac{50}{4}\n=\\boxed{12.5\\text{ days}}.\n\\]\n(ii) The elapsed time between the 50th and 70th failures is\n\\[\nW_{70}-W_{50}\n=T_{51}+T_{52}+\\cdots+T_{70}.\n\\]\nThere are 20 independent and identically distributed exponential random variables in this sum.\nLet\n\\[\nS=W_{70}-W_{50}.\n\\]\nUsing the properties of the exponential distribution,\n\\[\nE(S)=\\frac{20}{4}=5\n\\]\nand\n\\[\n\\operatorname{Var}(S)=\\frac{20}{4^2}\n=1.25.\n\\]\nTherefore, by the Central Limit Theorem,\n\\[\nS\\approx N(5,1.25).\n\\]\nHence,\n\\[\n\\begin{aligned}\nP(S&gt;6)\n&\\approx P\\left(\nZ&gt;\\frac{6-5}{\\sqrt{1.25}}\n\\right)\\\\\n&=P(Z&gt;0.8944)\\\\\n&=1-\\Phi(0.8944)\\\\\n&\\approx \\boxed{0.1855}.\n\\end{aligned}\n\\]\nThus, the approximate probability that the elapsed time between the 50th and 70th failures exceeds 6 days is 0.1855.\nVerification using R\n\n# CLT approximation\n1 - pnorm(6, mean = 5, sd = sqrt(1.25))\n\n[1] 0.1855467\n\n# Exact probability using the Gamma distribution\n1 - pgamma(6, shape = 20, rate = 4)\n\n[1] 0.1802605",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
+    "objectID": "chapter3.html#acknowledgements",
+    "href": "chapter3.html#acknowledgements",
+    "title": "4  Continuous Parameter Markov Chains",
+    "section": "4.18 Acknowledgements",
+    "text": "4.18 Acknowledgements\nThe content of these lecture notes is mainly based on the following references:\n\nRoss, S. M. Introduction to Probability Models.\nPishro-Nik, H. (2014). Introduction to Probability, Statistics, and Random Processes. Kappa Research LLC.\n\n.",
+    "crumbs": [
+      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Continuous Parameter Markov Chains</span>"
+    ]
+  },
+  {
     "objectID": "chapter5.html",
     "href": "chapter5.html",
-    "title": "4  Birth Process, Death Process and Birth-Death Process.",
+    "title": "6  Birth Process, Death Process and Birth-Death Process.",
     "section": "",
-    "text": "4.1 Applications of Birth-Death Process",
+    "text": "6.1 Applications of Birth-Death Process",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
     ]
   },
   {
     "objectID": "chapter5.html#applications-of-birth-death-process",
     "href": "chapter5.html#applications-of-birth-death-process",
-    "title": "4  Birth Process, Death Process and Birth-Death Process.",
+    "title": "6  Birth Process, Death Process and Birth-Death Process.",
     "section": "",
     "text": "Genetics, epidemiology: Study of infectious diseases, birth-death processes can be employed to model the spread of infections within a population\nEcology: model the birth and death rates of different species in a habitat\nEpidemiology: model number of infected individuals",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
     ]
   },
   {
     "objectID": "chapter5.html#definition-transition-probability",
     "href": "chapter5.html#definition-transition-probability",
-    "title": "4  Birth Process, Death Process and Birth-Death Process.",
-    "section": "4.2 Definition: Transition Probability",
-    "text": "4.2 Definition: Transition Probability\n\nLet \\(N(t)\\) be the number of individuals at arbitrary time \\(t\\) for \\(t \\geq 0\\) and \\(\\{N(t): t \\geq 0\\}\\) be the sequence of random variables which define a birth-death Markov chain with a birth rate \\(\\lambda_i\\) and death rate \\(\\mu_i\\) for state \\(i\\). Assume that an arbitrary community with \\(r\\) individuals, thus \\(N(0) = r\\) for some \\(r &gt; 0\\).\nThe stationary transition probability is defined as follows:\n\\[P_{ij}(t) = P\\{N(s+t) = j|N(s) = i\\} \\text{ for all } s \\text{and } t&gt;0\\]",
+    "title": "6  Birth Process, Death Process and Birth-Death Process.",
+    "section": "6.2 Definition: Transition Probability",
+    "text": "6.2 Definition: Transition Probability\n\nLet \\(N(t)\\) be the number of individuals at arbitrary time \\(t\\) for \\(t \\geq 0\\) and \\(\\{N(t): t \\geq 0\\}\\) be the sequence of random variables which define a birth-death Markov chain with a birth rate \\(\\lambda_i\\) and death rate \\(\\mu_i\\) for state \\(i\\). Assume that an arbitrary community with \\(r\\) individuals, thus \\(N(0) = r\\) for some \\(r &gt; 0\\).\nThe stationary transition probability is defined as follows:\n\\[P_{ij}(t) = P\\{N(s+t) = j|N(s) = i\\} \\text{ for all } s \\text{and } t&gt;0\\]",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
     ]
   },
   {
     "objectID": "chapter5.html#instantaneous-birth-rate-and-instantaneous-death-rate",
     "href": "chapter5.html#instantaneous-birth-rate-and-instantaneous-death-rate",
-    "title": "4  Birth Process, Death Process and Birth-Death Process.",
-    "section": "4.3 Instantaneous birth rate and instantaneous death rate",
-    "text": "4.3 Instantaneous birth rate and instantaneous death rate\nConsider a population of \\(N(t)\\) individuals. Suppose in next time interval \\((t, t+h)\\) probability of population increase of 1 (called a birth) is \\(\\lambda_ih + o(h)\\) and probability of decrease of 1 (death) is \\(\\mu_ih + o(h)\\). Here \\(\\lambda_i\\) is called the instantaneous birth rate and \\(\\mu_i\\) is called instantaneous death rate.\nFurther, we have\n\\[\n    q_{ij}=\n\\begin{cases}\n    0,& \\text{if } |i-j|\\geq 1\\\\\n    \\lambda_i, & \\text{if } j=i+1\\\\\n    \\mu_{i},              & \\text{if } j=i-1\n\\end{cases}\n\\]",
+    "title": "6  Birth Process, Death Process and Birth-Death Process.",
+    "section": "6.3 Instantaneous birth rate and instantaneous death rate",
+    "text": "6.3 Instantaneous birth rate and instantaneous death rate\nConsider a population of \\(N(t)\\) individuals. Suppose in next time interval \\((t, t+h)\\) probability of population increase of 1 (called a birth) is \\(\\lambda_ih + o(h)\\) and probability of decrease of 1 (death) is \\(\\mu_ih + o(h)\\). Here \\(\\lambda_i\\) is called the instantaneous birth rate and \\(\\mu_i\\) is called instantaneous death rate.\nFurther, we have\n\\[\n    q_{ij}=\n\\begin{cases}\n    0,& \\text{if } |i-j|\\geq 1\\\\\n    \\lambda_i, & \\text{if } j=i+1\\\\\n    \\mu_{i},              & \\text{if } j=i-1\n\\end{cases}\n\\]",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
     ]
   },
   {
     "objectID": "chapter5.html#postulates",
     "href": "chapter5.html#postulates",
-    "title": "4  Birth Process, Death Process and Birth-Death Process.",
-    "section": "4.4 Postulates",
-    "text": "4.4 Postulates\nLet \\[P_{ij}(h) = P(N(t+h) = j|N(t) = i)\\text{ for all }t \\geq 0,\\]\nFurther, \\(P_{ij}(t)\\) satisfy,\n\n\\(P_{i, i+1}(h) = P(N(t+h) = i+1|N(t)=i) = \\lambda_ih + o(h), i \\geq 0\\)\n\\(P_{i, i-1}(h)=P(N(t+h) = i-1|N(t)=i) = \\mu_ih + o(h), i \\geq 1\\)\n\\(P_{i, i}(h)= P(N(t+h) = i|N(t)=i) = 1- (\\lambda_i + \\mu_i)h + o(h), i \\geq 0\\)\n\\(P(N(t+h) = i+m|N(t)=i) = o(h), |m| &gt; 1\\)\n\\(\\mu_0 = 0, \\lambda_0 &gt; 0, \\mu_i, \\lambda_i &gt; 0, i=1, 2, 3,,,,\\)",
+    "title": "6  Birth Process, Death Process and Birth-Death Process.",
+    "section": "6.4 Postulates",
+    "text": "6.4 Postulates\nLet \\[P_{ij}(h) = P(N(t+h) = j|N(t) = i)\\text{ for all }t \\geq 0,\\]\nFurther, \\(P_{ij}(t)\\) satisfy,\n\n\\(P_{i, i+1}(h) = P(N(t+h) = i+1|N(t)=i) = \\lambda_ih + o(h), i \\geq 0\\)\n\\(P_{i, i-1}(h)=P(N(t+h) = i-1|N(t)=i) = \\mu_ih + o(h), i \\geq 1\\)\n\\(P_{i, i}(h)= P(N(t+h) = i|N(t)=i) = 1- (\\lambda_i + \\mu_i)h + o(h), i \\geq 0\\)\n\\(P(N(t+h) = i+m|N(t)=i) = o(h), |m| &gt; 1\\)\n\\(\\mu_0 = 0, \\lambda_0 &gt; 0, \\mu_i, \\lambda_i &gt; 0, i=1, 2, 3,,,,\\)",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
     ]
   },
   {
     "objectID": "chapter5.html#exercise",
     "href": "chapter5.html#exercise",
-    "title": "4  Birth Process, Death Process and Birth-Death Process.",
-    "section": "4.5 Exercise",
-    "text": "4.5 Exercise\nShow that the birth process, death process and birth-death process are Markov processes",
+    "title": "6  Birth Process, Death Process and Birth-Death Process.",
+    "section": "6.5 Exercise",
+    "text": "6.5 Exercise\nShow that the birth process, death process and birth-death process are Markov processes",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
     ]
   },
   {
     "objectID": "chapter5.html#special-cases",
     "href": "chapter5.html#special-cases",
-    "title": "4  Birth Process, Death Process and Birth-Death Process.",
-    "section": "4.6 Special cases",
-    "text": "4.6 Special cases\n\nWhen all \\(\\mu_i = 0\\), called a pure birth process.\nWhen all \\(\\lambda_i = 0\\) called a pure death process\nWhen \\(\\lambda_n = n\\lambda\\) and \\(\\mu_n = n\\lambda\\) is a linear birth and death process.\nWhen \\(\\lambda_n = \\lambda\\) and \\(\\mu_n = 0\\) is called a Poisson process.",
+    "title": "6  Birth Process, Death Process and Birth-Death Process.",
+    "section": "6.6 Special cases",
+    "text": "6.6 Special cases\n\nWhen all \\(\\mu_i = 0\\), called a pure birth process.\nWhen all \\(\\lambda_i = 0\\) called a pure death process\nWhen \\(\\lambda_n = n\\lambda\\) and \\(\\mu_n = n\\lambda\\) is a linear birth and death process.\nWhen \\(\\lambda_n = \\lambda\\) and \\(\\mu_n = 0\\) is called a Poisson process.",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
     ]
   },
   {
     "objectID": "chapter5.html#exercise-1",
     "href": "chapter5.html#exercise-1",
-    "title": "4  Birth Process, Death Process and Birth-Death Process.",
-    "section": "4.7 Exercise",
-    "text": "4.7 Exercise\nDerive the distribution of length of stay (elapsed time between two consecutive occurrences ) for a birth, death and birth-death process.\n\nHelp 1\n\nImportant facts about the exponential distribution\nFact 1:…………………………….\nFact 2:…………………………….\nFact 3:…………………………….\nFact 4:…………………………….\n\nHelp 2\n\nDistribution of length of stay - Continuous parameter Markov chain processes\nSuppose that a continuous-time time-homogeneous Markov chain \\(\\{N(t): t \\geq 0\\}\\) enters state \\(i\\) at some time, (say at time \\(s \\geq 0\\))) and let \\(T_i\\) denote the amount of time that the process stays in state \\(i\\). Then, for any \\(u &gt; 0\\)\n\\[P[T_i \\geq u] = P[N(t)=i; s &lt; t &lt; s+u|N(s)=i)]\\] for any \\(s \\geq 0\\).",
+    "title": "6  Birth Process, Death Process and Birth-Death Process.",
+    "section": "6.7 Exercise",
+    "text": "6.7 Exercise\nDerive the distribution of length of stay (elapsed time between two consecutive occurrences ) for a birth, death and birth-death process.\n\nHelp 1\n\nImportant facts about the exponential distribution\nFact 1:…………………………….\nFact 2:…………………………….\nFact 3:…………………………….\nFact 4:…………………………….\n\nHelp 2\n\nDistribution of length of stay - Continuous parameter Markov chain processes\nSuppose that a continuous-time time-homogeneous Markov chain \\(\\{N(t): t \\geq 0\\}\\) enters state \\(i\\) at some time, (say at time \\(s \\geq 0\\))) and let \\(T_i\\) denote the amount of time that the process stays in state \\(i\\). Then, for any \\(u &gt; 0\\)\n\\[P[T_i \\geq u] = P[N(t)=i; s &lt; t &lt; s+u|N(s)=i)]\\] for any \\(s \\geq 0\\).",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
     ]
   },
   {
     "objectID": "chapter5.html#instanttaneous-probability-transition-probability-probability-mass-function",
     "href": "chapter5.html#instanttaneous-probability-transition-probability-probability-mass-function",
-    "title": "4  Birth Process, Death Process and Birth-Death Process.",
-    "section": "4.8 Instanttaneous Probability, Transition Probability, Probability Mass Function",
-    "text": "4.8 Instanttaneous Probability, Transition Probability, Probability Mass Function\n\nIn-class discussion",
+    "title": "6  Birth Process, Death Process and Birth-Death Process.",
+    "section": "6.8 Instanttaneous Probability, Transition Probability, Probability Mass Function",
+    "text": "6.8 Instanttaneous Probability, Transition Probability, Probability Mass Function\n\nIn-class discussion",
     "crumbs": [
-      "<span class='chapter-number'>4</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
+      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Birth Process, Death Process and Birth-Death Process.</span>"
     ]
   },
   {
     "objectID": "chapter4.html",
     "href": "chapter4.html",
-    "title": "5  Transition Probabilities and Instantaneous Transition Rates",
+    "title": "7  Transition Probabilities and Instantaneous Transition Rates",
     "section": "",
-    "text": "5.1 Transition Probabilities\nA common difficulty when studying continuous-time Markov chains is understanding the difference between transition probabilities over a specified time interval and instantaneous transition rates. The distinction is subtle but fundamental.\nIn a continuous-time Markov chain (CTMC), the process evolves continuously over time and can move from one state to another at any instant. To describe the behaviour of such a process, it is important to distinguish between the probability of a transition occurring over a specified time interval and the instantaneous rate at which the transition occurs.\nLet \\(\\{X(t), t \\geq 0\\}\\) be a continuous-time Markov chain with state space \\(S\\). The transition probability from state \\(i\\) to state \\(j\\) over a time interval of length \\(h\\) is defined as\n\\[\nP_{ij}(h) = P(X(t+h)=j \\mid X(t)=i).\n\\]\nThis represents the probability that the process will be in state \\(j\\) at time \\(t+h\\), given that it is currently in state \\(i\\) at time \\(t\\).\nFor example, consider a machine that can be either operational or failed. If the machine is currently operational, the transition probability over the next hour describes the probability that it will be failed at the end of that hour.",
+    "text": "7.1 Transition Probabilities\nA common difficulty when studying continuous-time Markov chains is understanding the difference between transition probabilities over a specified time interval and instantaneous transition rates. The distinction is subtle but fundamental.\nIn a continuous-time Markov chain (CTMC), the process evolves continuously over time and can move from one state to another at any instant. To describe the behaviour of such a process, it is important to distinguish between the probability of a transition occurring over a specified time interval and the instantaneous rate at which the transition occurs.\nLet \\(\\{X(t), t \\geq 0\\}\\) be a continuous-time Markov chain with state space \\(S\\). The transition probability from state \\(i\\) to state \\(j\\) over a time interval of length \\(h\\) is defined as\n\\[\nP_{ij}(h) = P(X(t+h)=j \\mid X(t)=i).\n\\]\nThis represents the probability that the process will be in state \\(j\\) at time \\(t+h\\), given that it is currently in state \\(i\\) at time \\(t\\).\nFor example, consider a machine that can be either operational or failed. If the machine is currently operational, the transition probability over the next hour describes the probability that it will be failed at the end of that hour.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Transition Probabilities and Instantaneous Transition Rates</span>"
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Transition Probabilities and Instantaneous Transition Rates</span>"
     ]
   },
   {
     "objectID": "chapter4.html#transition-probabilities",
     "href": "chapter4.html#transition-probabilities",
-    "title": "5  Transition Probabilities and Instantaneous Transition Rates",
+    "title": "7  Transition Probabilities and Instantaneous Transition Rates",
     "section": "",
-    "text": "5.1.1 Instantaneous Transition Rates\nIn continuous-time stochastic processes, the probability of a transition occurring at one exact instant is zero under the usual continuous-time jump-process models. Therefore, instead of considering the probability of a transition at an exact instant, we examine the probability of a transition occurring within a very small time interval.\nFor two distinct states \\(i\\) and \\(j\\), the instantaneous transition rate from state \\(i\\) to state \\(j\\) is defined as\n\\[\nq_{ij} =\n\\lim_{h \\to 0}\n\\frac{P(X(t+h)=j \\mid X(t)=i)}{h},\n\\qquad i \\neq j.\n\\]\nThe instantaneous transition rate measures how rapidly transitions from state \\(i\\) to state \\(j\\) occur, given that the process is currently in state \\(i\\).\nFor a sufficiently small time interval \\(h\\), the transition probability can be approximated by\n\\[\nP_{ij}(h) = q_{ij}h + o(h),\n\\qquad i \\neq j,\n\\]\nwhere \\(o(h)\\) represents terms that become negligible relative to \\(h\\) as \\(h\\) approaches zero.\nThus, the probability of a transition over a very small time interval is approximately equal to the instantaneous transition rate multiplied by the length of the interval.\n\n\n5.1.2 Probability of Remaining in the Same State\nThe process may also remain in its current state during a small time interval. The probability of remaining in state \\(i\\) is\n\\[\nP_{ii}(h) = 1 + q_{ii}h + o(h),\n\\]\nwhere\n\\[\nq_{ii} = -\\sum_{j \\neq i}q_{ij}.\n\\]\nThe diagonal element \\(q_{ii}\\) is therefore the negative of the total instantaneous rate of leaving state \\(i\\).\nConsequently,\n\\[\nP_{ii}(h)\n=\n1-\\left(\\sum_{j \\neq i}q_{ij}\\right)h+o(h).\n\\]\n\n\n5.1.3 Numerical Example: Machine Failure\nConsider a machine that is initially operational. Suppose the instantaneous failure rate is \\(0.2\\) per hour. Let \\(h\\) denote a small time interval measured in hours.\nFor a sufficiently small interval,\n\\[\nP(\\text{machine fails within }h)\n\\approx 0.2h.\n\\]\nThe following table illustrates how the approximate probability of failure changes as the time interval becomes smaller.\n\n\n\nTime interval \\(h\\) (hours)\nApproximate probability of failure\n\n\n\n\n1\n0.2\n\n\n0.1\n0.02\n\n\n0.01\n0.002\n\n\n0.001\n0.0002\n\n\n\nAs the time interval decreases, the probability of failure also decreases. However, the ratio of the probability of failure to the time interval approaches the instantaneous failure rate:\n\\[\n\\begin{aligned}\nq\n&= \\lim_{h \\to 0}\n\\frac{P(\\text{failure within }h)}{h}\\\\\n&= 0.2 \\text{ per hour}.\n\\end{aligned}\n\\]\nNote: The probabilities in the table are first-order approximations. They are not exact probabilities for finite time intervals. Under an exponential holding-time model with a constant failure rate of \\(0.2\\), the exact probability of failure within \\(h\\) hours is\n\\[\nP(T \\leq h)=1-e^{-0.2h}.\n\\]\n\n\n5.1.4 Transition Probabilities versus Instantaneous Transition Rates\nThe distinction between transition probabilities and instantaneous transition rates is summarised below.\n\n\n\n\n\n\n\n\nFeature\nTransition probability\nInstantaneous transition rate\n\n\n\n\nNotation\n\\(P_{ij}(h)\\)\n\\(q_{ij}\\)\n\n\nMeaning\nProbability of moving from state \\(i\\) to state \\(j\\) over a time interval\nRate at which transitions from state \\(i\\) to state \\(j\\) occur\n\n\nTime interval\nSpecified time interval\nInfinitesimally small time interval\n\n\nMathematical range\nBetween 0 and 1\nNon-negative for \\(i \\neq j\\)\n\n\nUnits\nDimensionless\nInverse time\n\n\nInterpretation\nLikelihood of a transition\nSpeed of transition\n\n\n\nIt is important to recognise that an instantaneous transition rate is not a probability. It describes the rate at which transitions occur and is obtained as the limiting ratio of a transition probability to the length of a time interval.\nThese instantaneous transition rates form the elements of the infinitesimal generator matrix, which is used to describe the evolution of a continuous-time Markov chain.",
+    "text": "7.1.1 Instantaneous Transition Rates\nIn continuous-time stochastic processes, the probability of a transition occurring at one exact instant is zero under the usual continuous-time jump-process models. Therefore, instead of considering the probability of a transition at an exact instant, we examine the probability of a transition occurring within a very small time interval.\nFor two distinct states \\(i\\) and \\(j\\), the instantaneous transition rate from state \\(i\\) to state \\(j\\) is defined as\n\\[\nq_{ij} =\n\\lim_{h \\to 0}\n\\frac{P(X(t+h)=j \\mid X(t)=i)}{h},\n\\qquad i \\neq j.\n\\]\nThe instantaneous transition rate measures how rapidly transitions from state \\(i\\) to state \\(j\\) occur, given that the process is currently in state \\(i\\).\nFor a sufficiently small time interval \\(h\\), the transition probability can be approximated by\n\\[\nP_{ij}(h) = q_{ij}h + o(h),\n\\qquad i \\neq j,\n\\]\nwhere \\(o(h)\\) represents terms that become negligible relative to \\(h\\) as \\(h\\) approaches zero.\nThus, the probability of a transition over a very small time interval is approximately equal to the instantaneous transition rate multiplied by the length of the interval.\n\n\n7.1.2 Probability of Remaining in the Same State\nThe process may also remain in its current state during a small time interval. The probability of remaining in state \\(i\\) is\n\\[\nP_{ii}(h) = 1 + q_{ii}h + o(h),\n\\]\nwhere\n\\[\nq_{ii} = -\\sum_{j \\neq i}q_{ij}.\n\\]\nThe diagonal element \\(q_{ii}\\) is therefore the negative of the total instantaneous rate of leaving state \\(i\\).\nConsequently,\n\\[\nP_{ii}(h)\n=\n1-\\left(\\sum_{j \\neq i}q_{ij}\\right)h+o(h).\n\\]\n\n\n7.1.3 Numerical Example: Machine Failure\nConsider a machine that is initially operational. Suppose the instantaneous failure rate is \\(0.2\\) per hour. Let \\(h\\) denote a small time interval measured in hours.\nFor a sufficiently small interval,\n\\[\nP(\\text{machine fails within }h)\n\\approx 0.2h.\n\\]\nThe following table illustrates how the approximate probability of failure changes as the time interval becomes smaller.\n\n\n\nTime interval \\(h\\) (hours)\nApproximate probability of failure\n\n\n\n\n1\n0.2\n\n\n0.1\n0.02\n\n\n0.01\n0.002\n\n\n0.001\n0.0002\n\n\n\nAs the time interval decreases, the probability of failure also decreases. However, the ratio of the probability of failure to the time interval approaches the instantaneous failure rate:\n\\[\n\\begin{aligned}\nq\n&= \\lim_{h \\to 0}\n\\frac{P(\\text{failure within }h)}{h}\\\\\n&= 0.2 \\text{ per hour}.\n\\end{aligned}\n\\]\nNote: The probabilities in the table are first-order approximations. They are not exact probabilities for finite time intervals. Under an exponential holding-time model with a constant failure rate of \\(0.2\\), the exact probability of failure within \\(h\\) hours is\n\\[\nP(T \\leq h)=1-e^{-0.2h}.\n\\]\n\n\n7.1.4 Transition Probabilities versus Instantaneous Transition Rates\nThe distinction between transition probabilities and instantaneous transition rates is summarised below.\n\n\n\n\n\n\n\n\nFeature\nTransition probability\nInstantaneous transition rate\n\n\n\n\nNotation\n\\(P_{ij}(h)\\)\n\\(q_{ij}\\)\n\n\nMeaning\nProbability of moving from state \\(i\\) to state \\(j\\) over a time interval\nRate at which transitions from state \\(i\\) to state \\(j\\) occur\n\n\nTime interval\nSpecified time interval\nInfinitesimally small time interval\n\n\nMathematical range\nBetween 0 and 1\nNon-negative for \\(i \\neq j\\)\n\n\nUnits\nDimensionless\nInverse time\n\n\nInterpretation\nLikelihood of a transition\nSpeed of transition\n\n\n\nIt is important to recognise that an instantaneous transition rate is not a probability. It describes the rate at which transitions occur and is obtained as the limiting ratio of a transition probability to the length of a time interval.\nThese instantaneous transition rates form the elements of the infinitesimal generator matrix, which is used to describe the evolution of a continuous-time Markov chain.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Transition Probabilities and Instantaneous Transition Rates</span>"
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Transition Probabilities and Instantaneous Transition Rates</span>"
     ]
   },
   {
     "objectID": "chapter4.html#summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates",
     "href": "chapter4.html#summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates",
-    "title": "5  Transition Probabilities and Instantaneous Transition Rates",
-    "section": "5.2 Summary: The Difference Between Transition Probabilities and Instantaneous Transition Rates",
-    "text": "5.2 Summary: The Difference Between Transition Probabilities and Instantaneous Transition Rates\n\n5.2.1 1. The Main Problem\nSuppose a continuous-time Markov chain is currently in state \\(i\\). We want to understand the probability that the process moves to state \\(j\\).\nThere are two different questions.\nQuestion 1: Transition probability\nWhat is the probability that the process will be in state \\(j\\) after a time interval of length \\(h\\)?\n\\[\nP_{ij}(h) = P(X(t+h)=j \\mid X(t)=i).\n\\]\nThis is a probability over a specified time interval.\nQuestion 2: Instantaneous transition rate\nHow quickly does the process move from state \\(i\\) to state \\(j\\) at time \\(t\\)?\n\\[\nq_{ij} =\n\\lim_{h\\rightarrow 0}\n\\frac{P(X(t+h)=j\\mid X(t)=i)}{h},\n\\qquad i\\neq j.\n\\]\nThis is a rate, not a probability.\n\n\n5.2.2 2. Why Do We Need Instantaneous Transition Rates?\nConsider a machine that is currently operating. The machine may fail at any time.\nSuppose its failure rate is \\(\\lambda=0.2\\) per hour.\nWe cannot meaningfully ask for the probability of failure at one exact instant because, in a continuous-time model, the probability of a transition at an exact instant is zero.\nInstead, we consider a very small time interval \\(h\\).\nFor sufficiently small \\(h\\),\n\\[\nP(X(t+h)=1\\mid X(t)=0)\n=0.2h+o(h).\n\\]\nThis means that the probability of failure during a short interval is approximately proportional to the length of that interval.\n\n\n5.2.3 3. Numerical Illustration\nSuppose the failure rate is 0.2 per hour.\n\n\n\nTime interval \\(h\\) (hours)\nApproximate probability of failure\n\n\n\n\n1\n0.2\n\n\n0.1\n0.02\n\n\n0.01\n0.002\n\n\n0.001\n0.0002\n\n\n\nThese values use the first-order approximation \\(P(\\text{failure})\\approx\\lambda h\\), not the exact exponential waiting-time probabilities.\nAs the time interval becomes smaller, the probability of a transition also becomes smaller.\nHowever, the ratio of the transition probability to the interval length approaches a constant:\n\\[\n\\lim_{h\\to0}\\frac{0.2h+o(h)}{h}=0.2.\n\\]\nThis limiting value is the instantaneous transition rate.\n\n\n5.2.4 4. The Mathematical Relationship\nFor a CTMC, the transition probabilities satisfy\n\\[\nP_{ij}(h)=\n\\begin{cases}\nq_{ij}h+o(h), & i\\neq j,\\\\[6pt]\n1+q_{ii}h+o(h), & i=j.\n\\end{cases}\n\\]\nHere:\n\n\\(P_{ij}(h)\\) is a probability.\n\\(q_{ij}\\) is an instantaneous transition rate.\n\\(o(h)\\) represents terms that become negligible relative to \\(h\\) as \\(h\\to0\\).\n\nThe important distinction is that the instantaneous transition rate is obtained by taking a limit of the transition probability divided by the interval length.",
+    "title": "7  Transition Probabilities and Instantaneous Transition Rates",
+    "section": "7.2 Summary: The Difference Between Transition Probabilities and Instantaneous Transition Rates",
+    "text": "7.2 Summary: The Difference Between Transition Probabilities and Instantaneous Transition Rates\n\n7.2.1 1. The Main Problem\nSuppose a continuous-time Markov chain is currently in state \\(i\\). We want to understand the probability that the process moves to state \\(j\\).\nThere are two different questions.\nQuestion 1: Transition probability\nWhat is the probability that the process will be in state \\(j\\) after a time interval of length \\(h\\)?\n\\[\nP_{ij}(h) = P(X(t+h)=j \\mid X(t)=i).\n\\]\nThis is a probability over a specified time interval.\nQuestion 2: Instantaneous transition rate\nHow quickly does the process move from state \\(i\\) to state \\(j\\) at time \\(t\\)?\n\\[\nq_{ij} =\n\\lim_{h\\rightarrow 0}\n\\frac{P(X(t+h)=j\\mid X(t)=i)}{h},\n\\qquad i\\neq j.\n\\]\nThis is a rate, not a probability.\n\n\n7.2.2 2. Why Do We Need Instantaneous Transition Rates?\nConsider a machine that is currently operating. The machine may fail at any time.\nSuppose its failure rate is \\(\\lambda=0.2\\) per hour.\nWe cannot meaningfully ask for the probability of failure at one exact instant because, in a continuous-time model, the probability of a transition at an exact instant is zero.\nInstead, we consider a very small time interval \\(h\\).\nFor sufficiently small \\(h\\),\n\\[\nP(X(t+h)=1\\mid X(t)=0)\n=0.2h+o(h).\n\\]\nThis means that the probability of failure during a short interval is approximately proportional to the length of that interval.\n\n\n7.2.3 3. Numerical Illustration\nSuppose the failure rate is 0.2 per hour.\n\n\n\nTime interval \\(h\\) (hours)\nApproximate probability of failure\n\n\n\n\n1\n0.2\n\n\n0.1\n0.02\n\n\n0.01\n0.002\n\n\n0.001\n0.0002\n\n\n\nThese values use the first-order approximation \\(P(\\text{failure})\\approx\\lambda h\\), not the exact exponential waiting-time probabilities.\nAs the time interval becomes smaller, the probability of a transition also becomes smaller.\nHowever, the ratio of the transition probability to the interval length approaches a constant:\n\\[\n\\lim_{h\\to0}\\frac{0.2h+o(h)}{h}=0.2.\n\\]\nThis limiting value is the instantaneous transition rate.\n\n\n7.2.4 4. The Mathematical Relationship\nFor a CTMC, the transition probabilities satisfy\n\\[\nP_{ij}(h)=\n\\begin{cases}\nq_{ij}h+o(h), & i\\neq j,\\\\[6pt]\n1+q_{ii}h+o(h), & i=j.\n\\end{cases}\n\\]\nHere:\n\n\\(P_{ij}(h)\\) is a probability.\n\\(q_{ij}\\) is an instantaneous transition rate.\n\\(o(h)\\) represents terms that become negligible relative to \\(h\\) as \\(h\\to0\\).\n\nThe important distinction is that the instantaneous transition rate is obtained by taking a limit of the transition probability divided by the interval length.",
     "crumbs": [
-      "<span class='chapter-number'>5</span>  <span class='chapter-title'>Transition Probabilities and Instantaneous Transition Rates</span>"
+      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Transition Probabilities and Instantaneous Transition Rates</span>"
     ]
   },
   {
     "objectID": "chapter6.html",
     "href": "chapter6.html",
-    "title": "6  Applications",
+    "title": "8  Applications",
     "section": "",
-    "text": "6.1 Computer Science",
+    "text": "8.1 Computer Science",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Applications</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Applications</span>"
     ]
   },
   {
     "objectID": "chapter6.html#computer-science",
     "href": "chapter6.html#computer-science",
-    "title": "6  Applications",
+    "title": "8  Applications",
     "section": "",
-    "text": "6.1.1 PageRank Algorithm\n\nEirinaki, M., Vazirgiannis, M., & Kapogiannis, D. (2005, November). Web path recommendations based on page ranking and markov models. In Proceedings of the 7th annual ACM international workshop on Web information and data management (pp. 2-9).\nExtracted “Markov models have been widely used for modelling users’ navigational behaviour in the Web graph, using the transitional probabilities between web pages, as recorded in the web logs. The recorded users’ navigation is used to extract popular web paths and predict current users’ next steps. Such purely usage-based probabilistic models, however, present certain shortcomings. Since the prediction of users’ navigational behaviour is based solely on the usage data, structural properties of the Web graph are ignored.”\n\n\n\n6.1.2 Machine Learning\n\nHidden Markov Models (HMMs) are widely used in speech recognition and natural language processing.\n\n\n\n6.1.3 Monte Carlo Markov Chain (MCMC) Applications\nRandomized Algorithms – Monte Carlo Markov Chain (MCMC) methods are used in simulations and Bayesian inference.\nMarkov Chain Monte Carlo (MCMC) is a class of algorithms used to sample from complex probability distributions when direct sampling is difficult. It combines Markov chains with Monte Carlo methods to generate samples that approximate a target distribution.\nHow MCMC Works\n\nMarkov Chain Property\n\nThe process moves from one state to another based on a transition rule, where the next state depends only on the current state (not past states).\n\nMonte Carlo Sampling\n\nRandom samples are generated to approximate integrals, expectations, or probabilities in Bayesian inference and statistical modeling.\n\nConvergence to Target Distribution\n\nOver many iterations, the chain reaches a steady-state (stationary distribution) that represents the desired probability distribution.\nPopular MCMC Algorithms\n\nMetropolis-Hastings Algorithm\nGibbs Sampling\nHamiltonian Monte Carlo (HMC)\n\nApplications of MCMC\nBayesian Statistics → Posterior inference in Bayesian models.\nMachine Learning → Parameter estimation in probabilistic models.\nPhysics & Chemistry → Simulating molecular dynamics and statistical mechanics.\nFinance → Risk assessment and portfolio optimization.\nGenetics & Epidemiology → Evolutionary models and disease spread prediction",
+    "text": "8.1.1 PageRank Algorithm\n\nEirinaki, M., Vazirgiannis, M., & Kapogiannis, D. (2005, November). Web path recommendations based on page ranking and markov models. In Proceedings of the 7th annual ACM international workshop on Web information and data management (pp. 2-9).\nExtracted “Markov models have been widely used for modelling users’ navigational behaviour in the Web graph, using the transitional probabilities between web pages, as recorded in the web logs. The recorded users’ navigation is used to extract popular web paths and predict current users’ next steps. Such purely usage-based probabilistic models, however, present certain shortcomings. Since the prediction of users’ navigational behaviour is based solely on the usage data, structural properties of the Web graph are ignored.”\n\n\n\n8.1.2 Machine Learning\n\nHidden Markov Models (HMMs) are widely used in speech recognition and natural language processing.\n\n\n\n8.1.3 Monte Carlo Markov Chain (MCMC) Applications\nRandomized Algorithms – Monte Carlo Markov Chain (MCMC) methods are used in simulations and Bayesian inference.\nMarkov Chain Monte Carlo (MCMC) is a class of algorithms used to sample from complex probability distributions when direct sampling is difficult. It combines Markov chains with Monte Carlo methods to generate samples that approximate a target distribution.\nHow MCMC Works\n\nMarkov Chain Property\n\nThe process moves from one state to another based on a transition rule, where the next state depends only on the current state (not past states).\n\nMonte Carlo Sampling\n\nRandom samples are generated to approximate integrals, expectations, or probabilities in Bayesian inference and statistical modeling.\n\nConvergence to Target Distribution\n\nOver many iterations, the chain reaches a steady-state (stationary distribution) that represents the desired probability distribution.\nPopular MCMC Algorithms\n\nMetropolis-Hastings Algorithm\nGibbs Sampling\nHamiltonian Monte Carlo (HMC)\n\nApplications of MCMC\nBayesian Statistics → Posterior inference in Bayesian models.\nMachine Learning → Parameter estimation in probabilistic models.\nPhysics & Chemistry → Simulating molecular dynamics and statistical mechanics.\nFinance → Risk assessment and portfolio optimization.\nGenetics & Epidemiology → Evolutionary models and disease spread prediction",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Applications</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Applications</span>"
     ]
   },
   {
     "objectID": "chapter6.html#biology",
     "href": "chapter6.html#biology",
-    "title": "6  Applications",
-    "section": "6.2 Biology",
-    "text": "6.2 Biology\n\n6.2.1 Population Genetics – Evolutionary changes in gene frequencies are modeled with Markov chains.\n\n\n6.2.2 Ecological Modelling\nBalzter, H. (2000). Markov chain models for vegetation dynamics. Ecological modelling, 126(2-3), 139-154.\nExtracted “The aim of this paper is to assess the applicability of Markov chain models to predict vegetation changes using several different data sets, both from the scientific literature and own observations. It is anticipated that the results and the insights in model behaviour will also be useful for large-scale landscape ecosystem models by using Markov chains as submodels.”\n\n\n6.2.3 Epidemiology – Predicting disease spread using Markov models in SIR models.\nTeaching in the Time of the COVID-19 Pandemic: dynamic Markov models in epidemiology\n\nSusceptible Infected Recovered (SIR)\nSusceptible Exposed Infected Recovered (SEIR)\n\n\n6.2.3.1 Dynamic Markov Models (DMMs)\nDMMs refer to Markov models where transition probabilities change over time, making them more flexible than standard homogeneous Markov chains. These models are useful in scenarios where the system evolves dynamically, such as in financial markets, weather forecasting, and biological processes.\nAnother application of DMM\nGuo, X., Liu, Y., Tan, K., Mao, W., Jin, M., & Lu, H. (2021). Dynamic Markov Model: Password Guessing Using Probability Adjustment Method. Applied Sciences, 11(10), 4607. https://doi.org/10.3390/app11104607\nExtracted\n“Password attack technology is mainly used for recovering passwords…”\n\n\n6.2.3.2 Susceptible-Infected-Recovered (SIR) models\nThese model assumes people can be in 3 states:\n1 Susceptible: people have no immunity to the disease. These people can become infected by coming into contact with an infected person.\n2 Infected: people have the disease and they can spread it.\n3 Recovered people survive the disease and have immunity.\n\nThese are states as we saw before but in these models they are referred as compartments. For this reason models like these are called compartmental disease models. However, there is not much agreement on names, but you can think of these models as dynamic Markov models that come in two flavors, deterministic and stochastic.\nThey are “dynamic” because people move from one compartment (state) to the other at different rates over time. In other words, the transition probabilities are not fixed, they change over time.\nThe transition probabilities are themselves a function of other parameters in the model (which we will cover soon).\n\nThe SIR model description is extracted from here.",
+    "title": "8  Applications",
+    "section": "8.2 Biology",
+    "text": "8.2 Biology\n\n8.2.1 Population Genetics – Evolutionary changes in gene frequencies are modeled with Markov chains.\n\n\n8.2.2 Ecological Modelling\nBalzter, H. (2000). Markov chain models for vegetation dynamics. Ecological modelling, 126(2-3), 139-154.\nExtracted “The aim of this paper is to assess the applicability of Markov chain models to predict vegetation changes using several different data sets, both from the scientific literature and own observations. It is anticipated that the results and the insights in model behaviour will also be useful for large-scale landscape ecosystem models by using Markov chains as submodels.”\n\n\n8.2.3 Epidemiology – Predicting disease spread using Markov models in SIR models.\nTeaching in the Time of the COVID-19 Pandemic: dynamic Markov models in epidemiology\n\nSusceptible Infected Recovered (SIR)\nSusceptible Exposed Infected Recovered (SEIR)\n\n\n8.2.3.1 Dynamic Markov Models (DMMs)\nDMMs refer to Markov models where transition probabilities change over time, making them more flexible than standard homogeneous Markov chains. These models are useful in scenarios where the system evolves dynamically, such as in financial markets, weather forecasting, and biological processes.\nAnother application of DMM\nGuo, X., Liu, Y., Tan, K., Mao, W., Jin, M., & Lu, H. (2021). Dynamic Markov Model: Password Guessing Using Probability Adjustment Method. Applied Sciences, 11(10), 4607. https://doi.org/10.3390/app11104607\nExtracted\n“Password attack technology is mainly used for recovering passwords…”\n\n\n8.2.3.2 Susceptible-Infected-Recovered (SIR) models\nThese model assumes people can be in 3 states:\n1 Susceptible: people have no immunity to the disease. These people can become infected by coming into contact with an infected person.\n2 Infected: people have the disease and they can spread it.\n3 Recovered people survive the disease and have immunity.\n\nThese are states as we saw before but in these models they are referred as compartments. For this reason models like these are called compartmental disease models. However, there is not much agreement on names, but you can think of these models as dynamic Markov models that come in two flavors, deterministic and stochastic.\nThey are “dynamic” because people move from one compartment (state) to the other at different rates over time. In other words, the transition probabilities are not fixed, they change over time.\nThe transition probabilities are themselves a function of other parameters in the model (which we will cover soon).\n\nThe SIR model description is extracted from here.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Applications</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Applications</span>"
     ]
   },
   {
     "objectID": "chapter6.html#economics",
     "href": "chapter6.html#economics",
-    "title": "6  Applications",
-    "section": "6.3 Economics",
-    "text": "6.3 Economics\n\n6.3.1 Consumer Behavior Modeling – Predicting how consumers switch between different brands.\n\nSharma, V., & Sonwalkar, J. (2016). Predicting the Switching Intention of Cell-Phone Brands: Application of Markov Chain Models. Journal of Management Research and Analysis, 3(2), 95-100.\n\n\nThe above image is extracted from the paper “Sharma, V., & Sonwalkar, J. (2016). Predicting the Switching Intention of Cell-Phone Brands: Application of Markov Chain Models. Journal of Management Research and Analysis, 3(2), 95-100.”\n\n\n6.3.2 Macroeconomic Modeling – Analyzing business cycles and economic growth using Markov processes.\n\n\n6.3.3 Income Distribution – Modeling income mobility across different economic classes.",
+    "title": "8  Applications",
+    "section": "8.3 Economics",
+    "text": "8.3 Economics\n\n8.3.1 Consumer Behavior Modeling – Predicting how consumers switch between different brands.\n\nSharma, V., & Sonwalkar, J. (2016). Predicting the Switching Intention of Cell-Phone Brands: Application of Markov Chain Models. Journal of Management Research and Analysis, 3(2), 95-100.\n\n\nThe above image is extracted from the paper “Sharma, V., & Sonwalkar, J. (2016). Predicting the Switching Intention of Cell-Phone Brands: Application of Markov Chain Models. Journal of Management Research and Analysis, 3(2), 95-100.”\n\n\n8.3.2 Macroeconomic Modeling – Analyzing business cycles and economic growth using Markov processes.\n\n\n8.3.3 Income Distribution – Modeling income mobility across different economic classes.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Applications</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Applications</span>"
     ]
   },
   {
     "objectID": "chapter6.html#finance",
     "href": "chapter6.html#finance",
-    "title": "6  Applications",
-    "section": "6.4 Finance",
-    "text": "6.4 Finance\n\n6.4.1 Stock Price Modeling – The Markov property is fundamental in models like the Black-Scholes model.\n\n\n6.4.2 Credit Ratings – Credit rating transitions of companies are often modeled using Markov chains.\n\n\n6.4.3 Risk Management – Estimating probabilities of financial crises based on economic indicators.",
+    "title": "8  Applications",
+    "section": "8.4 Finance",
+    "text": "8.4 Finance\n\n8.4.1 Stock Price Modeling – The Markov property is fundamental in models like the Black-Scholes model.\n\n\n8.4.2 Credit Ratings – Credit rating transitions of companies are often modeled using Markov chains.\n\n\n8.4.3 Risk Management – Estimating probabilities of financial crises based on economic indicators.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Applications</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Applications</span>"
     ]
   },
   {
     "objectID": "chapter6.html#insurance",
     "href": "chapter6.html#insurance",
-    "title": "6  Applications",
-    "section": "6.5 Insurance",
-    "text": "6.5 Insurance\n\n6.5.1 Actuarial Science – Predicting claim occurrences and policyholder behavior.\n\n\n6.5.2 Risk Analysis – Assessing life insurance risks with Markovian mortality models.\n\n\n6.5.3 Policyholder Behavior – Modeling lapse rates and claims under different conditions.",
+    "title": "8  Applications",
+    "section": "8.5 Insurance",
+    "text": "8.5 Insurance\n\n8.5.1 Actuarial Science – Predicting claim occurrences and policyholder behavior.\n\n\n8.5.2 Risk Analysis – Assessing life insurance risks with Markovian mortality models.\n\n\n8.5.3 Policyholder Behavior – Modeling lapse rates and claims under different conditions.",
     "crumbs": [
-      "<span class='chapter-number'>6</span>  <span class='chapter-title'>Applications</span>"
+      "<span class='chapter-number'>8</span>  <span class='chapter-title'>Applications</span>"
     ]
   },
   {
     "objectID": "summary.html",
     "href": "summary.html",
-    "title": "7  Summary",
+    "title": "9  Summary",
     "section": "",
     "text": "In summary, this book has no content whatsoever.",
     "crumbs": [
-      "<span class='chapter-number'>7</span>  <span class='chapter-title'>Summary</span>"
+      "<span class='chapter-number'>9</span>  <span class='chapter-title'>Summary</span>"
     ]
   }
 ]

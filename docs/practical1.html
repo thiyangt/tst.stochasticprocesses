@@ -68,7 +68,7 @@ pre > code.sourceCode > span > a:first-child::before { text-decoration: underlin
 <script src="site_libs/quarto-search/fuse.min.js"></script>
 <script src="site_libs/quarto-search/quarto-search.js"></script>
 <meta name="quarto:offset" content="./">
-<link href="./chapter5.html" rel="next">
+<link href="./chapter3.html" rel="next">
 <link href="./chapter2.html" rel="prev">
 <script src="site_libs/quarto-html/quarto.js" type="module"></script>
 <script src="site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
@@ -200,26 +200,38 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous Parameter Markov Chains</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">chapter32.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Birth Process, Death Process and Birth-Death Process.</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Birth Process, Death Process and Birth-Death Process.</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter4.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Transition Probabilities and Instantaneous Transition Rates</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transition Probabilities and Instantaneous Transition Rates</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Applications</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Applications</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -326,18 +338,18 @@ window.Quarto = {
 <span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>mat <span class="ot">&lt;-</span> <span class="fu">matrix</span>(<span class="fu">c</span>(<span class="fl">0.5</span>, <span class="fl">0.5</span>, <span class="fl">0.7</span>, <span class="fl">0.3</span>), <span class="at">byrow=</span><span class="cn">TRUE</span>, <span class="at">ncol=</span><span class="dv">2</span>)</span>
 <span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a><span class="fu">simmarkov</span>(init, mat, <span class="dv">100</span>, <span class="fu">c</span>(<span class="st">"Rainy"</span>, <span class="st">"Sunny"</span>))</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 <div class="cell-output cell-output-stdout">
-<pre><code>  [1] "Sunny" "Rainy" "Sunny" "Rainy" "Rainy" "Sunny" "Rainy" "Rainy" "Sunny"
- [10] "Rainy" "Rainy" "Sunny" "Sunny" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy"
- [19] "Rainy" "Rainy" "Rainy" "Rainy" "Sunny" "Sunny" "Rainy" "Sunny" "Rainy"
- [28] "Rainy" "Sunny" "Rainy" "Rainy" "Rainy" "Rainy" "Rainy" "Rainy" "Sunny"
- [37] "Sunny" "Sunny" "Rainy" "Rainy" "Rainy" "Rainy" "Rainy" "Sunny" "Rainy"
- [46] "Rainy" "Rainy" "Sunny" "Sunny" "Rainy" "Sunny" "Sunny" "Rainy" "Sunny"
- [55] "Rainy" "Rainy" "Sunny" "Rainy" "Rainy" "Rainy" "Rainy" "Sunny" "Rainy"
- [64] "Rainy" "Rainy" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy" "Rainy"
- [73] "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy" "Sunny" "Sunny"
- [82] "Rainy" "Rainy" "Sunny" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy" "Rainy"
- [91] "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Sunny"
-[100] "Rainy" "Rainy"</code></pre>
+<pre><code>  [1] "Sunny" "Rainy" "Rainy" "Rainy" "Rainy" "Rainy" "Rainy" "Sunny" "Sunny"
+ [10] "Rainy" "Sunny" "Rainy" "Rainy" "Rainy" "Sunny" "Sunny" "Sunny" "Sunny"
+ [19] "Rainy" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Sunny" "Rainy"
+ [28] "Sunny" "Sunny" "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy"
+ [37] "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Sunny" "Rainy" "Rainy"
+ [46] "Sunny" "Rainy" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy" "Rainy"
+ [55] "Rainy" "Sunny" "Rainy" "Rainy" "Rainy" "Sunny" "Rainy" "Rainy" "Sunny"
+ [64] "Rainy" "Rainy" "Sunny" "Rainy" "Sunny" "Rainy" "Rainy" "Sunny" "Rainy"
+ [73] "Sunny" "Rainy" "Rainy" "Rainy" "Sunny" "Rainy" "Rainy" "Rainy" "Sunny"
+ [82] "Rainy" "Rainy" "Rainy" "Sunny" "Rainy" "Rainy" "Rainy" "Sunny" "Rainy"
+ [91] "Sunny" "Rainy" "Sunny" "Rainy" "Sunny" "Sunny" "Sunny" "Rainy" "Sunny"
+[100] "Sunny" "Rainy"</code></pre>
 </div>
 </div>
 </section>
@@ -828,8 +840,8 @@ Visualise the Markov chain</code></pre>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
-      <a href="./chapter5.html" class="pagination-link" aria-label="Birth Process, Death Process and Birth-Death Process.">
-        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Birth Process, Death Process and Birth-Death Process.</span></span> <i class="bi bi-arrow-right-short"></i>
+      <a href="./chapter3.html" class="pagination-link" aria-label="Continuous Parameter Markov Chains">
+        <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous Parameter Markov Chains</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

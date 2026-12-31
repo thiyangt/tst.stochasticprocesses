@@ -1,165 +1,637 @@
-# Discrete Parameter Markov Chains
-
-## Introduction
-
-A discrete parameter Markov chain process is a modeling approach used to represent systems that evolve over time in **discrete steps**, where the **future state depends only on the current state**. This is very useful in analyzing distinct states and transitions. Discrete Parameter Markov Chains is also known as "Discrete-time Markov Chains".    
-
-**Definition**
-
-Let $\{X_n; n = 0, 1, 2, ...\}$ be a stochastic process that takes on a finite or countable number of possible values. If $X_n=i,$ then the process is said to be in state $i$ at time $n$.
-
-The discrete-parameter, discrete state stochastic process $\{X_n; n=0, 1, 2,...\}$ is called a **discrete-parameter Markov chain** if for all states $i_0, i_1,...i_{n-1}, i, j$ and all $n \geq 0$,
+# Continuous Parameter Markov Chains
 
 
+Suppose that we have a continuous-time stochastic process
 
-$$P(X_{n+1}=j|X_n=i, X_{n-1}=i_{n-1}, ..., X_1=i_1, X_0=i_0) = P(X_{n+1}=j|X_n=i).$$
-
-
-<!--This means, for a Markov
-chain, the conditional distribution of any **future state** $X_{n+1}$, given the **past states**
-$X_0, X_1,...X_{n-1}$ and the **present state** $X_n$, is independent of the past states and depends only on the present state.-->
-
-This means, a stochastic process is a Markov chain if the probability of moving to the next state depends only on the current state and not on the sequence of events that preceded it.
-
-## One-step transition probabilities
-
-
-We have a set of states, $S = \{i_0, i_1, i_2,...i_{n-1}, i, j\}$. The process starts in one of these states and moves successively from one state to another. Each move is called a **step**.
-
-
-$P_{nij} = P(X_{n+1}=j|X_n=i, X_{n-1}=i_{n-1}, ..., X_1=i_1, X_0=i_0) = P(X_{n+1}=j|X_n=i)$
-
-
-If the chain is currently in state $i$, then
-it moves to state $j$ at the next step with a probability denoted by $p_{nij}$ , and this
-probability does not depend upon which states the chain was in before the current state.
-
-The probabilities $p_{nij}$ are called one-step transition probabilities.
-
-## Time Homogeneous Discrete-Parameter Markov Chain
-
-If the conditional probability $P(X_{n+1}=j|X_n=i)$ does not depend on $n$, then the process is known as time homogeneous Markov chain process or stationary Markov chain process. Then we can write the conditional probability $p_{nij}$ as $P_{i,j}$. Moreover, when there is no risk of confusion, 
-we can write $P_{i,j}$ simply as $P_{ij}$. 
-
-
-### Intuition behind time-homogenous Markov chain process
-
-**Example 1:**
-
-Suppose we observe the condition of crop's soil moisture on every morning. We record the conditions as dry, normal and wet. Let's denote the states as follows:
-
-- state 0: dry 
-
-- state 1: normal 
-
-- state 2: wet
-
-Let's assume that the soil moisture condition on a given day depends only on the moisture condition of the previous day. Furthermore, in this case conditional probability $P(X_{n+1}=j|X_n=i)$ actually depend on $n$. The probability of moving wet to wet $P(X_{n+1}=2|X_n=2)$ is not same for the whole year. This probability is small during the dry season and very high during the rainy season. If you are living in a country with four seasons, then this probability will vary according to the seasons: winter, summer, spring, and autumn. Hence, this is a non-stationary discrete-parameter discrete-state space Markov chain process. We can use a stationary Markov chain only for a short period of time. 
-
-In this book we only consider time-homogeneous Markov chain processes.
-
-
-**Example 2**
-
-Let's consider modeling the mood of a person as a time-homogeneous Markov chain with three states: 
-
-- state 0: happy
-
-- state 1: neutral
-
-- state 2: sad
-
-Here is the time homogeneous transition probability matrix 
-
-$$P = \left[\begin{array}{cccccccc}
-p_{00} & p_{01} & p_{02} & ...\\
-p_{10} & p_{11} & p_{12} & ...\\
-. & . & . & ...\\
-p_{i0} & p_{i1} & p_{i2} & ...\\
-. & . & . & ...
-\end{array}\right]$$
-
-
-
-## Exercise 
-
-1. Suppose there are two types of crops (Crop A and Crop B) planted in different fields, and farmers perform certain operations that may affect the composition of crops in each field. After each agricultural season, a random selection of crops from one field is transferred to the other. Let $X\_t$ denote the number of Crop A plants in the first field after the $t$th season. What are the parameter space and state space for this agricultural scenario, and can $\{X\_t\}$ be considered a Markov chain given certain conditions on the planting and transfer processes?
-
-## One-step transition probability matrix
-
-Let $P$ denote the matrix of one-step transition probabilities $P_{ij}$, so that
-
-$$P = \left[\begin{array}{cccccccc}
-p_{00} & p_{01} & p_{02} & ...\\
-p_{10} & p_{11} & p_{12} & ...\\
-. & . & . & ...\\
-p_{i0} & p_{i1} & p_{i2} & ...\\
-. & . & . & ...
-\end{array}\right]$$
-
-Since probabilities are nonnegative and since
-the process must make a transition into some state, we have
-
-$p_{ij} \geq 0,$ for $i, j \geq 0$, $\sum_{j=0}^\infty p_{ij} = 1,$ for $i = 0, 1, ...$
-
-## Higher (n-step) transition probabilities 
-
-$P_{ij}$ - One step transition probabilities
-
-$P^n_{ij}$ - n - step transition probabilities
-
-Probability that a process in state $i$ will be in state $j$ after $n$ additional transitions. That is,
-
-$$P^n_{ij}=P(X_{n+k}=j|X_k=i), \text{ } n\geq 0, \text{ }i, j \geq 0.$$
-
-## Chapman-Kolmogorov equations
-
-$$P_{ij}^{n+m}=\sum_{k=0}^{\infty}P_{ik}^nP_{kj}^m\text{ for all n, m} \geq 0, \text{ all i, j,}$$
-where, $P^n_{ik}P^m_{kj}$ represents the probability that starting in $i$ the process will go to state $j$ in $n+m$ with an intermediate stop in state $k$ after $n$ steps.
-
-This can be used to compute $n$-step transition probabilities
-
-## Exercise
-
-1. Show that $P_{ij}^{n+m}=\sum_{k=0}^{\infty}P_{ik}^nP_{kj}^m\text{ for all n, m} \geq 0, \text{ all i, j.}$
-
-## $n$ - step transition matrix
-
-
-The n-step transition matrix is
-
-$$\mathbf{P}^{(n)} = \left[\begin{array}
-{rrrr}
-P_{00}^{(n)} & P_{01}^{(n)} & P_{02}^{(n)} & ...\\
-P_{10}^{(n)} & P_{11}^{(n)} & P_{12}^{(n)} & ...\\
-. & .  & . & ...\\
-. & .  & . & ...\\
-. & .  & . & ...\\
-\end{array}\right]
 $$
-The Chapman-Kolmogrov equations imply 
+\{N(t); t \geq 0\}
+$$
 
-$$\mathbf{P}^{(n+m)}=P^{(n)}P^{(m)}.$$
-  
-In particular, 
-  
-  $$\mathbf{P}^{(2)}=\mathbf{P}^{(1)}\mathbf{P}^{(1)}=\mathbf{P}\mathbf{P}=\mathbf{P}^2.$$
-  By induction, 
+taking values in the set of nonnegative integers.
 
-$$\mathbf{P}^{(n)}=\mathbf{P}^{(n-1+1)}=\mathbf{P}^{n-1}\mathbf{P}=\mathbf{P}^n.$$
+The process is called a **continuous-parameter Markov chain** if, for all $0 \leq u < v$, $w > 0$, and nonnegative integers $i,j,k$,
+
+$$
+\begin{aligned}
+&P[N(v+w)=k \mid N(v)=j,N(u)=i]\\
+&\qquad = P[N(v+w)=k \mid N(v)=j].
+\end{aligned}
+$$
+
+This is known as the **Markov property**.
+
+## The Markov Property
+
+In other words, a continuous-time Markov chain is a stochastic process in which the conditional distribution of the future, given the present and the past, depends only on the present state.
+
+$$
+\boxed{
+\text{Future} \perp\!\!\!\perp \text{Past}
+\mid \text{Present}
+}
+$$
+
+The future evolution of the process does not depend on how it arrived at its current state.
+
+### Homogeneous Markov Chains
+
+If
+
+$$
+P[N(v+w)=k \mid N(v)=j]
+$$
+
+is independent of the current time $v$, the continuous-time Markov chain is said to have **stationary** or **homogeneous transition probabilities**.
+
+Otherwise, it is called a nonhomogeneous continuous-time Markov chain.
+
+## Discrete-Time versus Continuous-Time Markov Chains
+
+### Discrete-Time Markov Chain (DTMC)
+
+- The process is observed at discrete time points.
+- Transitions occur at time points such as $1,2,3,\ldots$.
+- The transition probabilities are described by a transition probability matrix.
+
+### Continuous-Time Markov Chain (CTMC)
+
+- The process evolves continuously over time.
+- Transitions can occur at any time $t \geq 0$.
+- The time spent in a state is a random variable.
+- Transition probabilities are described as functions of elapsed time.
+
+## Visualising the Difference
+
+### Discrete-Time Markov Chain
+
+The process changes state at discrete time points.
+
+$$
+0 \longrightarrow 1 \longrightarrow 2
+\longrightarrow 3 \longrightarrow \cdots
+$$
+
+### Continuous-Time Markov Chain
+
+The process can change state at any instant. The time intervals between successive transitions are random.
+
+In-class visual demo: Unlike a discrete-time Markov chain, transitions in a continuous-time Markov chain do not necessarily occur at equally spaced time intervals. The process can also remain in a state for a random duration before changing to another state.
+
+## Transition Probabilities
+
+### Recap: Discrete-Time Markov Chains
+
+For a discrete-time Markov chain, the $n$-step transition probability is
+
+$$
+p_{ij}^{(n)}
+=
+P[X_{n}=j \mid X_0=i].
+$$
+
+It represents the probability of moving from state $i$ to state $j$ in $n$ steps.
+
+### Transition Probabilities of Continuous-Time Markov Chains
+
+For a continuous-time Markov chain, define
+
+$$
+p_{ij}(s,t)
+=
+P[N(t)=j \mid N(s)=i],
+\qquad 0 \leq s < t.
+$$
+
+This represents the probability that the process, starting in state $i$ at time $s$, will be in state $j$ at time $t$.
+
+## Homogeneous Transition Probabilities
+
+If the transition probabilities depend only on the length of the time interval $t-s$, they are called **homogeneous transition probabilities**.
+
+In this case,
+
+$$
+p_{ij}(s,t)=p_{ij}(t-s).
+$$
+
+For convenience, we write
+
+$$
+p_{ij}(t)
+=
+P[N(s+t)=j \mid N(s)=i].
+$$
+
+Here, $p_{ij}(t)$ represents the probability that the process, currently in state $i$, will be in state $j$ after an elapsed time of $t$.
+
+Unless otherwise stated, we assume that the transition probabilities are homogeneous.
+
+## Poisson Process
+
+Let $N(t)$ denote the total number of events that have occurred up to time $t$.
+
+The stochastic process
+
+$$
+\{N(t);t\geq 0\}
+$$
+
+is called a **Poisson process with rate $\lambda$** if it satisfies the following conditions.
+
+1. **Initial condition:**
+
+   $$
+   N(0)=0.
+   $$
+
+2. **Independent increments:**
+
+   The numbers of events occurring in disjoint time intervals are independent.
+
+3. **Small-interval probabilities:**
+
+   For any $t \geq 0$, as $h \rightarrow 0^+$,
+
+   $$
+   P[N(t+h)-N(t)=k]
+   =
+   \begin{cases}
+   \lambda h+o(h), & k=1,\\
+   o(h), & k\geq 2,\\
+   1-\lambda h+o(h), & k=0.
+   \end{cases}
+   $$
+
+Here, $\lambda > 0$ is the average event rate per unit time.
+
+## Understanding the Small-Interval Probabilities
+
+For a sufficiently small time interval of length $h$:
+
+- The probability of exactly one event is approximately $\lambda h$.
+- The probability of two or more events is negligible compared with $h$.
+- The probability of no event is approximately $1-\lambda h$.
+
+The notation $o(h)$ represents a function whose magnitude approaches zero faster than $h$.
+
+Mathematically,
+
+$$
+\lim_{h\rightarrow 0^+}\frac{o(h)}{h}=0.
+$$
+
+The third condition also implies that the process has stationary increments.
+
+## Theorem: A Poisson Process is a Markov Process
+
+Suppose that
+
+$$
+\{N(t);t\geq 0\}
+$$
+
+is a Poisson process with rate $\lambda$.
+
+Then, $\{N(t);t\geq 0\}$ is a Markov process.
+
+### Explanation
+
+The number of events occurring in the future depends only on the number of events that have occurred up to the present time, and not on the earlier history of the process.
+
+This follows from the independent increments property of the Poisson process.
+
+## Theorem: Distribution of the Number of Events
+
+Suppose that
+
+$$
+\{N(t);t\geq 0\}
+$$
+
+is a Poisson process with rate $\lambda$.
+
+Then, the number of events occurring in any interval of length $t$ follows a Poisson distribution with parameter $\lambda t$.
+
+That is, for all $s,t\geq 0$ and $n=0,1,2,\ldots$,
+
+$$
+\boxed{
+P[N(s+t)-N(s)=n]
+=
+\frac{e^{-\lambda t}(\lambda t)^n}{n!}
+}
+$$
+
+Therefore,
+
+$$
+N(s+t)-N(s)\sim \operatorname{Poisson}(\lambda t).
+$$
+
+## Transition Probabilities of a Poisson Process
+
+For a Poisson process with rate $\lambda$, suppose the process is currently in state $i$.
+
+The probability that the process will be in state $j$ after time $t$ is
+
+$$
+p_{ij}(t)
+=
+P[N(s+t)=j\mid N(s)=i].
+$$
+
+Using the independent increments property,
+
+$$
+\begin{aligned}
+p_{ij}(t)
+&=P[N(s+t)-N(s)=j-i]\\
+&=\frac{e^{-\lambda t}(\lambda t)^{j-i}}{(j-i)!},
+\qquad j\geq i.
+\end{aligned}
+$$
+
+Hence,
+
+$$
+\boxed{
+p_{ij}(t)=
+\begin{cases}
+\displaystyle
+\frac{e^{-\lambda t}(\lambda t)^{j-i}}{(j-i)!},
+& j\geq i,\\[10pt]
+0, & j<i.
+\end{cases}
+}
+$$
+
+## Example: Poisson Process
+
+Suppose that customers arrive at a service centre according to a Poisson process with an average arrival rate of 3 customers per hour.
+
+Let $N(t)$ denote the number of customer arrivals in $t$ hours.
+
+Find the probability that exactly 2 customers arrive during a one-hour period.
+
+### Solution
+
+Given:
+
+$$
+\lambda=3,\qquad t=1,\qquad n=2.
+$$
+
+Using the Poisson probability formula,
+
+$$
+\begin{aligned}
+P[N(1)=2]
+&=\frac{e^{-3}(3)^2}{2!}\\
+&\approx 0.2240.
+\end{aligned}
+$$
+
+Therefore, the probability that exactly two customers arrive during one hour is approximately $0.2240$.
+
+## Summary
+
+In this lecture, we discussed:
+
+- The Markov property in continuous-time stochastic processes.
+- The distinction between discrete-time and continuous-time Markov chains.
+- Homogeneous and nonhomogeneous transition probabilities.
+- The definition and properties of a Poisson process.
+- The relationship between Poisson processes and Markov processes.
+- Transition probabilities of a Poisson process.
 
 
-## $n$ - step transition matrix
-  
-  **Proposition**
-  
-  $$P^{(n)} = P^n = P \times P \times P \times ... \times P, \text{ } n \geq 1.$$
-    That is, $P^{(n)}$ is equal to $P$ multiplied by itself $n$ times.
+## Inter arrival Times of a Poisson Process
 
+Consider a Poisson process with rate $\lambda$, where $\lambda > 0$.
 
+Let $T_1$ denote the time elapsed until the first arrival. For $n > 1$, let $T_n$ denote the time elapsed between the $(n-1)$th arrival and the $n$th arrival.
 
-## Classification of states
+The sequence
 
-## Limiting probabilities
+$$
+T_1,T_2,T_3,\ldots
+$$
 
-## Applications
+is called the **sequence of interarrival times** of the Poisson process.
+
+For example:
+
+- $T_1$ is the time until the first arrival.
+- $T_2$ is the time between the first and second arrivals.
+- $T_3$ is the time between the second and third arrivals.
+
+We now determine the probability distribution of these interarrival times.
+
+## Distribution of Interarrival Times
+
+**Proposition**
+
+Let $\{N(t),t\geq 0\}$ be a Poisson process with rate $\lambda$. Then the interarrival times
+
+$$
+T_1,T_2,T_3,\ldots
+$$
+
+are independent and identically distributed random variables, each following an exponential distribution with rate parameter $\lambda$.
+
+That is,
+
+$$
+T_n\sim \operatorname{Exponential}(\lambda),
+\qquad n=1,2,\ldots
+$$
+
+The probability density function of each interarrival time is
+
+$$
+f_T(t)=
+\begin{cases}
+\lambda e^{-\lambda t}, & t\geq 0,\\
+0, & \text{otherwise}.
+\end{cases}
+$$
+
+The corresponding cumulative distribution function is
+
+$$
+F_T(t)=P(T_n\leq t)=1-e^{-\lambda t},
+\qquad t\geq 0.
+$$
+
+Therefore,
+
+$$
+P(T_n>t)=e^{-\lambda t},
+\qquad t\geq 0.
+$$
+
+The mean and variance of an interarrival time are
+
+$$
+E(T_n)=\frac{1}{\lambda}
+$$
+
+and
+
+$$
+\operatorname{Var}(T_n)=\frac{1}{\lambda^2}.
+$$
+
+**Interpretation**
+
+The interarrival times are random, but their probability distributions are identical. The time between successive arrivals follows an exponential distribution, and successive interarrival times are independent.
+
+## The Memoryless Property of the Exponential Distribution
+
+One of the most important properties of the exponential distribution is its **memoryless property**.
+
+If $X$ follows an exponential distribution with rate parameter $\lambda>0$, then
+
+$$
+P(X>a+x\mid X>a)=P(X>x),
+$$
+
+for all $a,x\geq 0$.
+
+This means that the probability of waiting at least another $x$ units of time, given that no event has occurred during the first $a$ units of time, is the same as the probability of waiting at least $x$ units of time from the beginning.
+
+In other words, the exponential distribution has no memory of how much time has already elapsed.
+
+**Proof:** In-class exercise.
+
+\vspace{4cm}
+
+### Example: Customer Arrivals at a Railway Reservation Counter
+
+The number of customers arriving at a railway reservation counter follows a Poisson process with rate
+
+$$
+\lambda=10\text{ customers per hour}.
+$$
+
+Answer the following questions.
+
+1. Find the probability that exactly two customers arrive between 11:00 a.m. and 11:20 a.m.
+
+2. Find the probability that exactly three customers arrive between 11:00 a.m. and 11:20 a.m. and exactly seven customers arrive between 11:20 a.m. and 12:00 noon.
+
+**Hint:** Use the stationary and independent increments properties of a Poisson process.
+
+### Example: Interarrival Times and the Memoryless Property
+
+Let $\{N(t),t\geq 0\}$ be a Poisson process with rate
+
+$$
+\lambda=2.
+$$
+
+Let $T_1,T_2,\ldots$ denote the corresponding interarrival times.
+
+Answer the following questions.
+
+**(i)** Find the probability that the first arrival occurs after time $t=0.5$.
+
+**(ii)** Given that no arrivals have occurred before time $t=1$, find
+
+$$
+P(T_1>3\mid T_1>1).
+$$
+
+**(iii)** Given that the third arrival occurs at time $t=2$, find the probability that the fourth arrival occurs after time $t=4$.
+
+**(iv)** Suppose that we start observing the process at time $t=10$. Let $T_1$ denote the time elapsed from the start of observation until the first subsequent arrival.
+
+Find the mean and variance of $T_1$.
+
+**Hint:** Recall the independent increments and memoryless properties of a Poisson process.
+
+## Arrival Times (Waiting Times)
+
+**Waiting Time Until the $n$th Arrival**
+
+Let $\{N(t),t\geq 0\}$ be a Poisson process with rate $\lambda$.
+
+The interarrival times $T_1,T_2,\ldots$ are independent and identically distributed random variables such that
+
+$$
+T_n\sim \operatorname{Exponential}(\lambda).
+$$
+
+Another quantity of interest is the **arrival time of the $n$th event**, also called the **waiting time until the $n$th event**.
+
+Let $W_n$ denote the time at which the $n$th event occurs.
+
+The arrival times can be expressed in terms of the interarrival times as follows:
+
+$$
+\begin{aligned}
+W_1 &= T_1,\\
+W_2 &= T_1+T_2,\\
+W_3 &= T_1+T_2+T_3,\\
+&\ \vdots\\
+W_n &= T_1+T_2+\cdots+T_n.
+\end{aligned}
+$$
+
+Thus, the waiting time until the $n$th arrival is the sum of the first $n$ interarrival times.
+
+### Distribution of the Waiting Time Until the $n$th Arrival
+
+Since the interarrival times are independent and identically distributed exponential random variables with rate parameter $\lambda$, their sum follows a Gamma distribution.
+
+Therefore,
+
+$$
+W_n=T_1+T_2+\cdots+T_n
+$$
+
+has a Gamma distribution with shape parameter $n$ and rate parameter $\lambda$.
+
+That is,
+
+$$
+W_n\sim \operatorname{Gamma}(n,\lambda).
+$$
+
+The probability density function of $W_n$ is
+
+$$
+f_{W_n}(w)=
+\begin{cases}
+\displaystyle
+\frac{\lambda^n w^{n-1}e^{-\lambda w}}{(n-1)!},
+& w\geq 0,\\[8pt]
+0, & \text{otherwise}.
+\end{cases}
+$$
+
+The mean and variance of the waiting time until the $n$th arrival are
+
+$$
+E(W_n)=\frac{n}{\lambda}
+$$
+
+and
+
+$$
+\operatorname{Var}(W_n)=\frac{n}{\lambda^2}.
+$$
+
+**Interpretation**
+
+As the number of arrivals increases, the expected waiting time increases proportionally to the number of arrivals.
+
+For example, if arrivals occur at an average rate of 10 per hour, the expected waiting time until the 10th arrival is one hour.
+
+## Example: Machine Failures in a Manufacturing Plant
+
+Suppose that machine failures in a manufacturing plant occur according to a Poisson process with rate
+
+$$
+\lambda=4\text{ failures per day}.
+$$
+
+Answer the following questions.
+
+**(i)** What is the expected time until the 50th machine failure occurs?
+
+**(ii)** Using the Central Limit Theorem (CLT), approximate the probability that the elapsed time between the 50th and the 70th machine failures exceeds 6 days.
+
+**Hint:** Let $T_n$ denote the interarrival time between the $(n-1)$th and $n$th failures. Recall that the interarrival times are independent and identically distributed exponential random variables.
+
+**Solution**
+
+**(i)** The waiting time until the 50th failure is
+
+$$
+W_{50}=T_1+T_2+\cdots+T_{50}.
+$$
+
+Since each interarrival time has an exponential distribution with rate $\lambda=4$,
+
+$$
+E(T_n)=\frac{1}{4}.
+$$
+
+Therefore,
+
+$$
+E(W_{50})=\frac{50}{4}
+=\boxed{12.5\text{ days}}.
+$$
+
+**(ii)** The elapsed time between the 50th and 70th failures is
+
+$$
+W_{70}-W_{50}
+=T_{51}+T_{52}+\cdots+T_{70}.
+$$
+
+There are 20 independent and identically distributed exponential random variables in this sum.
+
+Let
+
+$$
+S=W_{70}-W_{50}.
+$$
+
+Using the properties of the exponential distribution,
+
+$$
+E(S)=\frac{20}{4}=5
+$$
+
+and
+
+$$
+\operatorname{Var}(S)=\frac{20}{4^2}
+=1.25.
+$$
+
+Therefore, by the Central Limit Theorem,
+
+$$
+S\approx N(5,1.25).
+$$
+
+Hence,
+
+$$
+\begin{aligned}
+P(S>6)
+&\approx P\left(
+Z>\frac{6-5}{\sqrt{1.25}}
+\right)\\
+&=P(Z>0.8944)\\
+&=1-\Phi(0.8944)\\
+&\approx \boxed{0.1855}.
+\end{aligned}
+$$
+
+Thus, the approximate probability that the elapsed time between the 50th and 70th failures exceeds 6 days is **0.1855**.
+
+**Verification using R**
+
+```{r}
+# CLT approximation
+1 - pnorm(6, mean = 5, sd = sqrt(1.25))
+
+# Exact probability using the Gamma distribution
+1 - pgamma(6, shape = 20, rate = 4)
+```
+
+## Acknowledgements
+
+The content of these lecture notes is mainly based on the following references:
+
+1. Ross, S. M. *Introduction to Probability Models*.
+
+2. Pishro-Nik, H. (2014). *Introduction to Probability, Statistics, and Random Processes*. Kappa Research LLC.
+
+.
+

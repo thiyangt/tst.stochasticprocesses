@@ -7,7 +7,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
 
-<title>5&nbsp; Transition Probabilities and Instantaneous Transition Rates – Introduction to Stochastic Processes</title>
+<title>7&nbsp; Transition Probabilities and Instantaneous Transition Rates – Introduction to Stochastic Processes</title>
 <style>
 /* Default styles provided by pandoc.
 ** See https://pandoc.org/MANUAL.html#variables-for-html for config info.
@@ -114,7 +114,7 @@ window.Quarto = {
       <button type="button" class="quarto-btn-toggle btn" data-bs-toggle="collapse" role="button" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">
         <i class="bi bi-layout-text-sidebar-reverse"></i>
       </button>
-        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter4.html"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Transition Probabilities and Instantaneous Transition Rates</span></a></li></ol></nav>
+        <nav class="quarto-page-breadcrumbs" aria-label="breadcrumb"><ol class="breadcrumb"><li class="breadcrumb-item"><a href="./chapter4.html"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transition Probabilities and Instantaneous Transition Rates</span></a></li></ol></nav>
         <a class="flex-grow-1" role="navigation" data-bs-toggle="collapse" data-bs-target=".quarto-sidebar-collapse-item" aria-controls="quarto-sidebar" aria-expanded="false" aria-label="Toggle sidebar navigation" onclick="if (window.quartoToggleHeadroom) { window.quartoToggleHeadroom(); }">      
         </a>
       <button type="button" class="btn quarto-search-button" aria-label="Search" onclick="window.quartoOpenSearch();">
@@ -165,26 +165,38 @@ window.Quarto = {
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
+  <a href="./chapter3.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Continuous Parameter Markov Chains</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
+  <a href="./chapter32.html" class="sidebar-item-text sidebar-link">
+ <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">chapter32.html</span></span></a>
+  </div>
+</li>
+        <li class="sidebar-item">
+  <div class="sidebar-item-container"> 
   <a href="./chapter5.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Birth Process, Death Process and Birth-Death Process.</span></span></a>
+ <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Birth Process, Death Process and Birth-Death Process.</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter4.html" class="sidebar-item-text sidebar-link active">
- <span class="menu-text"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Transition Probabilities and Instantaneous Transition Rates</span></span></a>
+ <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transition Probabilities and Instantaneous Transition Rates</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./chapter6.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Applications</span></span></a>
+ <span class="menu-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Applications</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
   <div class="sidebar-item-container"> 
   <a href="./summary.html" class="sidebar-item-text sidebar-link">
- <span class="menu-text"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
+ <span class="menu-text"><span class="chapter-number">9</span>&nbsp; <span class="chapter-title">Summary</span></span></a>
   </div>
 </li>
         <li class="sidebar-item">
@@ -203,19 +215,19 @@ window.Quarto = {
     <h2 id="toc-title">Table of contents</h2>
    
   <ul>
-  <li><a href="#transition-probabilities" id="toc-transition-probabilities" class="nav-link active" data-scroll-target="#transition-probabilities"><span class="header-section-number">5.1</span> Transition Probabilities</a>
+  <li><a href="#transition-probabilities" id="toc-transition-probabilities" class="nav-link active" data-scroll-target="#transition-probabilities"><span class="header-section-number">7.1</span> Transition Probabilities</a>
   <ul class="collapse">
-  <li><a href="#instantaneous-transition-rates" id="toc-instantaneous-transition-rates" class="nav-link" data-scroll-target="#instantaneous-transition-rates"><span class="header-section-number">5.1.1</span> Instantaneous Transition Rates</a></li>
-  <li><a href="#probability-of-remaining-in-the-same-state" id="toc-probability-of-remaining-in-the-same-state" class="nav-link" data-scroll-target="#probability-of-remaining-in-the-same-state"><span class="header-section-number">5.1.2</span> Probability of Remaining in the Same State</a></li>
-  <li><a href="#numerical-example-machine-failure" id="toc-numerical-example-machine-failure" class="nav-link" data-scroll-target="#numerical-example-machine-failure"><span class="header-section-number">5.1.3</span> Numerical Example: Machine Failure</a></li>
-  <li><a href="#transition-probabilities-versus-instantaneous-transition-rates" id="toc-transition-probabilities-versus-instantaneous-transition-rates" class="nav-link" data-scroll-target="#transition-probabilities-versus-instantaneous-transition-rates"><span class="header-section-number">5.1.4</span> Transition Probabilities versus Instantaneous Transition Rates</a></li>
+  <li><a href="#instantaneous-transition-rates" id="toc-instantaneous-transition-rates" class="nav-link" data-scroll-target="#instantaneous-transition-rates"><span class="header-section-number">7.1.1</span> Instantaneous Transition Rates</a></li>
+  <li><a href="#probability-of-remaining-in-the-same-state" id="toc-probability-of-remaining-in-the-same-state" class="nav-link" data-scroll-target="#probability-of-remaining-in-the-same-state"><span class="header-section-number">7.1.2</span> Probability of Remaining in the Same State</a></li>
+  <li><a href="#numerical-example-machine-failure" id="toc-numerical-example-machine-failure" class="nav-link" data-scroll-target="#numerical-example-machine-failure"><span class="header-section-number">7.1.3</span> Numerical Example: Machine Failure</a></li>
+  <li><a href="#transition-probabilities-versus-instantaneous-transition-rates" id="toc-transition-probabilities-versus-instantaneous-transition-rates" class="nav-link" data-scroll-target="#transition-probabilities-versus-instantaneous-transition-rates"><span class="header-section-number">7.1.4</span> Transition Probabilities versus Instantaneous Transition Rates</a></li>
   </ul></li>
-  <li><a href="#summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates" id="toc-summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates" class="nav-link" data-scroll-target="#summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates"><span class="header-section-number">5.2</span> Summary: The Difference Between Transition Probabilities and Instantaneous Transition Rates</a>
+  <li><a href="#summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates" id="toc-summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates" class="nav-link" data-scroll-target="#summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates"><span class="header-section-number">7.2</span> Summary: The Difference Between Transition Probabilities and Instantaneous Transition Rates</a>
   <ul class="collapse">
-  <li><a href="#the-main-problem" id="toc-the-main-problem" class="nav-link" data-scroll-target="#the-main-problem"><span class="header-section-number">5.2.1</span> 1. The Main Problem</a></li>
-  <li><a href="#why-do-we-need-instantaneous-transition-rates" id="toc-why-do-we-need-instantaneous-transition-rates" class="nav-link" data-scroll-target="#why-do-we-need-instantaneous-transition-rates"><span class="header-section-number">5.2.2</span> 2. Why Do We Need Instantaneous Transition Rates?</a></li>
-  <li><a href="#numerical-illustration" id="toc-numerical-illustration" class="nav-link" data-scroll-target="#numerical-illustration"><span class="header-section-number">5.2.3</span> 3. Numerical Illustration</a></li>
-  <li><a href="#the-mathematical-relationship" id="toc-the-mathematical-relationship" class="nav-link" data-scroll-target="#the-mathematical-relationship"><span class="header-section-number">5.2.4</span> 4. The Mathematical Relationship</a></li>
+  <li><a href="#the-main-problem" id="toc-the-main-problem" class="nav-link" data-scroll-target="#the-main-problem"><span class="header-section-number">7.2.1</span> 1. The Main Problem</a></li>
+  <li><a href="#why-do-we-need-instantaneous-transition-rates" id="toc-why-do-we-need-instantaneous-transition-rates" class="nav-link" data-scroll-target="#why-do-we-need-instantaneous-transition-rates"><span class="header-section-number">7.2.2</span> 2. Why Do We Need Instantaneous Transition Rates?</a></li>
+  <li><a href="#numerical-illustration" id="toc-numerical-illustration" class="nav-link" data-scroll-target="#numerical-illustration"><span class="header-section-number">7.2.3</span> 3. Numerical Illustration</a></li>
+  <li><a href="#the-mathematical-relationship" id="toc-the-mathematical-relationship" class="nav-link" data-scroll-target="#the-mathematical-relationship"><span class="header-section-number">7.2.4</span> 4. The Mathematical Relationship</a></li>
   </ul></li>
   </ul>
 </nav>
@@ -225,7 +237,7 @@ window.Quarto = {
 
 <header id="title-block-header" class="quarto-title-block default">
 <div class="quarto-title">
-<h1 class="title"><span class="chapter-number">5</span>&nbsp; <span class="chapter-title">Transition Probabilities and Instantaneous Transition Rates</span></h1>
+<h1 class="title"><span class="chapter-number">7</span>&nbsp; <span class="chapter-title">Transition Probabilities and Instantaneous Transition Rates</span></h1>
 </div>
 
 
@@ -244,16 +256,16 @@ window.Quarto = {
 
 <p>A common difficulty when studying continuous-time Markov chains is understanding the difference between transition probabilities over a specified time interval and instantaneous transition rates. The distinction is subtle but fundamental.</p>
 <p>In a continuous-time Markov chain (CTMC), the process evolves continuously over time and can move from one state to another at any instant. To describe the behaviour of such a process, it is important to distinguish between the probability of a transition occurring over a specified time interval and the instantaneous rate at which the transition occurs.</p>
-<section id="transition-probabilities" class="level2" data-number="5.1">
-<h2 data-number="5.1" class="anchored" data-anchor-id="transition-probabilities"><span class="header-section-number">5.1</span> Transition Probabilities</h2>
+<section id="transition-probabilities" class="level2" data-number="7.1">
+<h2 data-number="7.1" class="anchored" data-anchor-id="transition-probabilities"><span class="header-section-number">7.1</span> Transition Probabilities</h2>
 <p>Let <span class="math inline">\(\{X(t), t \geq 0\}\)</span> be a continuous-time Markov chain with state space <span class="math inline">\(S\)</span>. The transition probability from state <span class="math inline">\(i\)</span> to state <span class="math inline">\(j\)</span> over a time interval of length <span class="math inline">\(h\)</span> is defined as</p>
 <p><span class="math display">\[
 P_{ij}(h) = P(X(t+h)=j \mid X(t)=i).
 \]</span></p>
 <p>This represents the probability that the process will be in state <span class="math inline">\(j\)</span> at time <span class="math inline">\(t+h\)</span>, given that it is currently in state <span class="math inline">\(i\)</span> at time <span class="math inline">\(t\)</span>.</p>
 <p>For example, consider a machine that can be either operational or failed. If the machine is currently operational, the transition probability over the next hour describes the probability that it will be failed at the end of that hour.</p>
-<section id="instantaneous-transition-rates" class="level3" data-number="5.1.1">
-<h3 data-number="5.1.1" class="anchored" data-anchor-id="instantaneous-transition-rates"><span class="header-section-number">5.1.1</span> Instantaneous Transition Rates</h3>
+<section id="instantaneous-transition-rates" class="level3" data-number="7.1.1">
+<h3 data-number="7.1.1" class="anchored" data-anchor-id="instantaneous-transition-rates"><span class="header-section-number">7.1.1</span> Instantaneous Transition Rates</h3>
 <p>In continuous-time stochastic processes, the probability of a transition occurring at one exact instant is zero under the usual continuous-time jump-process models. Therefore, instead of considering the probability of a transition at an exact instant, we examine the probability of a transition occurring within a very small time interval.</p>
 <p>For two distinct states <span class="math inline">\(i\)</span> and <span class="math inline">\(j\)</span>, the instantaneous transition rate from state <span class="math inline">\(i\)</span> to state <span class="math inline">\(j\)</span> is defined as</p>
 <p><span class="math display">\[
@@ -271,8 +283,8 @@ P_{ij}(h) = q_{ij}h + o(h),
 <p>where <span class="math inline">\(o(h)\)</span> represents terms that become negligible relative to <span class="math inline">\(h\)</span> as <span class="math inline">\(h\)</span> approaches zero.</p>
 <p>Thus, the probability of a transition over a very small time interval is approximately equal to the instantaneous transition rate multiplied by the length of the interval.</p>
 </section>
-<section id="probability-of-remaining-in-the-same-state" class="level3" data-number="5.1.2">
-<h3 data-number="5.1.2" class="anchored" data-anchor-id="probability-of-remaining-in-the-same-state"><span class="header-section-number">5.1.2</span> Probability of Remaining in the Same State</h3>
+<section id="probability-of-remaining-in-the-same-state" class="level3" data-number="7.1.2">
+<h3 data-number="7.1.2" class="anchored" data-anchor-id="probability-of-remaining-in-the-same-state"><span class="header-section-number">7.1.2</span> Probability of Remaining in the Same State</h3>
 <p>The process may also remain in its current state during a small time interval. The probability of remaining in state <span class="math inline">\(i\)</span> is</p>
 <p><span class="math display">\[
 P_{ii}(h) = 1 + q_{ii}h + o(h),
@@ -289,8 +301,8 @@ P_{ii}(h)
 1-\left(\sum_{j \neq i}q_{ij}\right)h+o(h).
 \]</span></p>
 </section>
-<section id="numerical-example-machine-failure" class="level3" data-number="5.1.3">
-<h3 data-number="5.1.3" class="anchored" data-anchor-id="numerical-example-machine-failure"><span class="header-section-number">5.1.3</span> Numerical Example: Machine Failure</h3>
+<section id="numerical-example-machine-failure" class="level3" data-number="7.1.3">
+<h3 data-number="7.1.3" class="anchored" data-anchor-id="numerical-example-machine-failure"><span class="header-section-number">7.1.3</span> Numerical Example: Machine Failure</h3>
 <p>Consider a machine that is initially operational. Suppose the instantaneous failure rate is <span class="math inline">\(0.2\)</span> per hour. Let <span class="math inline">\(h\)</span> denote a small time interval measured in hours.</p>
 <p>For a sufficiently small interval,</p>
 <p><span class="math display">\[
@@ -338,8 +350,8 @@ q
 P(T \leq h)=1-e^{-0.2h}.
 \]</span></p>
 </section>
-<section id="transition-probabilities-versus-instantaneous-transition-rates" class="level3" data-number="5.1.4">
-<h3 data-number="5.1.4" class="anchored" data-anchor-id="transition-probabilities-versus-instantaneous-transition-rates"><span class="header-section-number">5.1.4</span> Transition Probabilities versus Instantaneous Transition Rates</h3>
+<section id="transition-probabilities-versus-instantaneous-transition-rates" class="level3" data-number="7.1.4">
+<h3 data-number="7.1.4" class="anchored" data-anchor-id="transition-probabilities-versus-instantaneous-transition-rates"><span class="header-section-number">7.1.4</span> Transition Probabilities versus Instantaneous Transition Rates</h3>
 <p>The distinction between transition probabilities and instantaneous transition rates is summarised below.</p>
 <table class="caption-top table">
 <colgroup>
@@ -391,10 +403,10 @@ P(T \leq h)=1-e^{-0.2h}.
 <p>These instantaneous transition rates form the elements of the <strong>infinitesimal generator matrix</strong>, which is used to describe the evolution of a continuous-time Markov chain.</p>
 </section>
 </section>
-<section id="summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates" class="level2" data-number="5.2">
-<h2 data-number="5.2" class="anchored" data-anchor-id="summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates"><span class="header-section-number">5.2</span> Summary: The Difference Between Transition Probabilities and Instantaneous Transition Rates</h2>
-<section id="the-main-problem" class="level3" data-number="5.2.1">
-<h3 data-number="5.2.1" class="anchored" data-anchor-id="the-main-problem"><span class="header-section-number">5.2.1</span> 1. The Main Problem</h3>
+<section id="summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates" class="level2" data-number="7.2">
+<h2 data-number="7.2" class="anchored" data-anchor-id="summary-the-difference-between-transition-probabilities-and-instantaneous-transition-rates"><span class="header-section-number">7.2</span> Summary: The Difference Between Transition Probabilities and Instantaneous Transition Rates</h2>
+<section id="the-main-problem" class="level3" data-number="7.2.1">
+<h3 data-number="7.2.1" class="anchored" data-anchor-id="the-main-problem"><span class="header-section-number">7.2.1</span> 1. The Main Problem</h3>
 <p>Suppose a continuous-time Markov chain is currently in state <span class="math inline">\(i\)</span>. We want to understand the probability that the process moves to state <span class="math inline">\(j\)</span>.</p>
 <p>There are two different questions.</p>
 <p><strong>Question 1: Transition probability</strong></p>
@@ -413,8 +425,8 @@ q_{ij} =
 \]</span></p>
 <p>This is a rate, not a probability.</p>
 </section>
-<section id="why-do-we-need-instantaneous-transition-rates" class="level3" data-number="5.2.2">
-<h3 data-number="5.2.2" class="anchored" data-anchor-id="why-do-we-need-instantaneous-transition-rates"><span class="header-section-number">5.2.2</span> 2. Why Do We Need Instantaneous Transition Rates?</h3>
+<section id="why-do-we-need-instantaneous-transition-rates" class="level3" data-number="7.2.2">
+<h3 data-number="7.2.2" class="anchored" data-anchor-id="why-do-we-need-instantaneous-transition-rates"><span class="header-section-number">7.2.2</span> 2. Why Do We Need Instantaneous Transition Rates?</h3>
 <p>Consider a machine that is currently operating. The machine may fail at any time.</p>
 <p>Suppose its failure rate is <span class="math inline">\(\lambda=0.2\)</span> per hour.</p>
 <p>We cannot meaningfully ask for the probability of failure at one exact instant because, in a continuous-time model, the probability of a transition at an exact instant is zero.</p>
@@ -426,8 +438,8 @@ P(X(t+h)=1\mid X(t)=0)
 \]</span></p>
 <p>This means that the probability of failure during a short interval is approximately proportional to the length of that interval.</p>
 </section>
-<section id="numerical-illustration" class="level3" data-number="5.2.3">
-<h3 data-number="5.2.3" class="anchored" data-anchor-id="numerical-illustration"><span class="header-section-number">5.2.3</span> 3. Numerical Illustration</h3>
+<section id="numerical-illustration" class="level3" data-number="7.2.3">
+<h3 data-number="7.2.3" class="anchored" data-anchor-id="numerical-illustration"><span class="header-section-number">7.2.3</span> 3. Numerical Illustration</h3>
 <p>Suppose the failure rate is 0.2 per hour.</p>
 <table class="caption-top table">
 <thead>
@@ -463,8 +475,8 @@ P(X(t+h)=1\mid X(t)=0)
 \]</span></p>
 <p>This limiting value is the instantaneous transition rate.</p>
 </section>
-<section id="the-mathematical-relationship" class="level3" data-number="5.2.4">
-<h3 data-number="5.2.4" class="anchored" data-anchor-id="the-mathematical-relationship"><span class="header-section-number">5.2.4</span> 4. The Mathematical Relationship</h3>
+<section id="the-mathematical-relationship" class="level3" data-number="7.2.4">
+<h3 data-number="7.2.4" class="anchored" data-anchor-id="the-mathematical-relationship"><span class="header-section-number">7.2.4</span> 4. The Mathematical Relationship</h3>
 <p>For a CTMC, the transition probabilities satisfy</p>
 <p><span class="math display">\[
 P_{ij}(h)=
@@ -889,12 +901,12 @@ q_{ij}h+o(h), &amp; i\neq j,\\[6pt]
 <nav class="page-navigation">
   <div class="nav-page nav-page-previous">
       <a href="./chapter5.html" class="pagination-link" aria-label="Birth Process, Death Process and Birth-Death Process.">
-        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">4</span>&nbsp; <span class="chapter-title">Birth Process, Death Process and Birth-Death Process.</span></span>
+        <i class="bi bi-arrow-left-short"></i> <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Birth Process, Death Process and Birth-Death Process.</span></span>
       </a>          
   </div>
   <div class="nav-page nav-page-next">
       <a href="./chapter6.html" class="pagination-link" aria-label="Applications">
-        <span class="nav-page-text"><span class="chapter-number">6</span>&nbsp; <span class="chapter-title">Applications</span></span> <i class="bi bi-arrow-right-short"></i>
+        <span class="nav-page-text"><span class="chapter-number">8</span>&nbsp; <span class="chapter-title">Applications</span></span> <i class="bi bi-arrow-right-short"></i>
       </a>
   </div>
 </nav>

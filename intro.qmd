@@ -105,6 +105,9 @@ In this scenario, you are interested in the total number of customers arriving o
 
 The set of possible values of an individual random variable $X_t$ or $X(t)$ of a stochastic process is called the state space. The state space can be discrete or continuous.
 
+
+
+
 ## Random Variable in Probability Theory vs Stochastic Theory
 
 ### Probability theory
@@ -127,47 +130,254 @@ If $T=\mathbb{Z}^+$ then we called $X$ a discrete time stochastic process.
 If $I = [0,\infty)$,
 then $X$ is said to be a continuous time stochastic processes.
 
-## Sample path (trajectory) of a stochastic process
+## Classification of Stochastic Processes
 
-The function $t \rightarrow X_t(\omega)$ ($t \rightarrow X(t)(\omega)$) is called a sample path of the stochastic process. For each 
-  
-**Example:**
+A stochastic process can be classified according to two characteristics:
 
-## Types of Stochastic Processes
+1. **Parameter space:** Whether the parameter (usually time) is discrete or continuous.
+2. **State space:** Whether the values taken by the stochastic process are discrete or continuous.
 
-Depending on the parameter space and state space we can define four type of stochastic processes.
+Based on these two characteristics, stochastic processes can be classified into four categories.
 
-**1. Discrete-Parameter Discrete-State Space Stochastic Processes:**
+| Parameter space (Time) | State space | Type of stochastic process |
+|:---|:---|:---|
+| Discrete | Discrete | Discrete-time, discrete-state |
+| Discrete | Continuous | Discrete-time, continuous-state |
+| Continuous | Discrete | Continuous-time, discrete-state |
+| Continuous | Continuous | Continuous-time, continuous-state |
 
-  - Parameter Space: Discrete
- 
-  - State Space: Discrete
+## 1. Discrete-Time, Discrete-State Stochastic Processes
 
-  - Examples: Assessment of crop condition during routine field inspections in agriculture is categorized as: healthy, pest-infested, diseased, damaged. These field inspections are typically conducted at regular intervals, such as once a week
-  
-**2. Continuous-Parameter Discrete-State Space Stochastic Processes:**
+A stochastic process is classified as a **discrete-time, discrete-state stochastic process** when both its parameter space and state space are discrete.
 
-  - Parameter Space: Continuous
- 
-  - State Space: Discrete
+The process is observed at distinct time points, and it can take values from a finite or countably infinite set.
 
-  - Examples: 
+Mathematically, the process can be represented as
 
-**3. Discrete-Parameter Continous-State Space Stochastic Processes:**
+$$
+\{X_n;n=0,1,2,\ldots\},
+$$
 
-  - Parameter Space: Discrete
- 
-  - State Space: Continuous
+where the parameter space is discrete and the state space may be represented by
 
-  - Examples: 
+$$
+S=\{0,1,2,\ldots\}.
+$$
 
-**4. Continuous-Parameter Continuous-State Space Stochastic Processes:**
+**Example: Number of defective products**
 
-  - Parameter Space: Continuous
- 
-  - State Space: Continuous
+Consider a manufacturing company that records the number of defective products identified during a daily quality inspection.
 
-  - Examples: 
+Let $X_n$ denote the number of defective products identified on day $n$.
+
+- The parameter space consists of discrete time points (days).
+- The state space consists of nonnegative integers.
+
+Therefore, this is a discrete-time, discrete-state stochastic process.
+
+Other examples include:
+
+- Number of customers in a shop recorded at the end of each hour.
+- Number of rainy days in each month.
+- Number of students absent from a lecture recorded daily.
+- Assessment of crop condition during routine field inspections in agriculture is categorized as: healthy, pest-infested, diseased, damaged. These field inspections are typically conducted at regular intervals, such as once a week
+
+## 2. Discrete-Time, Continuous-State Stochastic Processes
+
+A stochastic process is classified as a **discrete-time, continuous-state stochastic process** when the parameter space is discrete but the state space is continuous.
+
+The process is observed at distinct time points, but the values it takes can be any real number within a specified range.
+
+Mathematically, the process can be represented as
+
+$$
+\{X_n;n=0,1,2,\ldots\},
+$$
+
+where the state space is a subset of the real numbers, typically
+
+$$
+S\subseteq\mathbb{R}.
+$$
+
+**Example: Daily temperature measurements**
+
+Consider a meteorological station that records the average air temperature at the end of each day.
+
+Let $X_n$ denote the average temperature recorded on day $n$.
+
+- The parameter space consists of discrete time points (days).
+- The state space consists of continuous numerical values, such as $25.4^\circ C$, $26.1^\circ C$, and $27.8^\circ C$.
+
+Therefore, this is a discrete-time, continuous-state stochastic process.
+
+Other examples include:
+
+- Daily rainfall measurements.
+- Monthly average exchange rates.
+- Weekly average stock prices.
+- Annual measurements of crop yield per hectare.
+
+## 3. Continuous-Time, Discrete-State Stochastic Processes
+
+A stochastic process is classified as a **continuous-time, discrete-state stochastic process** when the parameter space is continuous but the state space is discrete.
+
+The process evolves continuously over time and takes values from a finite or countably infinite set.
+
+Mathematically, the process can be represented as
+
+$$
+\{X(t);t\geq 0\},
+$$
+
+where the state space may be
+
+$$
+S=\{0,1,2,\ldots\}.
+$$
+
+**Example: Number of customer arrivals**
+
+Consider a bank where customers arrive at different times throughout the day.
+
+Let $N(t)$ denote the total number of customers who have arrived at the bank by time $t$.
+
+- The parameter space is continuous because customers can arrive at any instant of time.
+- The state space is discrete because the number of arrivals can only be a nonnegative integer.
+
+Therefore, this is a continuous-time, discrete-state stochastic process.
+
+A Poisson process is an important example of this type of stochastic process.
+
+Other examples include:
+
+- Number of telephone calls received by a call centre over time.
+- Number of patients arriving at a hospital emergency unit.
+- Number of customers waiting in a service queue.
+- Number of machine failures occurring over time.
+
+## 4. Continuous-Time, Continuous-State Stochastic Processes
+
+A stochastic process is classified as a **continuous-time, continuous-state stochastic process** when both its parameter space and state space are continuous.
+
+The process evolves continuously over time and can take any real value within its state space.
+
+Mathematically, the process can be represented as
+
+$$
+\{X(t);t\geq 0\},
+$$
+
+where
+
+$$
+S\subseteq\mathbb{R}.
+$$
+
+**Example: Brownian motion**
+
+Brownian motion is a continuous-time, continuous-state stochastic process used to describe random movements over time.
+
+Let $W(t)$ represent the position of a particle undergoing Brownian motion at time $t$.
+
+- The parameter space is continuous because the process is defined for every $t\geq 0$.
+- The state space is continuous because the position can take any real value.
+
+Therefore, Brownian motion is a continuous-time, continuous-state stochastic process.
+
+Other examples include:
+
+- Continuous-time models of stock price movements.
+- Fluctuations in the temperature of a chemical reactor.
+- Continuous-time models of water levels in a reservoir.
+- Random fluctuations in the concentration of a chemical substance.
+
+**Summary**
+
+The four categories of stochastic processes can be distinguished by examining whether their parameter space and state space are discrete or continuous.
+
+| Type | Parameter space | State space | Example |
+|:---|:---|:---|:---|
+| Discrete-time, discrete-state | Discrete | Discrete | Daily number of defective products |
+| Discrete-time, continuous-state | Discrete | Continuous | Daily average temperature |
+| Continuous-time, discrete-state | Continuous | Discrete | Number of customer arrivals |
+| Continuous-time, continuous-state | Continuous | Continuous | Brownian motion |
+
+**Important:** The distinction between discrete and continuous time is different from the distinction between discrete and continuous state space. A process may have a continuous parameter space but a discrete state space, or a discrete parameter space but a continuous state space.
+
+
+
+
+## Sample Path (Trajectory) of a Stochastic Process
+
+A **sample path**, also known as a **trajectory**, is the realisation of a stochastic process over time for a particular outcome of the underlying random experiment.
+
+Let $\{X_t;t\in T\}$ be a stochastic process defined on a probability space $(\Omega,\mathcal{F},P)$.
+
+For a fixed outcome $\omega\in\Omega$, the function
+
+$$
+t\longrightarrow X_t(\omega)
+$$
+
+is called a **sample path** or **trajectory** of the stochastic process.
+
+In other words, for each fixed outcome $\omega$, we obtain a function of time that describes how the process evolves over time.
+
+Different outcomes $\omega$ generally produce different sample paths.
+
+### Example: Daily Temperature
+
+Suppose that $X_t$ represents the temperature (in degrees Celsius) recorded at a weather station at time $t$, where $t=1,2,\ldots,5$ represents five consecutive days.
+
+Consider the following three possible sample paths:
+
+| Day ($t$) | Sample path 1 | Sample path 2 | Sample path 3 |
+|:---:|---:|---:|---:|
+| 1 | 25.2 | 26.1 | 24.8 |
+| 2 | 26.4 | 25.7 | 25.5 |
+| 3 | 27.1 | 26.8 | 26.2 |
+| 4 | 25.9 | 27.2 | 25.7 |
+| 5 | 26.7 | 26.3 | 27.0 |
+
+Each column represents one possible realisation of the stochastic process.
+
+For example, the first sample path is
+
+$$
+X_1(\omega_1)=25.2,\quad
+X_2(\omega_1)=26.4,\quad
+\ldots,\quad
+X_5(\omega_1)=26.7.
+$$
+
+Similarly, the second and third columns represent sample paths corresponding to different outcomes.
+
+**Important distinction:**
+
+- A stochastic process describes the collection of random variables over time.
+- A sample path describes one particular realisation of that process over time.
+
+Thus, a stochastic process can generate many possible sample paths.
+
+### Sample Paths of a Poisson Process
+
+Consider a Poisson process $\{N(t);t\geq 0\}$ representing the number of customers arriving at a bank over time.
+
+Different realisations of the arrival process produce different sample paths. Each sample path is a non-decreasing step function because the number of arrivals can increase by one at an arrival time but cannot decrease.
+
+For a Poisson process, the sample path starts at zero:
+
+$$
+N(0)=0.
+$$
+
+The process remains constant between successive arrivals and increases whenever a new arrival occurs. We will learn more about this later.
+
+
+
+
+
   
 ## Stochastic proceses vs Time series
 
